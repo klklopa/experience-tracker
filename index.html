@@ -104,24 +104,6 @@ a{color:inherit}
 }
 .icon-btn:active{transform:scale(.94)}
 
-/* ---------- 상단 메뉴 (가로 스크롤 칩) ---------- */
-.topnav{
-  position:relative;margin:2px 0 0;padding:0 14px 2px;
-  display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
-}
-.topnav::-webkit-scrollbar{display:none}
-.navchip{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);
-  color:var(--muted);font-size:.75rem;font-weight:800;letter-spacing:-.03em;
-  box-shadow:0 3px 10px rgba(0,0,0,.06);scroll-snap-align:center;
-  transition:background .18s,color .18s,border-color .18s;
-}
-.navchip .ni{font-size:.92rem;line-height:1;filter:grayscale(.4);opacity:.85}
-.navchip.active{background:var(--coral-soft);color:var(--coral-ink);border-color:transparent}
-.navchip.active .ni{filter:none;opacity:1}
-
 /* ---------- cards ---------- */
 .card{
   margin:12px 14px 0;background:linear-gradient(175deg,var(--card),var(--card-2));
@@ -771,7 +753,6 @@ td{color:var(--ink-dim)}
 @media (max-width:430px){
   .tab{font-size:.55rem;letter-spacing:-.045em}
   .tab .ic{font-size:.98rem}
-  .navchip{padding:7px 11px;font-size:.72rem}
 }
 @media (max-width:360px){
   .brand h1{font-size:1rem}
@@ -780,7 +761,6 @@ td{color:var(--ink-dim)}
   .stat .v{font-size:1.22rem}
   .tab{font-size:.52rem;letter-spacing:-.05em;padding:6px 0 5px}
   .tab .ic{font-size:.92rem}
-  .navchip{padding:7px 10px;font-size:.7rem}
 }
 </style>
 </head>
@@ -801,26 +781,12 @@ td{color:var(--ink-dim)}
   </div>
 </header>
 
-<nav class="topnav" id="topnav" aria-label="파트 메뉴">
-  <button class="navchip active" type="button" data-view="hq" aria-current="page"><span class="ni">🛋️</span>본부</button>
-  <button class="navchip" type="button" data-view="news"><span class="ni">📰</span>뉴스</button>
-  <button class="navchip" type="button" data-view="gift"><span class="ni">🎁</span>체험단</button>
-  <button class="navchip" type="button" data-view="checkin"><span class="ni">✅</span>출석체크</button>
-  <button class="navchip" type="button" data-view="shop"><span class="ni">🛍️</span>쇼핑</button>
-  <button class="navchip" type="button" data-view="event"><span class="ni">🎉</span>이벤트</button>
-  <button class="navchip" type="button" data-view="aluko"><span class="ni">📈</span>알루코</button>
-  <button class="navchip" type="button" data-view="soxl"><span class="ni">🇺🇸</span>SOXL</button>
-  <button class="navchip" type="button" data-view="lotto"><span class="ni">🎱</span>로또</button>
-  <button class="navchip" type="button" data-view="schedule"><span class="ni">✈️</span>일정</button>
-  <button class="navchip" type="button" data-view="routine"><span class="ni">📋</span>루틴</button>
-</nav>
-
 <!-- ===================== 본부 ===================== -->
 <main class="view active" id="view-hq">
   <section class="card">
     <span class="eyebrow">👑 지중해 방갈로 본부</span>
     <h2 class="hero-title">오늘도 9개 파트가<br><em>열일 중</em>이에요</h2>
-    <p class="hero-sub">위쪽 메뉴나 아래 탭에서 파트를 바로 열 수 있어요. 배지나 쌀이를 눌러도 최근 보고가 열려요.</p>
+    <p class="hero-sub">아래 탭이나 파트 배지에서 바로 열 수 있어요. 배지나 쌀이를 눌러도 최근 보고가 열려요.</p>
     <div class="pillrow">
       <span class="pill live"><i class="dot"></i>정기 루틴 ON</span>
       <span class="pill amber"><i class="dot amber"></i>9개 파트 가동</span>
@@ -2075,7 +2041,7 @@ td{color:var(--ink-dim)}
   <button class="sheet-cta" type="button" id="sheetCta">파트 페이지 열기</button>
 </div>
 
-<noscript><style>.view{display:block!important}.tabbar,.topnav{display:none}</style></noscript>
+<noscript><style>.view{display:block!important}.tabbar{display:none}</style></noscript>
 <script>
 (function () {
   "use strict";
@@ -2102,8 +2068,7 @@ td{color:var(--ink-dim)}
 
   /* ---------- 화면 전환 ---------- */
   var views = document.querySelectorAll(".view");
-  var navItems = document.querySelectorAll(".tab, .navchip");
-  var topnav = document.getElementById("topnav");
+  var navItems = document.querySelectorAll(".tab");
 
   function showView(name) {
     var found = false;
@@ -2119,13 +2084,6 @@ td{color:var(--ink-dim)}
       if (on) t.setAttribute("aria-current", "page");
       else t.removeAttribute("aria-current");
     });
-    /* 고른 칩이 상단 메뉴 화면 밖에 있으면 가운데로 당겨 온다 */
-    var picked = document.querySelector(".navchip.active");
-    if (topnav && picked) {
-      var left = picked.offsetLeft - (topnav.clientWidth - picked.offsetWidth) / 2;
-      if (topnav.scrollTo) topnav.scrollTo({ left: left, behavior: "smooth" });
-      else topnav.scrollLeft = left;
-    }
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (history.replaceState) history.replaceState(null, "", "#" + name);
   }
