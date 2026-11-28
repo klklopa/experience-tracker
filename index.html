@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>체험단 신청 현황</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#3b5bdb; --accent-soft:#eef2ff; --warn:#b45309; --warn-soft:#fef3c7;
+  --bad:#9ca3af; --good:#047857; --good-soft:#d1fae5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1115; --card:#171a21; --ink:#e8eaed; --muted:#9aa3af; --line:#272b34;
+    --accent:#8ea2ff; --accent-soft:#1e2436; --warn:#fbbf24; --warn-soft:#2a2314;
+    --bad:#6b7280; --good:#34d399; --good-soft:#12291f;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.55; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:28px 18px 64px}
+header h1{font-size:1.55rem; margin:0 0 6px; letter-spacing:-.02em}
+header p{margin:0; color:var(--muted); font-size:.92rem}
+.updated{margin-top:10px; display:inline-block; font-size:.78rem; color:var(--muted);
+  border:1px solid var(--line); border-radius:999px; padding:3px 10px}
+h2{font-size:1.12rem; margin:38px 0 14px; letter-spacing:-.01em}
+h3{font-size:.98rem; margin:22px 0 10px}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+.card .name{font-size:.86rem; color:var(--muted)}
+.card .big{font-size:1.9rem; font-weight:700; letter-spacing:-.03em; margin:2px 0 2px}
+.card .sub{font-size:.8rem; color:var(--muted)}
+.bar{height:8px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:12px; display:flex}
+.bar span{display:block; height:100%}
+.bar .wait{background:var(--warn)}
+.bar .win{background:var(--good)}
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:.76rem; color:var(--muted); margin-top:10px}
+.legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card)}
+table{border-collapse:collapse; width:100%; font-size:.86rem; min-width:520px}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:.76rem; text-transform:none; color:var(--muted); font-weight:600; background:transparent; white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+.tag{display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:999px; white-space:nowrap}
+.tag.wait{background:var(--warn-soft); color:var(--warn)}
+.tag.lost{background:transparent; color:var(--bad); border:1px solid var(--line)}
+.tag.unk{background:transparent; color:var(--muted); border:1px dashed var(--line)}
+.tag.win{background:var(--good-soft); color:var(--good)}
+.cal{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+.cal .day{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px}
+.cal .day .d{font-weight:700; font-size:.9rem; margin-bottom:2px}
+.cal .day .cnt{font-size:.76rem; color:var(--accent); margin-bottom:8px}
+.cal ul{margin:0; padding-left:0; list-style:none; font-size:.82rem}
+.cal li{padding:4px 0; border-top:1px solid var(--line)}
+.cal li:first-child{border-top:none}
+.cal .pf{font-size:.72rem; color:var(--muted); display:block}
+details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin-bottom:12px}
+details summary{cursor:pointer; padding:14px 0; font-weight:600; font-size:.95rem; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋"; float:right; color:var(--muted)}
+details[open] summary::after{content:"－"}
+details .body{padding:0 0 16px}
+.rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px}
+.rules .card ul{margin:8px 0 0; padding-left:18px; font-size:.85rem}
+.rules .card li{margin:4px 0}
+.note{font-size:.8rem; color:var(--muted); margin-top:10px}
+.month{font-size:.86rem; font-weight:700; margin:18px 0 8px; color:var(--muted)}
+footer{margin-top:44px; font-size:.78rem; color:var(--muted); border-top:1px solid var(--line); padding-top:14px}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+@media (max-width:560px){
+  .wrap{padding:22px 14px 48px}
+  header h1{font-size:1.3rem}
+  .card .big{font-size:1.6rem}
+}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>체험단 신청 현황</h1>
+<p>아이디어스 · 11번가 · 리뷰노트 3개 플랫폼의 신청 기록과 당첨 발표 일정</p>
+<span class="updated">마지막 갱신 2026-11-28 (토) 20:10 KST</span>
+</header>
+<h2>한눈에 보기</h2>
+<div class="grid">
+<div class="card">
+<div class="name">🎨 아이디어스</div>
+<div class="big">254</div>
+<div class="sub">플랫폼 집계 · 기록 259건</div>
+<div class="bar"><span class="wait" style="width:22.4%"></span><span class="lost" style="width:77.6%;background:var(--line)"></span></div>
+<div class="legend"><span><i style="background:var(--warn)"></i>발표 대기 57</span><span><i style="background:var(--bad)"></i>미당첨 197</span><span><i style="background:var(--good)"></i>당첨 0</span></div>
+</div>
+<div class="card">
+<div class="name">🛒 11번가</div>
+<div class="big">129</div>
+<div class="sub">플랫폼 집계 · 기록 129건</div>
+<div class="bar"><span class="wait" style="width:15.5%"></span><span class="lost" style="width:84.5%;background:var(--line)"></span></div>
+<div class="legend"><span><i style="background:var(--warn)"></i>발표 대기 20</span><span><i style="background:var(--bad)"></i>미당첨 109</span><span><i style="background:var(--good)"></i>당첨 0</span></div>
+</div>
+<div class="card">
+<div class="name">📝 리뷰노트</div>
+<div class="big">147</div>
+<div class="sub">기록 합계 · 심사중 35건</div>
+<div class="bar"><span class="wait" style="width:23.8%"></span><span class="lost" style="width:48.3%;background:var(--line)"></span></div>
+<div class="legend"><span><i style="background:var(--warn)"></i>발표 대기 35</span><span><i style="background:var(--bad)"></i>미당첨 71</span><span><i style="background:var(--good)"></i>당첨 0</span></div>
+</div>
+<div class="card">
+<div class="name">누적 당첨 (3개 플랫폼)</div>
+<div class="big" style="color:var(--good)">0</div>
+<div class="sub">기록 535건 신청 · 발표 대기 112건</div>
+<div class="bar"><span class="win" style="width:0"></span></div>
+<div class="legend"><span>아직 한 번도 당첨되지 않았습니다</span></div>
+</div>
+</div>
+<h2>다가오는 당첨 발표</h2>
+<div class="cal">
+<div class="day">
+<div class="d">11/29 (일)</div>
+<div class="cnt">7건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>조후 기운 원석 키링 7종</li>
+<li><span class="pf">🎨 아이디어스</span>몽그리 아틀리에 미니즈 일러스트 머그컵 1탄</li>
+<li><span class="pf">🎨 아이디어스</span>미르채토퍼 생일토퍼 세트</li>
+<li><span class="pf">🎨 아이디어스</span>미르채토퍼 생일축하 케이크토퍼 세트</li>
+<li><span class="pf">🎨 아이디어스</span>유니뮤즈 반려동물 수채화 초상화 메탈 액자</li>
+<li><span class="pf">🎨 아이디어스</span>유어스푼 1+1 트리캔들</li>
+<li><span class="pf">📝 리뷰노트</span>연남동와이탑 비프웰링턴 밀키트</li>
+</ul></div>
+<div class="day">
+<div class="d">11/30 (월)</div>
+<div class="cnt">23건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>하루온 크리스마스 답례품 포장 스티커</li>
+<li><span class="pf">🎨 아이디어스</span>백쫑의_동물그림 우리는 조금은 특이한 동물들이야!</li>
+<li><span class="pf">🎨 아이디어스</span>백쫑의_동물그림 부적에서 튀어나온 까치호랑이</li>
+<li><span class="pf">🎨 아이디어스</span>백쫑의_동물그림 여기저기 흩어져 있었던 동물들</li>
+<li><span class="pf">🎨 아이디어스</span>백쫑의_동물그림 북극곰의 먹이싸움</li>
+<li><span class="pf">🎨 아이디어스</span>백쫑의_동물그림 색다른 동물들도 참여!</li>
+<li><span class="pf">🎨 아이디어스</span>디어릿 플라워 레이스 후우링 키링</li>
+<li><span class="pf">🎨 아이디어스</span>월 제주 제주 현무암 소이캔들</li>
+<li><span class="pf">🎨 아이디어스</span>아벨레더 캐릭터 각인 카드지갑</li>
+<li><span class="pf">🎨 아이디어스</span>미음치읓 미필적키스 손수건</li>
+<li><span class="pf">🎨 아이디어스</span>디어리크 델루루 맥세이프 스탠드 카드지갑</li>
+<li><span class="pf">🎨 아이디어스</span>미음치읓 Let&#x27;s be happy 티셔츠</li>
+<li><span class="pf">🎨 아이디어스</span>백쫑의_동물그림 2027도 힘차게!</li>
+<li><span class="pf">🎨 아이디어스</span>백쫑의_동물그림 우리도 왔어!</li>
+<li><span class="pf">🎨 아이디어스</span>씨오포레 강아지 쑥 샴푸바</li>
+<li><span class="pf">🛒 11번가</span>닥터체크 원퍼데이 프리미엄 프로바이오틱스 30포</li>
+<li><span class="pf">🛒 11번가</span>리얼닥터 골드 비타민C 3000</li>
+<li><span class="pf">🛒 11번가</span>햇빛식품 제철 당근주스 NFC 착즙 30팩</li>
+<li><span class="pf">🛒 11번가</span>햇빛식품 제주·강원도 미니 당근 2kg</li>
+<li><span class="pf">📝 리뷰노트</span>덴리브 휴대용 치약 코팅칫솔</li>
+<li><span class="pf">📝 리뷰노트</span>수풀미디어 플로리스트 꽃도감 컬러링북</li>
+<li><span class="pf">📝 리뷰노트</span>아나파 손목보호대 하드 2개</li>
+<li><span class="pf">📝 리뷰노트</span>아나파 미세전류 저주파 팔 마사지기</li>
+</ul></div>
+<div class="day">
+<div class="d">12/01 (화)</div>
+<div class="cnt">33건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>드로잉제이 빈티지 드로잉 액자</li>
+<li><span class="pf">🎨 아이디어스</span>스튜디오 흘 펭귄 도자기 목걸이</li>
+<li><span class="pf">🎨 아이디어스</span>잇츠포유 스마일 체커보드 도장지갑</li>
+<li><span class="pf">🎨 아이디어스</span>안옥미의 오미다례 개성약과 6구</li>
+<li><span class="pf">🎨 아이디어스</span>그린솔 크리스마스 별빛 자개 키캡 키링</li>
+<li><span class="pf">🎨 아이디어스</span>블루알로 탄생석 매듭 반지</li>
+<li><span class="pf">🎨 아이디어스</span>무드온펫 생활방수 산책매트 커스텀 자수</li>
+<li><span class="pf">🛒 11번가</span>뷰티나무 디온세라 PDRN 연어 재생크림 70ml</li>
+<li><span class="pf">🛒 11번가</span>썸잇 자석 뱀 장난감 RC 게임</li>
+<li><span class="pf">🛒 11번가</span>시아꼬컴퍼니 구가명원 타트체리주스 500ml 체험형</li>
+<li><span class="pf">🛒 11번가</span>시아꼬컴퍼니 구가명원 타트체리주스 선물세트 2개입</li>
+<li><span class="pf">🛒 11번가</span>히아마켓 무선 LED 센서등 (화이트라이트)</li>
+<li><span class="pf">📝 리뷰노트</span>범비7 원적외선 매직기 + 롤 브러시</li>
+<li><span class="pf">📝 리뷰노트</span>양희경 간젓장 350g</li>
+<li><span class="pf">📝 리뷰노트</span>도서출판 세상에서 가장 쉬운 영문법 (도서)</li>
+<li><span class="pf">📝 리뷰노트</span>큐티샵 알찬문구세트2 + 오리집게3</li>
+<li><span class="pf">📝 리뷰노트</span>더싹 힐스킨 에어리 풋 오일 200ml</li>
+<li><span class="pf">📝 리뷰노트</span>에스제이 원예자재 1종</li>
+<li><span class="pf">📝 리뷰노트</span>푸데푸데 오트밀 플레이트</li>
+<li><span class="pf">📝 리뷰노트</span>박스포유 OPP테이프</li>
+<li><span class="pf">📝 리뷰노트</span>박스포유 기성품 골판지 택배박스</li>
+<li><span class="pf">📝 리뷰노트</span>리빙올데이 비플랜 우드 방문 손잡이</li>
+<li><span class="pf">📝 리뷰노트</span>마음이든 수제 호두정과 답례품 120g 2세트</li>
+<li><span class="pf">📝 리뷰노트</span>마음이든 호두정과 선물세트</li>
+<li><span class="pf">📝 리뷰노트</span>온샘코리아 라라센트 퍼퓸 핸드워시 3종</li>
+<li><span class="pf">📝 리뷰노트</span>아르킨 로이 터치 머쉬룸 우드 조명</li>
+<li><span class="pf">📝 리뷰노트</span>다라스토어 메론다라 쫀드기 10개입</li>
+<li><span class="pf">📝 리뷰노트</span>플로빈 리페어 밸런싱 크림 + 아로마 롤온</li>
+<li><span class="pf">📝 리뷰노트</span>베이킹맘 아머랜드 크림치즈 + 버터</li>
+<li><span class="pf">📝 리뷰노트</span>서율푸드 양념게장 600g</li>
+<li><span class="pf">📝 리뷰노트</span>도서 시집 1권</li>
+<li><span class="pf">📝 리뷰노트</span>감미로이 스틱초콜릿 12구 세트</li>
+<li><span class="pf">📝 리뷰노트</span>단디잇 매콤찬 고추다짐이 2종</li>
+</ul></div>
+<div class="day">
+<div class="d">12/02 (수)</div>
+<div class="cnt">18건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>gomglak 꼬마 눈꽃 트리 키링</li>
+<li><span class="pf">🎨 아이디어스</span>파트리 브레싱 웨이브 1단 묵주</li>
+<li><span class="pf">🎨 아이디어스</span>잇츠포유 러블리 컬러 텀블러백</li>
+<li><span class="pf">🎨 아이디어스</span>포포월드 손뜨개 자격증 명함 키링</li>
+<li><span class="pf">🎨 아이디어스</span>헤이든스튜디오 지퍼 슬라이더 손잡이 150종</li>
+<li><span class="pf">🎨 아이디어스</span>헤이든스튜디오 지퍼+체인 모음 브러쉬 101종</li>
+<li><span class="pf">🎨 아이디어스</span>헤이든스튜디오 의류 단추·부자재 브러쉬 140종</li>
+<li><span class="pf">🎨 아이디어스</span>헤이든스튜디오 실무 봉제 스티치 브러쉬 71종</li>
+<li><span class="pf">🎨 아이디어스</span>모으니상점 핸디 스트랩 파우치 DIY 키트</li>
+<li><span class="pf">🎨 아이디어스</span>🌷지토리 상점🌷 신제품 2+1 웨딩·가족 드로잉</li>
+<li><span class="pf">🎨 아이디어스</span>성우농장 농장직영 유정란 30구</li>
+<li><span class="pf">🎨 아이디어스</span>워니유니 크리스마스 케이크토퍼</li>
+<li><span class="pf">🎨 아이디어스</span>블루알로 탄생석 목걸이</li>
+<li><span class="pf">🛒 11번가</span>솜씨가 프리미엄 포기김치 5kg</li>
+<li><span class="pf">🛒 11번가</span>체인미 뼈건강 칼마디아 2통</li>
+<li><span class="pf">🛒 11번가</span>브이텍 리미티드엘엑스 사생활보호필름</li>
+<li><span class="pf">🛒 11번가</span>브이텍 프리미엄SP 사생활보호필름</li>
+<li><span class="pf">📝 리뷰노트</span>테라프 무릎·발목 젤 슬리브</li>
+</ul></div>
+<div class="day">
+<div class="d">12/03 (목)</div>
+<div class="cnt">8건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>빛담공방 재물운 천연원석 팔찌</li>
+<li><span class="pf">🎨 아이디어스</span>🌷지토리 상점🌷 문구 제작 (당신만의 스토리)</li>
+<li><span class="pf">🎨 아이디어스</span>유라희 네잎이니셜 키링</li>
+<li><span class="pf">🛒 11번가</span>PREPTABLE_ 냉동 자숙문어 1+1</li>
+<li><span class="pf">🛒 11번가</span>다잇다가게 미니 핫팩 7X9cm 10매</li>
+<li><span class="pf">🛒 11번가</span>장수케어 스파이더 손발스텝퍼</li>
+<li><span class="pf">🛒 11번가</span>다잇다가게 보들 극세사 수면양말</li>
+<li><span class="pf">📝 리뷰노트</span>카킷 카페인캔디 8정 16g x 3팩</li>
+</ul></div>
+<div class="day">
+<div class="d">12/04 (금)</div>
+<div class="cnt">16건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>토리옷방 뽀글이 패딩 조끼 하네스</li>
+<li><span class="pf">🎨 아이디어스</span>포포래유 수제 포포청 &amp; 포포잼 세트</li>
+<li><span class="pf">🎨 아이디어스</span>레이첼 데일리 투머린 3색 원석 팔찌</li>
+<li><span class="pf">🎨 아이디어스</span>아벨레더 강아지 인식표</li>
+<li><span class="pf">🎨 아이디어스</span>해오름토퍼 졸업 학사모 용돈홀더</li>
+<li><span class="pf">🎨 아이디어스</span>포밀리 팝팝라이스 저칼로리 반려견 뻥튀기</li>
+<li><span class="pf">🛒 11번가</span>SREX 뽀모도로 자석 타이머</li>
+<li><span class="pf">🛒 11번가</span>디엘리안 리바이브 하이드로겔 마스크 4매</li>
+<li><span class="pf">🛒 11번가</span>넬라화장품 원데이화이트너 화이트닝 로션 120ml</li>
+<li><span class="pf">📝 리뷰노트</span>함소아제약 쿵푸팬더 프로틴 리치초코 12팩</li>
+<li><span class="pf">📝 리뷰노트</span>페스트북 도서 &lt;인생은 덤&gt;</li>
+<li><span class="pf">📝 리뷰노트</span>페스트북 도서 &lt;밥 먹었어?&gt;</li>
+<li><span class="pf">📝 리뷰노트</span>페스트북 도서 &lt;그래도, 사랑이야&gt;</li>
+<li><span class="pf">📝 리뷰노트</span>페스트북 도서 &lt;알밤 세 톨&gt;</li>
+<li><span class="pf">📝 리뷰노트</span>페스트북 도서 &lt;판다 신드롬&gt;</li>
+<li><span class="pf">📝 리뷰노트</span>페스트북 도서 &lt;AI 시대의 ASK 공부법&gt;</li>
+</ul></div>
+<div class="day">
+<div class="d">12/05 (토)</div>
+<div class="cnt">11건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>컬러센트 1+1 리본 곰돌이 석고방향제</li>
+<li><span class="pf">🎨 아이디어스</span>오색찬란코리아 2027 민화 길상화 벽달력</li>
+<li><span class="pf">🎨 아이디어스</span>One Off Born Twisted Trace</li>
+<li><span class="pf">🎨 아이디어스</span>One Off Born Two Face</li>
+<li><span class="pf">🎨 아이디어스</span>데일리픽토퍼 생신·환갑·칠순 케이크토퍼</li>
+<li><span class="pf">📝 리뷰노트</span>천싸요 극세사 원단 2마</li>
+<li><span class="pf">📝 리뷰노트</span>레이어라벨 발받침대 스트레칭보드 + 마사지볼</li>
+<li><span class="pf">📝 리뷰노트</span>덴리브 크리스탈 칫솔 12개입 + 고불소 치약</li>
+<li><span class="pf">📝 리뷰노트</span>천온진 산삼온진 1상자</li>
+<li><span class="pf">📝 리뷰노트</span>빌온 뽀야안 글루타치온 콜라겐</li>
+<li><span class="pf">📝 리뷰노트</span>빌온 판맥오틴 모발영양제</li>
+</ul></div>
+<div class="day">
+<div class="d">12/06 (일)</div>
+<div class="cnt">6건</div>
+<ul>
+<li><span class="pf">📝 리뷰노트</span>베리라벨 빌베리 14개입</li>
+<li><span class="pf">📝 리뷰노트</span>봉봉스튜디오 트리 티라이트 캔들 세트</li>
+<li><span class="pf">📝 리뷰노트</span>바로소스 불족소스 2.2kg + 마늘소스 1.05kg</li>
+<li><span class="pf">📝 리뷰노트</span>룬 맨투맨 9종 중 택1</li>
+<li><span class="pf">📝 리뷰노트</span>백화떡집 밥알모시인절미 4kg</li>
+<li><span class="pf">📝 리뷰노트</span>지케이나루 밀라니즈 핸드백 1종</li>
+</ul></div>
+<div class="day">
+<div class="d">12/07 (월)</div>
+<div class="cnt">16건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>미앤미힐링티 초코마시멜로바</li>
+<li><span class="pf">🎨 아이디어스</span>효토리 상점 2027 강아지 일러스트 포스터 달력 A3</li>
+<li><span class="pf">📝 리뷰노트</span>캣디피 닭안심살 저염 프레시트릿 100g</li>
+<li><span class="pf">📝 리뷰노트</span>엠지낭만푸드 꼬꼬동 500g</li>
+<li><span class="pf">📝 리뷰노트</span>인포레스트 피톤치드 500ml</li>
+<li><span class="pf">📝 리뷰노트</span>플라워팜팜 꽃다발</li>
+<li><span class="pf">📝 리뷰노트</span>비오진 톤업선크림</li>
+<li><span class="pf">📝 리뷰노트</span>개안아 강아지 야채 우유껌 3종세트</li>
+<li><span class="pf">📝 리뷰노트</span>쁘띠메메 포토마그넷 커스텀 굿즈</li>
+<li><span class="pf">📝 리뷰노트</span>스칼프본 샴푸브러쉬</li>
+<li><span class="pf">📝 리뷰노트</span>너티퍼센트 매트블룸틴트 02 미니</li>
+<li><span class="pf">📝 리뷰노트</span>오늘칼국수 김치만두 4인분</li>
+<li><span class="pf">📝 리뷰노트</span>오늘칼국수 매운만두 3인분</li>
+<li><span class="pf">📝 리뷰노트</span>닥터클라우더 하이 프리미엄 캣 시니어라이트 1.5kg</li>
+<li><span class="pf">📝 리뷰노트</span>나린미 바른 한 끼 생식 파우치 14포</li>
+<li><span class="pf">📝 리뷰노트</span>대한물산 STEMCERA 톤업크림 50ml</li>
+</ul></div>
+<div class="day">
+<div class="d">12/08 (화)</div>
+<div class="cnt">8건</div>
+<ul>
+<li><span class="pf">📝 리뷰노트</span>Livingbaekseo 순수한겹 페이스타월 100매</li>
+<li><span class="pf">📝 리뷰노트</span>뉴젠랩 엑스트라버진 올리브유 30캡슐</li>
+<li><span class="pf">📝 리뷰노트</span>매일볼일 오늘도3분플럼 똥매실 7일분</li>
+<li><span class="pf">📝 리뷰노트</span>세렉소 시카 엑소좀 진정 토너 150ml</li>
+<li><span class="pf">📝 리뷰노트</span>스리크 스키장갑</li>
+<li><span class="pf">📝 리뷰노트</span>창녕도리원 맛소스 1.5</li>
+<li><span class="pf">📝 리뷰노트</span>더바른컴퍼니 말굽보감</li>
+<li><span class="pf">📝 리뷰노트</span>자르빅 패딩바지</li>
+</ul></div>
+<div class="day">
+<div class="d">12/10 (목)</div>
+<div class="cnt">1건</div>
+<ul>
+<li><span class="pf">🎨 아이디어스</span>영심당수제청 수제청 선물세트</li>
+</ul></div>
+</div>
+<h2>적용 중인 필터링 기준</h2>
+<div class="rules">
+<div class="card"><strong>🎨 아이디어스</strong><ul>
+<li>기신청 작품은 다시 넣지 않음</li>
+<li>골프·유아(아동 전용) 품목 제외</li>
+<li>필수 옵션에 0원 초과 추가금이 붙은 작품 제외 (쿠폰 0원 주문이 안 되는 건)</li>
+<li>인스타그램 게시가 필수인 작품 제외</li>
+<li>과도한 경쟁률(모집 1~3명에 신청 폭주) 제외</li>
+</ul></div>
+<div class="card"><strong>🛒 11번가</strong><ul>
+<li>경쟁률(모집 인원 ÷ 신청 인원)이 낮은 순서로 고름</li>
+<li>실제로 쓸모 있는 식품·생필품 위주</li>
+<li>모집 1~2명짜리 초고경쟁 공고 제외 (11/24 확정, 이후 신규 공고에만 적용)</li>
+<li>유아·아동 품목 제외</li>
+<li>반려묘가 없어 고양이 전용 품목 제외 (단, 11/18 &#x27;품목 무관 전수&#x27; 지시로 고양이모래 1건은 예외 접수)</li>
+<li>여성 Y존 제품 등 민감 품목 제외</li>
+<li>옵션은 기본 구성만 선택 (추가 결제 없음)</li>
+</ul></div>
+<div class="card"><strong>📝 리뷰노트</strong><ul>
+<li>블로그 단일 채널만 (클립·릴스·인스타그램·유튜브 병행 공고 제외)</li>
+<li>실물 택배 배송형만 (방문·출장·상담·서비스·디지털 상품 제외)</li>
+<li>0P 공고만 (유료 포인트가 붙는 공고 제외)</li>
+<li>신청 전에 미션 문구까지 확인 — 얼굴 노출, 차량 내 촬영, 모발 비포&amp;애프터, 민감 키워드 요구는 제외</li>
+<li>유아·어린이 타깃, 초고경쟁(모집 1명) 제외</li>
+<li>조건이 맞지 않는 걸 신청했더라도 발견 즉시 취소</li>
+<li>목록은 첫 화면만 보지 않고 끝까지 내려 최신순으로 확인</li>
+</ul></div>
+</div>
+<h2>날짜별 신청 내역</h2>
+<details>
+<summary>🎨 아이디어스 — 신청 254건 · 발표 대기 57 · 당첨 0 · 미당첨 197</summary>
+<div class="body">
+<p class="note">무료 체험단. 당첨 시 알림톡으로 0원 쿠폰이 오고, 3일 안에 0원 주문 → 발송 완료 후 8일 안에 포토 후기를 남깁니다. 모든 신청은 작가 팔로우 후 원클릭 접수이며 결제는 없습니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>신청일</th><th>작가</th><th>상품</th><th>발표일</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>11/28 (토)</td><td>효토리 상점</td><td>2027 강아지 일러스트 포스터 달력 A3</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>데일리픽토퍼</td><td>생신·환갑·칠순 케이크토퍼</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>워니유니</td><td>크리스마스 케이크토퍼</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>포밀리</td><td>팝팝라이스 저칼로리 반려견 뻥튀기</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>블루알로</td><td>탄생석 목걸이</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>오색찬란코리아</td><td>2027 민화 길상화 벽달력</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>🌷지토리 상점🌷</td><td>문구 제작 (당신만의 스토리)</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>🌷지토리 상점🌷</td><td>신제품 2+1 웨딩·가족 드로잉</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>아벨레더</td><td>강아지 인식표</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>해오름토퍼</td><td>졸업 학사모 용돈홀더</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>One Off Born</td><td>Twisted Trace</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>One Off Born</td><td>Two Face</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>성우농장</td><td>농장직영 유정란 30구</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>블루알로</td><td>탄생석 매듭 반지</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>무드온펫</td><td>생활방수 산책매트 커스텀 자수</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>유라희</td><td>네잎이니셜 키링</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>찰칵 폴라로이드 커플우정웨딩 드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>특별한 선물 이름 N행시</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>한글자 정성 드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>신규NEW 감성드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>1+2 몽롱 깜찍 배경 커플 라인드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>1+1 라인드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>감성하트 배경 가족·우정·웨딩 드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>당신이 사랑하는 모든 것을 라인드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>1+1 사랑스러운 커플웨딩가족 드로잉</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>🌷지토리 상점🌷</td><td>나는사랑둥이 반려동물 일러스트</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/26 (목)</td><td>토리옷방</td><td>뽀글이 패딩 조끼 하네스</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>그린솔</td><td>크리스마스 별빛 자개 키캡 키링</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>포포래유</td><td>수제 포포청 &amp; 포포잼 세트</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>레이첼</td><td>데일리 투머린 3색 원석 팔찌</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>헤이든스튜디오</td><td>지퍼 슬라이더 손잡이 150종</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>헤이든스튜디오</td><td>지퍼+체인 모음 브러쉬 101종</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>헤이든스튜디오</td><td>의류 단추·부자재 브러쉬 140종</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>헤이든스튜디오</td><td>실무 봉제 스티치 브러쉬 71종</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>빛담공방</td><td>재물운 천연원석 팔찌</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>모으니상점</td><td>핸디 스트랩 파우치 DIY 키트</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>영심당수제청</td><td>수제청 선물세트</td><td>12/10 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>백쫑의_동물그림</td><td>2027도 힘차게!</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>백쫑의_동물그림</td><td>우리도 왔어!</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>파트리</td><td>브레싱 웨이브 1단 묵주</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>잇츠포유</td><td>러블리 컬러 텀블러백</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>포포월드</td><td>손뜨개 자격증 명함 키링</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>쥬랑쥬랑 컴퍼니</td><td>크리스마스 쿠키만들기</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/24 (화)</td><td>씨오포레</td><td>강아지 쑥 샴푸바</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>🌷지토리 상점🌷</td><td>선물강추 이름 N행시</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/24 (화)</td><td>🌷지토리 상점🌷</td><td>개성넘치는 이름 N행시</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/23 (월)</td><td>미음치읓</td><td>미필적키스 손수건</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>잇츠포유</td><td>스마일 체커보드 도장지갑</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>안옥미의 오미다례</td><td>개성약과 6구</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>디어리크</td><td>델루루 맥세이프 스탠드 카드지갑</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>산린</td><td>단청 하트 덩굴문 거울 키링</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/23 (월)</td><td>오늘기정떡</td><td>오색 모둠기정떡 25입</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/23 (월)</td><td>미음치읓</td><td>Let&#x27;s be happy 티셔츠</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>나주곰탕노안집</td><td>국내산 무 깍두기</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>헤이든스튜디오</td><td>패션 포트폴리오 참고집 40페이지</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>주시올랑</td><td>뜨개 클로버 미니 화분 키링</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>스테이폼</td><td>눈꽃 오너먼트 9종</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>미앤미힐링티</td><td>초코마시멜로바</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>로에린</td><td>오행기운보완 천연석 원석키링</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>디어릿</td><td>플라워 레이스 후우링 키링</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>월 제주</td><td>제주 현무암 소이캔들</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>아벨레더</td><td>캐릭터 각인 카드지갑</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>🌷지토리 상점🌷</td><td>신규NEW 감성드로잉</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>몽그리 아틀리에</td><td>미니즈 일러스트 머그컵 1탄</td><td>11/29 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>미르채토퍼</td><td>생일토퍼 세트</td><td>11/29 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>미르채토퍼</td><td>생일축하 케이크토퍼 세트</td><td>11/29 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>유니뮤즈</td><td>반려동물 수채화 초상화 메탈 액자</td><td>11/29 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>에이치에스글로우</td><td>눈사람 케이크초 4개</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>유어스푼</td><td>1+1 트리캔들</td><td>11/29 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>개성넘치는 이름 N행시</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>1+1 라인드로잉</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>백쫑의_동물그림</td><td>우리는 조금은 특이한 동물들이야!</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>백쫑의_동물그림</td><td>부적에서 튀어나온 까치호랑이</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>백쫑의_동물그림</td><td>여기저기 흩어져 있었던 동물들</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>백쫑의_동물그림</td><td>북극곰의 먹이싸움</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>백쫑의_동물그림</td><td>색다른 동물들도 참여!</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>선물강추 이름 N행시</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>특별한 선물 이름 N행시</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>오이야푸드</td><td>오징어 양념젓갈</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>소소아트</td><td>자이언트 포인세티아 플라워</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>담소울</td><td>겨울 앰플</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>컬러센트</td><td>1+1 리본 곰돌이 석고방향제</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>몽롱 깜찍 배경 커플 라인드로잉</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>나는사랑둥이 반려동물 일러스트</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>사랑스러운 커플웨딩가족 드로잉</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>🌷지토리 상점🌷</td><td>당신이 사랑하는 모든 것을 라인드로잉</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>Blessing Phoebe</td><td>도자기 써지컬 링 - 열매 반지</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>Harton 하톤</td><td>키친크로스 4종 면행주</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>리타토퍼</td><td>하트 스마일 풍선 케이크토퍼</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/19 (목)</td><td>여백실</td><td>클로버의 낮잠 손뜨개 티코스터</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>뉴타운커피</td><td>타히티 바닐라빈 수제 시럽</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>유지향</td><td>부모님 용돈박스</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>마니연구소</td><td>폴라로이드 인화 사진 스티커 9장</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>루다드림</td><td>전통 댕기 키링</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>가라지쉬다</td><td>쌀 마들렌 4개입</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/19 (목)</td><td>Harton 하톤</td><td>캔디 스트링 하프 앞치마</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>rnr</td><td>핸드메이드 핫팩파우치</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>시크시크</td><td>플랫 과일 크림 쿠션 티코스터</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>스튜디오 흘</td><td>펭귄 도자기 목걸이</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/19 (목)</td><td>민앤승</td><td>핸드메이드 포장 뒷대지 100매</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>PEALYDIA</td><td>크리스탈 진주 목걸이·귀걸이 세트</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>우디베이크샵</td><td>고구마 모짜 치아바타</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>마더봉</td><td>땡땡이 스카프</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>장신구 OAK</td><td>9.25실버 단추 2줄 가죽 팔찌</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>요망진제주</td><td>차량용 디퓨저 (5+1)</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>요망진제주</td><td>북퍼퓸 제주금목서</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>모리노토시</td><td>2027 양띠 달력·포스터 캘린더</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>미순수</td><td>3배 고농축 세탁세제 1.5L</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>린앤솝</td><td>크리스마스비누</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>온나 플라워</td><td>크리스마스 리본 트리 전구 세트</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>레이첼</td><td>천연 밀크로즈쿼츠 원석10</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>만쥬네문방구</td><td>2027 커스텀 달력 포스터 (1+1)</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>철순 머그컵</td><td>포토 안경닦이 클리너 5+1</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>루드잭</td><td>왁스디핑 오브제 디퓨저 200ml</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>하삐즈</td><td>클라우드 5color 원석팔찌</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>열무의하루</td><td>체리 니트 키링</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>염원</td><td>크리스마스 천연석 오행팔찌</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>조후</td><td>기운 원석 키링 7종</td><td>11/29 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/19 (목)</td><td>Hi, Spring!</td><td>리본 미니 손수건 키링</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>먼슬리마켓</td><td>감성 크리스마스 엽서카드 5매</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>커스텀85</td><td>반려견목걸이</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>한땀을 담다</td><td>고냥이 케이블홀더 이어폰줄감개</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>운결</td><td>사주 오행 액막이 키링 3종</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>제이쏩 스튜디오</td><td>금목서 멀티 섬유향수</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>이소녀</td><td>오로라 크리스털 썬캐쳐 모빌</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>스튜디오배추</td><td>액막이 명태 북어 (집들이·개업)</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>스튜디오배추</td><td>액막이 명태 북어 (스승의날·어버이날)</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>그림공장</td><td>반려동물 수채화 초상화</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>그림공장</td><td>인물 캐리커쳐 대두 스타일</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>🌷지토리 상점🌷</td><td>한글자 일러스트 &amp; 손글씨</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>하나비스토리</td><td>부채 태슬 우드 비녀</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>더담펫푸드</td><td>치킨테린 1p 자연식 화식</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>에버티</td><td>머스캣향 다즐링 홍차 24티백</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>마더봉</td><td>보름달 코스터</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>스튜디오 흘</td><td>울림 하트 도자기 귀걸이</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>하루온</td><td>크리스마스 답례품 포장 스티커</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/17 (화)</td><td>🌷지토리 상점🌷</td><td>감성하트 배경 커플 드로잉</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>일월당 최박수 소원부적</td><td>삼재부적</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/17 (화)</td><td>마지스토어</td><td>맞춤제작 행운부적 폰케이스</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/17 (화)</td><td>gomglak</td><td>꼬마 눈꽃 트리 키링</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/17 (화)</td><td>늘고우다</td><td>눈팥찜질팩 커버 분리형</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>머머스룸</td><td>윈터 키링 (트리·눈사람·산타)</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>포밀리</td><td>소프트 치킨 100g</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>더공드리스튜디오</td><td>오로라 장미 비누꽃다발</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>레이첼</td><td>마노석 팔찌 금도금 볼</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>디어릿</td><td>포르투나 원석 클로버 당고 키링</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>소솔공방</td><td>옥색 사과 전통 키링</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>벨망</td><td>밀키 멜론 향수 50ml</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>홀리홀리스토어</td><td>샌드위치 클리커 시리즈 스리라</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>아틀리에지 포터메리</td><td>떡메모지·자수정 매직스틱·엽서 택1</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>하늘버스</td><td>루돌코 마우스 손목쿠션</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>COMPAC:T</td><td>네모난 토마토의 꿈 카드홀더</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>세요아틀리에</td><td>전통 단청무늬 카드지갑</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>J.러빙유</td><td>호접란 용돈봉투</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>오늘꽃</td><td>꽃 헤어핀 2개</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>페이뵤릿</td><td>써지컬 토트스몰하트 목걸이</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>애니벌스데이</td><td>선물상자 뜨개 책갈피</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>페이퍼앤라인</td><td>크리스마스 어드벤트 캘린더</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>다정담</td><td>심쿵 눈사람 소이캔들</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>센트레스트</td><td>반려동물 자개 인식표</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>드림위버</td><td>드림캐쳐 무드등(USB)</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/16 (월)</td><td>아이비허니</td><td>아이비 프로폴리스 치약</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>봄그림 케이크</td><td>6가지맛 쌀티그레</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>경남양산 드림허니</td><td>스틱꿀 꿀찬하루 4종</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>제주아린팜</td><td>16Brix 서귀포 감귤</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>소담소담</td><td>무항생제 삼겹살·오겹살</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>포피크</td><td>웨스티 강아지 클리커 키링</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>도도앤봉</td><td>강아지 복주머니 파우치 2종</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>모두쁘다</td><td>멍멍트리 립밥 파우치 키링</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>까마귀 수장고</td><td>크리스마스 리스 키링</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>소원하다</td><td>별 키링 트리 오너먼트</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>아워로그</td><td>2027 양 복주머니 미니 캔들 답례품</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>니꺼야스튜디오</td><td>포토자석 마그넷 4개 SET</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>그린메이드</td><td>포켓 미니 핫팩 파우치</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>썸팅도어블</td><td>크리스마스 오너먼트 카드 엽서 세트</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>누이 아카이브</td><td>서와 링(독서링) Silk White</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>메이드길</td><td>전통무늬 카드동전지갑</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>메리랑랑</td><td>전통 패브릭 코너 책갈피</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>로에린</td><td>로도나이트·로즈쿼츠 원석팔찌</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>퍼니메이드</td><td>지갑형 미니 다이어리 볼펜세트</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>드로잉제이</td><td>빈티지 드로잉 액자</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/15 (일)</td><td>띰블앤</td><td>체크 패브릭 핫팩 파우치</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>햇살공방</td><td>국산 편백 목침 경추베개</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/15 (일)</td><td>배방제과</td><td>두바이초콜릿 미니 초콜릿바 2P</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/14 (토)</td><td>오우가</td><td>디저트 답례품 찬합</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>더치아이에스</td><td>디온 드림인커피</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>바나나하우스</td><td>메리 쿠키마스 쿠키 세트</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>엔게티</td><td>크리스마스 수제청 세트</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>조움농산</td><td>서리태 볶음가루 300g</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>조움농산</td><td>수제 찹쌀고추장</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>몽그리 아틀리에</td><td>크리스마스 일러스트 머그</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>뉴시즌 스튜디오</td><td>캘린더 기념일 접시</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>유어스푼</td><td>화분 석고방향제</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>유어스푼</td><td>산타양말 석고방향제</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>유어스푼</td><td>컬러트리캔들</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>에이치에스글로우</td><td>트리 오브제 캔들 7단</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>애프터눈캣</td><td>화이트오크 원목 마그넷 액자</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>두웅</td><td>액막이명태 도어벨</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>파피크래프트</td><td>맥세이프 거치대 카드지갑</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>다루자</td><td>한글 각인 태슬 가죽 책갈피</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>rnr</td><td>핸드메이드 다용도 파우치</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>클레이랑</td><td>2027 양띠 클레이 마그넷</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>로에린</td><td>화이트 캣츠아이 네잎클로버 팔찌</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>벌디제이</td><td>소국 폼폼 목도리 5종</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/14 (토)</td><td>벌디제이</td><td>하운드투스 체크 목도리 7종</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>벌디제이</td><td>클래식 체크 목도리 8종</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>벌디제이</td><td>잔골덴 체크 목도리 6종</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>셋담은</td><td>고구마 듬뿍 파운드케이크</td><td>11/14 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>봄그림 케이크</td><td>봄그림 모찌시리즈</td><td>11/15 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>인도커리 베나레스</td><td>수제 화덕 플레인 난 4팩</td><td>11/15 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>멍스코리아</td><td>반려견 오트밀 수제비누</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>배방제과</td><td>생초코모찌 2P 세트</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>더나은정과</td><td>대추고 호두정과 300g</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>셋담은</td><td>건과일 6종 파운드케이크</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>철순 머그컵</td><td>강아지 전용 머그 (스푼 포함)</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>제과명장 박종원</td><td>쌀 파운드 케이크 3종 선물세트</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>HAUHAU</td><td>QR 인식표 8mm</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>하미재</td><td>요거트 찹쌀떡 모찌 5구</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>누이 아카이브</td><td>반닫이 에그 트레이</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>해피쏠</td><td>크리스마스 트리 수세미 4개</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>유니하우스수세미</td><td>곰돌이 도넛 리스 수세미</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>포밀리</td><td>바이트 비프 100g</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>아비게일디저트숍</td><td>빅휘낭시에 &amp; 브라우니 쿠키 세트</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>셋담은</td><td>호두 범벅 파운드케이크</td><td>11/15 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>뜨지락</td><td>호빵 삐뇽 수세미</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>나주곰탕노안집</td><td>나주육개장 3팩</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>🌷지토리 상점🌷</td><td>신제품 2+1 웨딩·가족 디지털 드로잉</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>🌷지토리 상점🌷</td><td>찰칵 나만의 폴라로이드 드로잉</td><td>11/15 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>🌷지토리 상점🌷</td><td>나는사랑둥이 반려동물 일러스트</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>나주곰탕노안집</td><td>수육곰탕 500g</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>오로라공방</td><td>장미석 동글이 팔찌</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>오로라공방</td><td>자마노 팔찌</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>오근내</td><td>서울3대 닭갈비 2인</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>나주곰탕노안집</td><td>나주곰탕 500g 3팩</td><td>11/14 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>모나코1970</td><td>홍국 마카다미아 쌀식빵</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>빈티지 뜨개</td><td>빈티지 뜨개파우치 A형</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>몽그리 아틀리에</td><td>크리스마스 우드코스터 세트</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>The홍소정디저트</td><td>소정연과 4구 답례품</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>시간의선물 cafe</td><td>초코칩 따따따블 쿠키</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/10 (화)</td><td>엔게티</td><td>수제 과일청</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/10 (화)</td><td>바다기정</td><td>햅쌀 증편 기정떡 50입</td><td>11/11 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/10 (화)</td><td>쥬랑쥬랑 컴퍼니</td><td>크리스마스 과자집 만들기</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/10 (화)</td><td>서미당</td><td>쌀에그타르트</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/10 (화)</td><td>제이쏩 스튜디오</td><td>유칼립민트 룸스프레이</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>마르체사</td><td>에스프레소원액 6종 선물세트</td><td>11/10 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>포밀리</td><td>바이트 치킨 100g</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>라프라레</td><td>복합 비타민엠풀 2종</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>라비움</td><td>섬유향수 룸스프레이 250ml</td><td>11/15 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>달콤새</td><td>밤티라미수 150g</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>대구백년애가</td><td>한우곱창전골 1+1</td><td>11/09 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>몽그리 아틀리에</td><td>반려동물 일러스트 오브제·키링</td><td>11/09 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>루비팩토리</td><td>겨울나무 각인 무드등</td><td>11/09 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>빗피스튜디오</td><td>강아지 위얼프렌즈 메모지 아크릴톡</td><td>11/10 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>두원</td><td>소백산 영주콩 수제두부</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>펫요</td><td>강아지 얼굴 가죽 인식표</td><td>11/09 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>메이드길</td><td>투웨이 카드지갑</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>하나비스토리</td><td>대추야자정과 100g</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>집토끼</td><td>미니 크리스마스 리스 키링</td><td>11/15 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/08 (일)</td><td>마멋상점</td><td>합장 행운 클리커 키링</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+</tbody></table></div>
+</div></details>
+<details>
+<summary>🛒 11번가 — 신청 129건 · 발표 대기 20 · 당첨 0 · 미당첨 109</summary>
+<div class="body">
+<p class="note">무료 체험단. 매일 10:00에 당첨자 발표, 당첨 시 2영업일 안에 11톡으로 개별 안내가 옵니다. 리뷰 미작성 시 다음 체험단 당첨이 제한됩니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>신청일</th><th>브랜드</th><th>상품</th><th>발표일</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>11/27 (금)</td><td>SREX</td><td>뽀모도로 자석 타이머</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>디엘리안</td><td>리바이브 하이드로겔 마스크 4매</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>넬라화장품</td><td>원데이화이트너 화이트닝 로션 120ml</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>PREPTABLE_</td><td>냉동 자숙문어 1+1</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>다잇다가게</td><td>미니 핫팩 7X9cm 10매</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>장수케어</td><td>스파이더 손발스텝퍼</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>다잇다가게</td><td>보들 극세사 수면양말</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>솜씨가</td><td>프리미엄 포기김치 5kg</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>체인미</td><td>뼈건강 칼마디아 2통</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>브이텍</td><td>리미티드엘엑스 사생활보호필름</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>브이텍</td><td>프리미엄SP 사생활보호필름</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>뷰티나무</td><td>디온세라 PDRN 연어 재생크림 70ml</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>썸잇</td><td>자석 뱀 장난감 RC 게임</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>시아꼬컴퍼니</td><td>구가명원 타트체리주스 500ml 체험형</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>시아꼬컴퍼니</td><td>구가명원 타트체리주스 선물세트 2개입</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>히아마켓</td><td>무선 LED 센서등 (화이트라이트)</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>닥터체크</td><td>원퍼데이 프리미엄 프로바이오틱스 30포</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>리얼닥터</td><td>골드 비타민C 3000</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>햇빛식품</td><td>제철 당근주스 NFC 착즙 30팩</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>햇빛식품</td><td>제주·강원도 미니 당근 2kg</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>리오메딕스</td><td>관절 어디가슈 OptiMSM 연골 60정</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>미트프라자</td><td>한명숙 곤지암식 한우소머리곰탕 5팩</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>한삽뚝딱</td><td>벤토나이트 고양이모래 18.14kg</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>아씬코스메틱</td><td>아씬 비비크림 30ml</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>일화본사직영</td><td>팅글 애사비소다 500ml 20pet</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>노프랍</td><td>토너 패드 70매 + 겔마스크팩 4개</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>미트프라자</td><td>한명숙 가마솥 얼큰 육개장 4팩</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/19 (목)</td><td>코니야스토어</td><td>GaN65W USB 멀티콘센트 4000W</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>고등어청년</td><td>가시제거 국내산 고등어 5팩</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>LINGEL</td><td>린겔 약산성 비타민 바디워시 리필 500ml</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>페린</td><td>베타글루칸 보습 앰플 세럼 50ml</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>십일층삼호</td><td>어게인 고창힐링티 블렌딩티 4종</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>십일층삼호</td><td>어게인 수원화성티 블렌딩티 4종</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>라노스가구</td><td>원목 사이드테이블</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/18 (수)</td><td>차칸컴퍼니</td><td>칸차 사피아노 맥세이프 케이스</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>SWISSPSHOP</td><td>브라질 플러그 호환 어댑터</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>-</td><td>카드 수납 맥세이프 스마트톡</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>SKROSS</td><td>월드 투 스위스·이탈리아·브라질 올인원 어댑터</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>-</td><td>DIY 2027 A4 달력 페이퍼프레임</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>sesame_salt</td><td>DIY A5 우드 이젤 달력 키트</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>잇퓨</td><td>159베리어 PDRN 판테놀 크림 50ml</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>SWISSPSHOP</td><td>남아프리카공화국 전용 어댑터</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>Q2POWER</td><td>Europe to Switzerland·Italy·Brazil 어댑터</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>Q2POWER</td><td>Europe to Australia 어댑터</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>Q2POWER</td><td>World to USA with USB 어댑터</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>멍냥빠빠</td><td>육포 져키 연어 300g</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>멍냥빠빠</td><td>육포 져키 오리고기 300g</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>리얼그램</td><td>엔드러쉬 리커버리 에너지젤 14포</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>메타리버</td><td>LD100 간 보호 건강기능식품 15포</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>멍냥빠빠</td><td>육포 져키 닭고기 300g</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>리얼그램</td><td>엔드러쉬 파워젤 40g 14포</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>리얼그램</td><td>엔드러쉬 스텝업젤 40g 14포</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>리얼그램</td><td>메타더마 애플로진 스킨업 젤리 14포</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>생활다정</td><td>긁힘없는 투명 의자다리 커버</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>SUNDAY</td><td>카스 0.1g 디지털 주방저울 CKS-1300</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>생활다정</td><td>무반전 거울 리얼미 탁상용</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>생활다정</td><td>무타공 싱크대 칼꽂이</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>펫토리아</td><td>강아지 티트리 워터리스 샴푸 150ml</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>넬라화장품</td><td>하얀눈 스피큘러 아이백 크림 10ml</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>넬라화장품</td><td>하얀눈 다크스팟 코렉터 크림 마스크 70ml</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>비글로어</td><td>간건강 밀크씨슬 비타민B 30정</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>비글로어</td><td>비타민C 1000mg 30정</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>야스티</td><td>순 땅콩 &amp; 말차 스프레드 200g</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>에이센트</td><td>에센셜 고체 탈취제</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>밥도둑믿음반찬</td><td>김치·볶음·무침·조림 반찬 100종 (오이소박이)</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>아이엔헤어앤뷰티</td><td>햅스 아미노 큐틴 샴푸 300</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>못골농업회사</td><td>영호진미 백미 3kg 무훈증 당일도정</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>센테라</td><td>리코센 율무-결 스크럽 클렌저 160g</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>노프랍</td><td>겔 미스트 2종 (핑크 콜라겐)</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>비건리비건</td><td>밀크형 거품 클렌징 100ml</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>비건리비건</td><td>히알루론산 실크 보습 크림 50ml</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>비건리비건</td><td>판테놀 히알루론산 허니 세럼 52ml</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>밥도둑믿음반찬</td><td>명품반찬세트 7종</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>밥도둑믿음반찬</td><td>어머니의 손맛 반찬</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>밥도둑믿음반찬</td><td>볶음·조림·나물 반찬</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>극세사 발매트 60x40 커피색</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>극세사 발매트 60x40 연핑크</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>극세사 발매트 60x40 회색</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>초강력 투명 실리콘 양면테이프 2개</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>극세사 발매트 60x40 연파랑</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>극세사 발매트 60x40 연두색</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>극세사 발매트 60x40 연커피</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>극세사 발매트 60x40 자주색</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>A4 양면 색종이 100매 연보라</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>ELION</td><td>A4 양면 색종이 100매 연하늘</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>꼬모노보</td><td>COMO 나나 실크 코튼 니트</td><td>11/19 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>PROTOMARKET</td><td>KLIKO 식기세척기 세제 캡슐 디스펜서</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>PROTOMARKET</td><td>보쉬 18V 호환 배터리 캐리어 4구</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>gustus</td><td>리스앤리드 비건 레티놀 탄력 앰플</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>gustus</td><td>리스앤리드 나이아신아마이드 10% 앰플</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>gustus</td><td>리스앤리드 PDRN 엑소좀 앰플 세럼</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>솜씨당</td><td>크리스마스 종이 리스 DIY 키트</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>솜씨당</td><td>크리스마스 데코덴 키링 DIY 3개세트</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>코코로모</td><td>프리미엄 유리병 디퓨저 200ml 2병</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 캘리그라피</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 감성 일러스트</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 벽걸이달력 명화 칼 라르손</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 자연 풍경 사진</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 벽걸이달력 명화 기요맹</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 일러스트 캘리그라피</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 벽걸이달력 2개월 2단 (트윈캘린더)</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 풍경 사진 여행</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 모네 명화</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 유럽 풍경 사진</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 벽걸이달력 3개월 음력 큰글씨</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 벽걸이달력 북유럽 감성 패턴</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 벽걸이달력 명화 그랜마 모지스</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 모던 숫자판</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 심플 숫자판</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 대형 벽걸이달력 큰글씨 파스텔</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 큰글씨 3단 숫자판</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 대형 벽걸이달력 4절 그랜드</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/12 (목)</td><td>큰솔마켓</td><td>2027년 3단 벽걸이달력 3단 칼라 숫자판</td><td>11/13 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>리오메딕스</td><td>혈당 어디가슈 커피 30포</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>리오메딕스</td><td>손가락·무릎 MSM 온열 마사지크림</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>아이레</td><td>프리미엄 세탁세제 2.5L</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>아이레</td><td>프리미엄 주방세제 2.5L</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>마유미</td><td>아이레 프리미엄 섬유유연제 2.5L</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/11 (수)</td><td>넬라화장품</td><td>하얀눈 광채 톤업크림 50g</td><td>11/18 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>뉴웰모어</td><td>유기농 하스카프베리 120정 2통</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>덴티스테</td><td>전해질 이온음료 리플로 ORS 100ml 12개</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>웰리브플러스</td><td>제주 타이벡 노지 감귤 3kg</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>사라푸드몰</td><td>신세계푸드 고구마파이 냉동생지 30개입</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>못골농업회사</td><td>영호진미 현미 5분도 3kg</td><td>11/16 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>Dermelix</td><td>더멜릭스 PDRN EGF 포어 크림</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>avea</td><td>아베아 스칼프 헤어토닉 10ml</td><td>11/11 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>훔볼트</td><td>원두커피 200g 묵직 블렌딩</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>obalab</td><td>오바랩 삼각 카스테라</td><td>11/12 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/09 (월)</td><td>SOMO소모</td><td>SOMO 고체 탈취제 340g</td><td>11/11 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+</tbody></table></div>
+</div></details>
+<details>
+<summary>📝 리뷰노트 — 신청 147건 · 발표 대기 35 · 당첨 0 · 미당첨 71</summary>
+<div class="body">
+<p class="note">배송형 체험단. 블로그 단일 채널만 사용하고, 리뷰는 사진 15장 이상·1,000자 이상·동영상 또는 GIF·공정위 문구 표기가 기본 미션입니다. 사이트가 누적 신청 수를 보여주지 않아 누적값은 기록 합계입니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>신청일</th><th>주최</th><th>상품</th><th>발표일</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>11/28 (토)</td><td>뉴젠랩</td><td>엑스트라버진 올리브유 30캡슐</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>매일볼일</td><td>오늘도3분플럼 똥매실 7일분</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>세렉소</td><td>시카 엑소좀 진정 토너 150ml</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>스리크</td><td>스키장갑</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>창녕도리원</td><td>맛소스 1.5</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>더바른컴퍼니</td><td>말굽보감</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/28 (토)</td><td>자르빅</td><td>패딩바지</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>닥터클라우더</td><td>하이 프리미엄 캣 시니어라이트 1.5kg</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>나린미</td><td>바른 한 끼 생식 파우치 14포</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>천온진</td><td>산삼온진 1상자</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>빌온</td><td>뽀야안 글루타치온 콜라겐</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>빌온</td><td>판맥오틴 모발영양제</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>대한물산</td><td>STEMCERA 톤업크림 50ml</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/27 (금)</td><td>Livingbaekseo</td><td>순수한겹 페이스타월 100매</td><td>12/08 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>캣디피</td><td>닭안심살 저염 프레시트릿 100g</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>엠지낭만푸드</td><td>꼬꼬동 500g</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>인포레스트</td><td>피톤치드 500ml</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>플라워팜팜</td><td>꽃다발</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>비오진</td><td>톤업선크림</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>지케이나루</td><td>밀라니즈 핸드백 1종</td><td>12/06 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>개안아</td><td>강아지 야채 우유껌 3종세트</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>쁘띠메메</td><td>포토마그넷 커스텀 굿즈</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>스칼프본</td><td>샴푸브러쉬</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>너티퍼센트</td><td>매트블룸틴트 02 미니</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>오늘칼국수</td><td>김치만두 4인분</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/26 (목)</td><td>오늘칼국수</td><td>매운만두 3인분</td><td>12/07 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>카킷</td><td>카페인캔디 8정 16g x 3팩</td><td>12/03 (목)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>베리라벨</td><td>빌베리 14개입</td><td>12/06 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>봉봉스튜디오</td><td>트리 티라이트 캔들 세트</td><td>12/06 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>바로소스</td><td>불족소스 2.2kg + 마늘소스 1.05kg</td><td>12/06 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>룬</td><td>맨투맨 9종 중 택1</td><td>12/06 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/25 (수)</td><td>백화떡집</td><td>밥알모시인절미 4kg</td><td>12/06 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>페스트북</td><td>도서 &lt;인생은 덤&gt;</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>페스트북</td><td>도서 &lt;밥 먹었어?&gt;</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>페스트북</td><td>도서 &lt;그래도, 사랑이야&gt;</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>페스트북</td><td>도서 &lt;알밤 세 톨&gt;</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>페스트북</td><td>도서 &lt;판다 신드롬&gt;</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>페스트북</td><td>도서 &lt;AI 시대의 ASK 공부법&gt;</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>천싸요</td><td>극세사 원단 2마</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>레이어라벨</td><td>발받침대 스트레칭보드 + 마사지볼</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/24 (화)</td><td>덴리브</td><td>크리스탈 칫솔 12개입 + 고불소 치약</td><td>12/05 (토)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>특별한맛</td><td>전복 볶음고추장 250g 2병</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/23 (월)</td><td>도서</td><td>시집 1권</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>메디온펫</td><td>강아지 눈 영양제 티어스루틴 70정</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/23 (월)</td><td>감미로이</td><td>스틱초콜릿 12구 세트</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>단디잇</td><td>매콤찬 고추다짐이 2종</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>수풀미디어</td><td>플로리스트 꽃도감 컬러링북</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>아나파</td><td>손목보호대 하드 2개</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>아나파</td><td>미세전류 저주파 팔 마사지기</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>대궐막국수</td><td>옹심이칼국수 밀키트 2인분 + 김치</td><td>11/29 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/23 (월)</td><td>연남동와이탑</td><td>비프웰링턴 밀키트</td><td>11/29 (일)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>메디셜</td><td>헬리컷 1개월</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/23 (월)</td><td>웰니스이즈</td><td>골든핏 파이토 프로틴</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/23 (월)</td><td>함소아제약</td><td>쿵푸팬더 프로틴 리치초코 12팩</td><td>12/04 (금)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/23 (월)</td><td>뉴드</td><td>드립백</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/23 (월)</td><td>엄마회사</td><td>사랑해 돈까스소스 500g</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/23 (월)</td><td>페스트북</td><td>도서 &lt;구름 너머 나라&gt; 1권</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/22 (일)</td><td>마음이든</td><td>호두정과 선물세트</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>온샘코리아</td><td>라라센트 퍼퓸 핸드워시 3종</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>아르킨</td><td>로이 터치 머쉬룸 우드 조명</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>다라스토어</td><td>메론다라 쫀드기 10개입</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>휴렉스</td><td>적외선 온열 국소부위패드</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>휴렉스</td><td>적외선 온열 찜질기 CP002</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>오늘칼국수</td><td>고기·김치·매운 만두 세트</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>플로빈</td><td>리페어 밸런싱 크림 + 아로마 롤온</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>베이킹맘</td><td>아머랜드 크림치즈 + 버터</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>유하네상점</td><td>하트스티커 유광아트지 500매</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>서율푸드</td><td>양념게장 600g</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/22 (일)</td><td>붱순이 팩토리</td><td>오란다 10개입</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/22 (일)</td><td>그립뱅크</td><td>듀얼 충전식 손난로 F2</td><td>—</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/22 (일)</td><td>포켓샐러드</td><td>샐러드 3종 세트</td><td>11/30 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>테라프</td><td>무릎·발목 젤 슬리브</td><td>12/02 (수)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>유기종</td><td>뉴젠랩 엑스트라버진 올리브오일 캡슐</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>큐티샵</td><td>알찬문구세트2 + 오리집게3</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>더싹</td><td>힐스킨 에어리 풋 오일 200ml</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>사주팔자희망등대</td><td>띠별 탁상캘린더 + 부적키링</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>에스제이</td><td>원예자재 1종</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>라이프휴</td><td>편백탈취제</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>도나앤데코</td><td>365 레이어드 다이어리 1권</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>도나앤데코</td><td>2027 벽달력 1개</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>푸데푸데</td><td>오트밀 플레이트</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>박스포유</td><td>OPP테이프</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>박스포유</td><td>기성품 골판지 택배박스</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>리빙올데이</td><td>비플랜 우드 방문 손잡이</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/21 (토)</td><td>제이엔힐</td><td>바르는 향수 키링</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/21 (토)</td><td>마음이든</td><td>수제 호두정과 답례품 120g 2세트</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>범비7</td><td>원적외선 매직기 + 롤 브러시</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>양희경</td><td>간젓장 350g</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>도서출판</td><td>세상에서 가장 쉬운 영문법 (도서)</td><td>12/01 (화)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/20 (금)</td><td>리쥬잇</td><td>글로루 윈 에센셜 1박스</td><td>12/01 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>서해건강마을</td><td>베르베린 파인 60정</td><td>11/30 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/20 (금)</td><td>덴리브</td><td>휴대용 치약 코팅칫솔</td><td>11/30 (월)</td><td><span class="tag wait">발표 대기</span></td></tr>
+<tr><td>11/19 (목)</td><td>비타민나무</td><td>비타민나무잎차 30개입</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>눕지</td><td>콘 괄사 1개</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>옴니도르</td><td>베개</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>바오앤</td><td>플렉시젠 강아지 관절 영양제 90정</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>프제나</td><td>액상면봉 100ea</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>수쿰빗</td><td>셀렉트 카오팟 소스 300g</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/17 (화)</td><td>이이드</td><td>금강수림 육개장 1kg</td><td>11/28 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>제철미식가</td><td>제철 홍가리비 3kg</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>이니스윌</td><td>쉬데카 스팟젤</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>데일리담</td><td>유리창 안개시트지 1M x 5M</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>데일리담</td><td>미끄럼방지 벌집 매트</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>코지유</td><td>방수패드 M 100x150cm</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>거꾸로</td><td>소스통 2개 + 노즐 2개</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>아오테라 네이처</td><td>라키위 마누카꿀 UMF15+</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>아트모스랩</td><td>노모어스멜 99맥스 고체 탈취제</td><td>—</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>아이오투아</td><td>메디제이 카밍크림 100ml</td><td>—</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/16 (월)</td><td>나니스펫푸드</td><td>애견 수제간식 세트</td><td>—</td><td><span class="tag unk">발표일 미확인</span></td></tr>
+<tr><td>11/16 (월)</td><td>잠이든플러스</td><td>한달분 1BOX</td><td>11/27 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>한땀한땀</td><td>YB1등급 시나몬가루</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>포데르마</td><td>아쿠아 배리어 유브이 에센스 선크림</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>덴리브</td><td>논슬립 칫솔 12개입 + 고불소 치약</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>브릿지뷰</td><td>TFCC 두줄 손목보호대</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>Volvik</td><td>넥워머 + 귀마개 + 비니</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/15 (일)</td><td>시래</td><td>장벽젤크림</td><td>11/26 (목)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>벨라맥스</td><td>강아지 덴탈껌</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>벨라맥스</td><td>강아지 관절 영양제 콘드로이친</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>떡미당</td><td>이순실 고향 수리취인절미</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>마스터파머</td><td>푸룬 주스 세트 24포</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>테론</td><td>액티브 클리어 바디워시 500g</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>테리크</td><td>호텔 수건 10장</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>포플리</td><td>오드뚜왈렛 조이가든 No.9</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>해피함피</td><td>DO 100 플래너</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>뮬랭 듀 몽드</td><td>쿠키 키트</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>산로아웃도어</td><td>메리노울 등산양말 2켤레</td><td>—</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>한국베리팜</td><td>맛식초 1,000ml</td><td>—</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>멜로우스페이스</td><td>실리콘 전자레인지 돔 커버 25cm</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>바이래브</td><td>도난방지 여행가방</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>로라네이처</td><td>비건 퍼퓸 핸드크림 30ml</td><td>11/25 (수)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/14 (토)</td><td>안녕쌍화</td><td>쌍화스틱 10g x 14포</td><td>11/17 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>돌쇠네식품</td><td>소고기육전 500g</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>농협식품</td><td>저당 통팥 찹쌀떡 8개입</td><td>11/20 (금)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>닥터비렘</td><td>식물성 멜라토닌 수면워터 100ml</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>레디홈</td><td>폴리글러브 위생장갑 200매</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>레디홈</td><td>메디클리아 물티슈 72매 2개</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>코어스코리아</td><td>셀프 창문 단열시트</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>유스톤애플</td><td>부사 사과 5kg 소과</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>신망애이룸터</td><td>참기름·들기름·볶음깨 선물세트</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>샘물자리</td><td>샘물국수 900g + 오곡누룽지 300g</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>태초김</td><td>무조미 구운 곱창김 36봉</td><td>11/21 (토)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>휴담</td><td>테아닌 스트레스 리커버리</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>닥터메타</td><td>베나센 은행잎추출물 120정</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>인사이드펫</td><td>프라임 프로바이오틱스</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>펫뮤어</td><td>조인트딧 강아지 연골질결합제</td><td>11/22 (일)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>클라로스위스</td><td>애견용 정수기 저그+필터</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
+<tr><td>11/13 (금)</td><td>FLUTY</td><td>플루티 펫 고체탈취제 240ml</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
+</tbody></table></div>
+</div></details>
+<footer>
+Notion 날짜별 신청 목록에서 옮겨 적은 개인용 기록입니다. 배송지·연락처·계정·블로그 주소는 담지 않았습니다.<br>
+발표일이 지난 항목은 플랫폼 집계(누적 당첨 0건)를 기준으로 미당첨으로 표기했습니다.
+</footer>
+</div></body></html>
