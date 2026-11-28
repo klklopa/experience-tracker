@@ -1,126 +1,615 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>체험단 신청 현황</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="쌀 비서실">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#241711">
+<meta name="description" content="쌀 비서실 — 체험단·출석체크·쇼핑·관심 종목까지 6개 파트를 한 화면에서">
+<title>쌀 비서실</title>
 <style>
-:root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --muted:#6b7280; --line:#e5e7eb;
-  --accent:#3b5bdb; --accent-soft:#eef2ff; --warn:#b45309; --warn-soft:#fef3c7;
-  --bad:#9ca3af; --good:#047857; --good-soft:#d1fae5;
+:root{--r:22px;--font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#241711; --bg-2:#2e1e15; --card:#2e1e16; --card-2:#37251a; --line:#4b3423;
+  --ink:#fff4e6; --ink-dim:#e7cfba; --muted:#b89b84;
+  --coral:#ff9c85; --coral-soft:#452a22; --coral-ink:#ffb7a4;
+  --butter:#ffd68a; --butter-soft:#43331c; --butter-ink:#ffdf9f;
+  --purple:#c4a8ff; --purple-soft:#362a4a; --purple-ink:#d2bcff;
+  --mint:#8fefcb; --mint-soft:#1e3b32; --mint-ink:#9df2d3;
+  --terra:#e8825f; --gray-soft:#3a281d;
+  --shadow:0 20px 42px rgba(0,0,0,.38);
+  --stage-a:#ffb27a; --stage-b:#3a2a5e; --stage-c:#1b4a5c;
+  --sky1:#3c3f7d; --sky2:#8b6a9e; --sky3:#ffb27a;
+  --sea1:#2aa2b8; --sea2:#0e5470; --sea3:#0a3a52;
+  --sun:#fff2c6; --foam:#c8fff0;
+  --deck:#8a5c39; --deck2:#7a4e2f; --deckline:#573a24;
+  --wood:#c08a55; --wood-d:#8a5a34; --wood-l:#dcaa76;
+  --rattan:#f0d8ab; --terra-pot:#cf7050; --leaf:#59a87c; --leaf2:#3f8462;
+  --neon:#ff9c85; --neon-sub:#8fefcb;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0f1115; --card:#171a21; --ink:#e8eaed; --muted:#9aa3af; --line:#272b34;
-    --accent:#8ea2ff; --accent-soft:#1e2436; --warn:#fbbf24; --warn-soft:#2a2314;
-    --bad:#6b7280; --good:#34d399; --good-soft:#12291f;
-  }
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#fdf3e4; --bg-2:#f8e7d0; --card:#fffcf6; --card-2:#fdf1df; --line:#eed9bd;
+  --ink:#3d2a1c; --ink-dim:#6f5641; --muted:#9c8067;
+  --coral:#dd6249; --coral-soft:#fde5da; --coral-ink:#bd4a33;
+  --butter:#f7c34e; --butter-soft:#fdf0cd; --butter-ink:#946009;
+  --purple:#7a55d8; --purple-soft:#efe8fd; --purple-ink:#5f3cba;
+  --mint:#23a97f; --mint-soft:#dff6ec; --mint-ink:#137a5a;
+  --terra:#d2694a; --gray-soft:#f6e9d7;
+  --shadow:0 16px 34px rgba(150,101,58,.16);
+  --stage-a:#cdeaf6; --stage-b:#ffe9cf; --stage-c:#e9f7f4;
+  --sky1:#a9dcf0; --sky2:#cfe9ee; --sky3:#ffdcab;
+  --sea1:#63cfe0; --sea2:#2f9cb8; --sea3:#1f7f9c;
+  --sun:#fff6d0; --foam:#ffffff;
+  --deck:#eec89b; --deck2:#e3b787; --deckline:#c99a63;
+  --wood:#c9955f; --wood-d:#a2703f; --wood-l:#e2b785;
+  --rattan:#f9e6c4; --terra-pot:#d5805f; --leaf:#56a077; --leaf2:#3f8462;
+  --neon:#e8635a; --neon-sub:#1f9c76;
 }
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  line-height:1.55; -webkit-text-size-adjust:100%;
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-.wrap{max-width:1040px; margin:0 auto; padding:28px 18px 64px}
-header h1{font-size:1.55rem; margin:0 0 6px; letter-spacing:-.02em}
-header p{margin:0; color:var(--muted); font-size:.92rem}
-.updated{margin-top:10px; display:inline-block; font-size:.78rem; color:var(--muted);
-  border:1px solid var(--line); border-radius:999px; padding:3px 10px}
-h2{font-size:1.12rem; margin:38px 0 14px; letter-spacing:-.01em}
-h3{font-size:.98rem; margin:22px 0 10px}
-.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
-.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
-.card .name{font-size:.86rem; color:var(--muted)}
-.card .big{font-size:1.9rem; font-weight:700; letter-spacing:-.03em; margin:2px 0 2px}
-.card .sub{font-size:.8rem; color:var(--muted)}
-.bar{height:8px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:12px; display:flex}
-.bar span{display:block; height:100%}
-.bar .wait{background:var(--warn)}
-.bar .win{background:var(--good)}
-.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:.76rem; color:var(--muted); margin-top:10px}
-.legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px}
-.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card)}
-table{border-collapse:collapse; width:100%; font-size:.86rem; min-width:520px}
-th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
-th{font-size:.76rem; text-transform:none; color:var(--muted); font-weight:600; background:transparent; white-space:nowrap}
-tr:last-child td{border-bottom:none}
-td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
-.tag{display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:999px; white-space:nowrap}
-.tag.wait{background:var(--warn-soft); color:var(--warn)}
-.tag.lost{background:transparent; color:var(--bad); border:1px solid var(--line)}
-.tag.unk{background:transparent; color:var(--muted); border:1px dashed var(--line)}
-.tag.win{background:var(--good-soft); color:var(--good)}
-.cal{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
-.cal .day{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px}
-.cal .day .d{font-weight:700; font-size:.9rem; margin-bottom:2px}
-.cal .day .cnt{font-size:.76rem; color:var(--accent); margin-bottom:8px}
-.cal ul{margin:0; padding-left:0; list-style:none; font-size:.82rem}
-.cal li{padding:4px 0; border-top:1px solid var(--line)}
-.cal li:first-child{border-top:none}
-.cal .pf{font-size:.72rem; color:var(--muted); display:block}
-details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin-bottom:12px}
-details summary{cursor:pointer; padding:14px 0; font-weight:600; font-size:.95rem; list-style:none}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(110% 55% at 82% -8%, rgba(255,156,133,.22), transparent 62%),
+    radial-gradient(90% 45% at 6% 4%, rgba(196,168,255,.18), transparent 60%),
+    radial-gradient(120% 55% at 50% 104%, rgba(143,239,203,.12), transparent 65%);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 0 104px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;justify-content:space-between;
+  padding:12px 16px;background:linear-gradient(180deg,var(--bg) 58%,rgba(0,0,0,0));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:40px;height:40px;flex:0 0 40px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#c4a8ff,#7b4fd6);color:#fff;font-weight:800;font-size:19px;
+  box-shadow:0 7px 16px rgba(123,79,214,.35), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.brand h1{font-size:1.06rem;margin:0;letter-spacing:-.03em;line-height:1.25}
+.brand p{margin:1px 0 0;font-size:.72rem;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  font-size:.7rem;font-weight:800;white-space:nowrap;
+  background:var(--gray-soft);color:var(--muted);border:1px solid var(--line);
+}
+.badge.on{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
+.badge.off{background:var(--gray-soft);color:var(--muted);border-color:var(--line)}
+.badge.live{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(143,239,203,.2)}
+.dot.amber{color:var(--butter);box-shadow:0 0 0 3px rgba(255,214,138,.2)}
+.icon-btn{
+  width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-size:1rem;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.icon-btn:active{transform:scale(.94)}
+
+/* ---------- cards ---------- */
+.card{
+  margin:12px 14px 0;background:linear-gradient(175deg,var(--card),var(--card-2));
+  border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:var(--butter-soft);color:var(--butter-ink);font-size:.74rem;font-weight:800;
+}
+.hero-title{font-size:1.34rem;line-height:1.3;letter-spacing:-.04em;margin:12px 0 6px}
+.hero-title em{font-style:normal;color:var(--coral-ink)}
+.hero-sub{margin:0;color:var(--ink-dim);font-size:.84rem;line-height:1.55}
+.pillrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  font-size:.71rem;font-weight:700;background:var(--gray-soft);border:1px solid var(--line);color:var(--ink-dim);
+}
+.pill.live{color:var(--mint-ink);background:var(--mint-soft);border-color:transparent}
+.pill.amber{color:var(--butter-ink);background:var(--butter-soft);border-color:transparent}
+.pill.who{color:var(--purple-ink);background:var(--purple-soft);border-color:transparent}
+.pill .mini{
+  width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:.58rem;
+  background:linear-gradient(150deg,#c4a8ff,#7b4fd6);color:#fff;font-weight:800;
+}
+
+/* ---------- stage ---------- */
+.stage{
+  position:relative;margin-top:14px;border-radius:20px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(165deg,var(--stage-a),var(--stage-b) 52%,var(--stage-c));
+}
+.scene{display:block;width:100%;height:auto}
+.iso-sky{fill:url(#skyGrad)}
+.skyStop1{stop-color:var(--sky1)} .skyStop2{stop-color:var(--sky2)} .skyStop3{stop-color:var(--sky3)}
+.iso-sea{fill:var(--sea1)} .iso-sead{fill:var(--sea2);opacity:.85}
+.iso-sun{fill:var(--sun)}
+.iso-sun-halo{fill:var(--sun);opacity:.22}
+.iso-horizon{stroke:var(--foam);stroke-width:1.6;opacity:.55}
+.iso-island{fill:var(--sea3);opacity:.55}
+.iso-boat{fill:#fff;opacity:.9}
+.iso-wave{fill:none;stroke:var(--foam);stroke-width:1.5;stroke-linecap:round}
+.iso-spark{stroke:var(--foam);stroke-width:2.4;stroke-linecap:round;opacity:.75}
+.iso-edgeline{fill:var(--terra);opacity:.55}
+.iso-deck{fill:var(--deck)}
+.iso-deckline{stroke:var(--deckline);stroke-width:1.6;opacity:.45}
+.iso-sunpatch{fill:var(--sun);opacity:.13}
+.iso-slat{fill:var(--deck)}
+.iso-slat2{fill:var(--deck2)}
+.iso-beam{fill:var(--wood-d)}
+.iso-skirting{fill:var(--wood-d);opacity:.85}
+.iso-shelfboard{fill:var(--wood-l)}
+.iso-bottle-coral{fill:#ff8f76} .iso-bottle-mint{fill:#68d6b4}
+.iso-bottle-butter{fill:#f6c463} .iso-bottle-purple{fill:#b39bf0}
+.iso-bottleneck{fill:#fff6ea;opacity:.55}
+.iso-bottlesheen{fill:#fff;opacity:.22}
+.iso-glassware{fill:#dfeff0;opacity:.6}
+.iso-glassstem{stroke:#e6f2f2;stroke-width:1.6;opacity:.75}
+.iso-neonboard{fill:#2c1c2e;opacity:.92}
+.iso-neon{fill:var(--neon);font:800 17px var(--font);text-anchor:middle;letter-spacing:1.4px;filter:url(#neonGlow)}
+.iso-neonsub{fill:var(--neon-sub);font:700 6.4px var(--font);text-anchor:middle;letter-spacing:1px;opacity:.9}
+.iso-neonicon{fill:none;stroke:var(--neon-sub);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;opacity:.95}
+.iso-cord{stroke:var(--wood-l);stroke-width:1.6;opacity:.7}
+.iso-pendant{fill:var(--rattan)}
+.iso-pendantglow{fill:#ffd68a;opacity:.22}
+.iso-pendantbulb{fill:#fff1c4}
+.iso-counter-t{fill:var(--wood-l)} .iso-counter-l,.iso-counter-r{fill:var(--wood-d)}
+.iso-countertop-t{fill:#f3dcb6} .iso-countertop-l,.iso-countertop-r{fill:var(--wood)}
+.iso-counterline{stroke:#00000022;stroke-width:1.4}
+.iso-beer{fill:#f2b24a;opacity:.95}
+.iso-foam,.iso-foam2{fill:#fffaf0}
+.iso-glassbase{fill:#e4f1f1;opacity:.8}
+.iso-cocktail{fill:#ff8f76}
+.iso-cocktail2{fill:#ffb27a} .iso-cocktail3{fill:#8fefcb}
+.iso-cocktailrim{fill:#fff6ea;opacity:.75}
+.iso-garnish{fill:#8fefcb}
+.iso-straw{stroke:#ffd68a;stroke-width:1.6;stroke-linecap:round}
+.iso-shaker{fill:#dfe9ea}
+.iso-shakertop{fill:#b9cdd0}
+.iso-bowl{fill:var(--wood-l)}
+.iso-stoolshadow{fill:#3a2318;opacity:.18}
+.iso-stoolleg{fill:var(--wood-d)}
+.iso-stoolbase{fill:var(--wood-d)}
+.iso-stoolseat{fill:var(--coral)}
+.iso-rug{fill:var(--rattan);opacity:.92}
+.iso-rug-in{fill:none;stroke:var(--terra);stroke-width:1.6;opacity:.45}
+.iso-rugline{stroke:var(--terra);stroke-width:1;opacity:.2}
+.iso-tableshadow{fill:#3a2318;opacity:.18}
+.iso-tableleg{fill:var(--wood-d)}
+.iso-tabletop{fill:var(--terra-pot)}
+.iso-tabletop2{fill:#f3d0ae;opacity:.6}
+.iso-pot-t{fill:var(--terra-pot)} .iso-pot-l,.iso-pot-r{fill:#b45f42}
+.iso-potrim{fill:#b45f42}
+.iso-leaf{fill:var(--leaf)} .iso-leaf2{fill:var(--leaf2)}
+.iso-railpost{fill:var(--wood)}
+.iso-rail,.iso-rail2{fill:none;stroke:var(--wood);stroke-width:3.4;stroke-linecap:round}
+.iso-rail2{stroke-width:2.2;opacity:.75}
+.iso-string{fill:none;stroke:var(--wood-l);stroke-width:1.2;opacity:.7}
+.iso-bulb{fill:#fff3c4}
+.iso-bulbglow{fill:#ffd68a;opacity:.3}
+.sami-shadow{fill:#3a2318;opacity:.3;filter:blur(3px)}
+.sami{transform-box:fill-box;transform-origin:center bottom;cursor:pointer}
+.sami:focus{outline:none}
+.sami:focus-visible .sami-body{stroke:var(--butter);stroke-width:2.5}
+.sami-float{animation:float 4.2s ease-in-out infinite}
+.sami-body{fill:url(#samiGrad)}
+.sami-shine{fill:#fff;opacity:.22}
+.sami-eye{fill:#2a1840}
+.sami-cheek{fill:#ff9ec4;opacity:.62}
+.sami-mouth{fill:none;stroke:#2a1840;stroke-width:2;stroke-linecap:round}
+.sami-arm{fill:none;stroke:#9670e6;stroke-width:6;stroke-linecap:round}
+.sami-bow{fill:var(--coral)}
+.sami-flower{fill:var(--butter)}
+.sami-flower-c{fill:var(--terra)}
+.sami-tag rect{fill:var(--card);stroke:var(--line);stroke-width:1}
+.sami-tag text{fill:var(--ink);font-size:12.5px;font-weight:700;text-anchor:middle;font-family:var(--font)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion: reduce){.sami-float{animation:none}}
+
+.bubble{
+  position:absolute;left:12px;right:12px;top:10px;padding:11px 13px;border-radius:15px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  font-size:.79rem;line-height:1.5;color:var(--ink);
+  opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .22s,transform .22s;
+}
+.bubble.show{opacity:1;transform:none;pointer-events:auto}
+.bubble::after{
+  content:"";position:absolute;left:46%;bottom:-6px;width:12px;height:12px;background:var(--card);
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);
+}
+.bubble b{font-weight:800}
+.stage-note{margin:10px 2px 0;text-align:center;font-size:.7rem;color:var(--muted)}
+
+/* ---------- part buttons ---------- */
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.part{
+  display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 6px;border-radius:15px;
+  border:1px solid transparent;font-size:.75rem;font-weight:800;transition:transform .12s;
+}
+.part:active{transform:scale(.96)}
+.part[data-part="gift"]{background:var(--coral-soft);color:var(--coral-ink)}
+.part[data-part="checkin"]{background:var(--mint-soft);color:var(--mint-ink)}
+.part[data-part="shop"]{background:var(--butter-soft);color:var(--butter-ink)}
+.part[data-part="event"]{background:var(--purple-soft);color:var(--purple-ink)}
+.part[data-part="aluko"]{background:var(--coral-soft);color:var(--coral-ink)}
+.part[data-part="soxl"]{background:var(--mint-soft);color:var(--mint-ink)}
+.part[data-part="routine"]{background:var(--gray-soft);color:var(--ink-dim)}
+.pt-dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px;background:currentColor;opacity:.75}
+
+/* ---------- report rows ---------- */
+.report-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-top:1px solid var(--line);text-align:left}
+.report-row:first-of-type{border-top:0;padding-top:4px}
+.report-ic{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;background:var(--purple-soft);font-size:1rem}
+.report-tx{flex:1;min-width:0}
+.report-tx b{display:block;font-size:.84rem;letter-spacing:-.02em}
+.report-tx i{font-style:normal;font-size:.69rem;color:var(--muted)}
+.report-arrow{color:var(--muted);font-size:1rem}
+
+/* ---------- schedule ---------- */
+.sched-list{list-style:none;margin:12px 0 0;padding:0}
+.sched{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid var(--line)}
+.sched:first-child{border-top:0;padding-top:2px}
+.sched-ic{
+  width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;
+  background:var(--butter-soft);font-size:.95rem;
+}
+.sched-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.sched-tx b{font-size:.82rem;font-weight:800;letter-spacing:-.02em}
+.sched-tx i{font-style:normal;font-size:.7rem;color:var(--muted)}
+
+/* ---------- section ---------- */
+.sec{margin:20px 14px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sec-head h2{font-size:.98rem;margin:0;letter-spacing:-.03em}
+.sec-head span{font-size:.7rem;color:var(--muted)}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.active{display:block;animation:fade .26s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.view-hero{
+  margin:12px 14px 0;padding:16px;border-radius:var(--r);position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.view-hero::after{
+  content:"";position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,138,.35),transparent 70%);pointer-events:none;
+}
+.view-hero .vh-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.view-hero .vh-ic{font-size:1.5rem}
+.view-hero h2{margin:0;font-size:1.12rem;letter-spacing:-.035em}
+.view-hero .vh-sub{margin:8px 0 0;font-size:.79rem;color:var(--ink-dim);position:relative;z-index:1}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px}
+.stat .k{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.stat .v{font-size:1.38rem;font-weight:800;letter-spacing:-.045em;line-height:1.2;margin-top:2px}
+.stat .v small{font-size:.66rem;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+.stat .s{font-size:.66rem;color:var(--muted);margin-top:2px}
+.bar{display:flex;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%}
+.bar .wait{background:var(--butter)}
+.bar .lost{background:var(--line)}
+.bar .win{background:var(--mint)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px;font-size:.64rem;color:var(--muted)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+/* ---------- calendar (체험단) ---------- */
+.cal{display:grid;gap:9px}
+.cal .day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px}
+.cal .day .d{font-weight:800;font-size:.84rem;letter-spacing:-.02em}
+.cal .day .cnt{font-size:.7rem;color:var(--coral-ink);font-weight:800;margin-bottom:4px}
+.cal ul{list-style:none;margin:6px 0 0;padding:0;font-size:.76rem;color:var(--ink-dim)}
+.cal li{padding:4px 0;border-top:1px dashed var(--line)}
+.cal li:first-child{border-top:0}
+.cal .pf{display:block;font-size:.64rem;color:var(--muted)}
+
+/* ---------- details / table ---------- */
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 9px;padding:0 13px}
+details summary{
+  cursor:pointer;list-style:none;padding:13px 0;font-weight:800;font-size:.82rem;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;letter-spacing:-.02em;
+}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"＋"; float:right; color:var(--muted)}
+details summary::after{content:"＋";color:var(--coral-ink);font-weight:700;flex:0 0 auto}
 details[open] summary::after{content:"－"}
-details .body{padding:0 0 16px}
-.rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px}
-.rules .card ul{margin:8px 0 0; padding-left:18px; font-size:.85rem}
-.rules .card li{margin:4px 0}
-.note{font-size:.8rem; color:var(--muted); margin-top:10px}
-.month{font-size:.86rem; font-weight:700; margin:18px 0 8px; color:var(--muted)}
-footer{margin-top:44px; font-size:.78rem; color:var(--muted); border-top:1px solid var(--line); padding-top:14px}
-a{color:var(--accent); text-decoration:none}
-a:hover{text-decoration:underline}
-@media (max-width:560px){
-  .wrap{padding:22px 14px 48px}
-  header h1{font-size:1.3rem}
-  .card .big{font-size:1.6rem}
+details .body{padding:0 0 12px}
+.note{font-size:.72rem;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.tablewrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:14px;background:var(--card-2)}
+table{border-collapse:collapse;width:100%;font-size:.73rem;min-width:390px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.64rem;color:var(--muted);font-weight:800;white-space:nowrap;position:sticky;top:0;background:var(--card);z-index:1}
+tr:last-child td{border-bottom:0}
+td{color:var(--ink-dim)}
+.tag{display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.tag.wait{background:var(--butter-soft);color:var(--butter-ink)}
+.tag.lost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.tag.unk{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.tag.win{background:var(--mint-soft);color:var(--mint-ink)}
+
+.searchbar{display:flex;gap:7px;margin:0 0 9px}
+.searchbar input{
+  flex:1;min-width:0;padding:10px 13px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:.8rem;font-family:inherit;
+}
+.searchbar input::placeholder{color:var(--muted)}
+.searchbar button{
+  padding:0 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);
+  font-size:.72rem;font-weight:800;color:var(--coral-ink);white-space:nowrap;
+}
+.hits{font-size:.68rem;color:var(--muted);margin:0 0 8px}
+
+/* ---------- rules ---------- */
+.rules{display:grid;gap:9px}
+.rules .card{margin:0;box-shadow:none;padding:13px 14px;border-radius:18px}
+.rules .card strong{font-size:.82rem}
+.rules .card ul{margin:6px 0 0;padding-left:16px;font-size:.75rem;color:var(--ink-dim)}
+.rules .card li{margin:3px 0}
+
+/* ---------- streak ---------- */
+.streak{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.streak i{width:16px;height:16px;border-radius:6px;background:var(--line)}
+.streak i.done{background:linear-gradient(150deg,var(--butter),var(--coral))}
+.streak i.today{outline:2px solid var(--mint);outline-offset:1px}
+.streak-note{margin:10px 0 0;font-size:.68rem;color:var(--muted)}
+
+/* ---------- checklist ---------- */
+.check-list{list-style:none;margin:12px 0 0;padding:0}
+.check{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0;padding-top:2px}
+.check input{
+  appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:0 0 24px;border-radius:9px;
+  border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;margin:0;
+}
+.check input:checked{background:var(--mint);border-color:var(--mint)}
+.check input:checked::after{content:"✓";color:#12321f;font-size:.75rem;font-weight:900}
+.check .ct{flex:1;min-width:0;cursor:pointer}
+.check .ct b{display:block;font-size:.84rem;letter-spacing:-.02em}
+.check .ct em{display:block;font-style:normal;font-size:.68rem;color:var(--muted)}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--butter));transition:width .3s}
+.progress-tx{margin:6px 0 0;font-size:.68rem;color:var(--muted)}
+
+/* ---------- memo ---------- */
+.memo{width:100%;min-height:92px;border-radius:14px;border:1px solid var(--line);background:var(--card-2);
+  color:var(--ink);padding:11px 12px;font-family:inherit;font-size:.8rem;line-height:1.6;resize:vertical}
+.memo::placeholder{color:var(--muted)}
+.memo-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.66rem;color:var(--muted)}
+.memo-save{padding:8px 14px;border-radius:11px;background:var(--coral-soft);color:var(--coral-ink);font-weight:800;font-size:.72rem}
+.memo-save:active{transform:scale(.97)}
+
+/* ---------- stock ---------- */
+.stock-price{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
+.sp{font-size:2rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.sp-chg{font-size:.8rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.up{background:var(--coral-soft);color:var(--coral-ink)}
+.down{background:var(--purple-soft);color:var(--purple-ink)}
+.spark{display:block;width:100%;height:auto;margin-top:12px;border-radius:12px;background:var(--card-2)}
+.spark-line{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.spark-line.up{stroke:var(--coral)}
+.spark-line.down{stroke:var(--purple)}
+.spark-area{opacity:.16}
+.spark-area.up{fill:var(--coral)}
+.spark-area.down{fill:var(--purple)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.link-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;
+  background:var(--card-2);border:1px solid var(--line);font-size:.76rem;font-weight:800;color:var(--ink);text-decoration:none}
+.link-btn:active{transform:scale(.98)}
+.link-btn span{font-size:.9rem}
+.disclaim{margin:14px 0 0;font-size:.68rem;color:var(--muted);line-height:1.6}
+
+/* ---------- news / lotto ---------- */
+.news-list{list-style:none;margin:12px 14px 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.news-list li{display:flex;gap:11px;padding:12px 14px;border-top:1px solid var(--line)}
+.news-list li:first-child{border-top:0}
+.nws-no{flex:0 0 22px;height:22px;border-radius:9px;display:grid;place-items:center;
+  background:var(--coral-soft);color:var(--coral-ink);font-size:.66rem;font-weight:800;margin-top:1px}
+.nws-t{margin:0;font-size:.83rem;font-weight:800;line-height:1.45;letter-spacing:-.02em}
+.nws-d{margin:3px 0 0;font-size:.72rem;color:var(--muted);line-height:1.5}
+.nws-tag{display:inline-block;margin-top:5px;font-size:.6rem;font-weight:800;color:var(--purple-ink);
+  background:var(--purple-soft);padding:1px 7px;border-radius:7px}
+.subhead{display:flex;align-items:center;gap:8px;margin:18px 14px 0;font-size:.79rem;font-weight:800;color:var(--ink-dim)}
+.subhead::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.balls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.ball{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;
+  letter-spacing:-.02em;color:#43241a;background:linear-gradient(160deg,#ffe6b8,#f5c063);box-shadow:inset 0 -2px 4px rgba(0,0,0,.14)}
+.ball.bonus{background:linear-gradient(160deg,#e2d4ff,#b79bf5)}
+.ball-plus{color:var(--muted);font-size:.8rem;margin:0 1px}
+.rtable{width:100%;border-collapse:collapse;font-size:.73rem}
+.rtable th,.rtable td{position:static;background:none;border-bottom:1px solid var(--line)}
+.rtable td:first-child{font-weight:800;color:var(--ink)}
+.rtable .nums{color:var(--ink-dim);font-variant-numeric:tabular-nums}
+.rtable .muted{color:var(--muted)}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none;margin:14px 14px 0;padding:0}
+.tl{position:relative;padding:0 0 16px 26px;border-left:1px solid var(--line);margin-left:6px}
+.tl:last-child{border-left-color:transparent;padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;
+  background:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+.tl.future::before{background:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+.tl .tl-when{font-size:.7rem;color:var(--coral-ink);font-weight:800}
+.tl.future .tl-when{color:var(--mint-ink)}
+.tl h4{margin:1px 0 2px;font-size:.86rem;letter-spacing:-.02em}
+.tl p{margin:0;font-size:.74rem;color:var(--muted)}
+
+.foot{margin:22px 16px 0;padding-top:14px;border-top:1px solid var(--line);font-size:.68rem;color:var(--muted);line-height:1.6}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(0,0,0,0),var(--bg) 45%)}
+.tabbar-inner{display:flex;width:100%;max-width:520px;gap:2px;padding:5px;background:var(--card);
+  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px 5px;
+  border-radius:16px;color:var(--muted);font-size:.58rem;font-weight:800;letter-spacing:-.03em;
+  transition:background .18s,color .18s}
+.tab .ic{font-size:1.02rem;line-height:1.1;filter:grayscale(.4);opacity:.85}
+.tab.active{background:var(--coral-soft);color:var(--coral-ink)}
+.tab.active .ic{filter:none;opacity:1}
+
+/* ---------- sheet ---------- */
+.backdrop{position:fixed;inset:0;z-index:50;background:rgba(30,12,6,.55);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .24s}
+.backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:520px;margin:0 auto;background:var(--card);
+  border:1px solid var(--line);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow);transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.9,.2,1);
+  max-height:86vh;overflow:auto}
+.sheet.open{transform:none}
+.grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.sheet-head{display:flex;align-items:center;gap:10px}
+.sheet-head .sh-ic{font-size:1.5rem}
+.sheet-head h3{margin:0;font-size:1.04rem;letter-spacing:-.03em}
+.sheet-head p{margin:1px 0 0;font-size:.71rem;color:var(--muted)}
+.sheet-line{margin:12px 0 0;font-size:.79rem;color:var(--ink-dim);line-height:1.55}
+.kv{margin:12px 0 0;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.79rem}
+.kv dt{color:var(--muted);flex:0 0 auto}
+.kv dd{margin:0;text-align:right;font-weight:800;letter-spacing:-.02em}
+.sheet-cta{width:100%;margin-top:14px;padding:13px;border-radius:16px;font-size:.85rem;font-weight:800;
+  background:linear-gradient(150deg,#ffb27a,#ff8f6e);color:#431f14;box-shadow:0 10px 20px rgba(255,143,110,.3)}
+.sheet-cta:active{transform:scale(.985)}
+
+@media (max-width:360px){
+  .brand h1{font-size:1rem}
+  .badge{font-size:.64rem;padding:4px 8px}
+  .parts{grid-template-columns:repeat(2,1fr)}
+  .stat .v{font-size:1.22rem}
+  .tab{font-size:.54rem}
+  .tab .ic{font-size:.95rem}
 }
 </style>
 </head>
-<body><div class="wrap">
-<header>
-<h1>체험단 신청 현황</h1>
-<p>아이디어스 · 11번가 · 리뷰노트 3개 플랫폼의 신청 기록과 당첨 발표 일정</p>
-<span class="updated">마지막 갱신 2026-11-28 (토) 20:10 KST</span>
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">ㅅ</span>
+    <div>
+      <h1>쌀 비서실</h1>
+      <p>쌀 · 6개 파트</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="badge live"><i class="dot"></i>정기 루틴 ON</span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트 모드로 바꾸기">☀️</button>
+  </div>
 </header>
-<h2>한눈에 보기</h2>
-<div class="grid">
-<div class="card">
-<div class="name">🎨 아이디어스</div>
-<div class="big">254</div>
-<div class="sub">플랫폼 집계 · 기록 259건</div>
-<div class="bar"><span class="wait" style="width:22.4%"></span><span class="lost" style="width:77.6%;background:var(--line)"></span></div>
-<div class="legend"><span><i style="background:var(--warn)"></i>발표 대기 57</span><span><i style="background:var(--bad)"></i>미당첨 197</span><span><i style="background:var(--good)"></i>당첨 0</span></div>
-</div>
-<div class="card">
-<div class="name">🛒 11번가</div>
-<div class="big">129</div>
-<div class="sub">플랫폼 집계 · 기록 129건</div>
-<div class="bar"><span class="wait" style="width:15.5%"></span><span class="lost" style="width:84.5%;background:var(--line)"></span></div>
-<div class="legend"><span><i style="background:var(--warn)"></i>발표 대기 20</span><span><i style="background:var(--bad)"></i>미당첨 109</span><span><i style="background:var(--good)"></i>당첨 0</span></div>
-</div>
-<div class="card">
-<div class="name">📝 리뷰노트</div>
-<div class="big">147</div>
-<div class="sub">기록 합계 · 심사중 35건</div>
-<div class="bar"><span class="wait" style="width:23.8%"></span><span class="lost" style="width:48.3%;background:var(--line)"></span></div>
-<div class="legend"><span><i style="background:var(--warn)"></i>발표 대기 35</span><span><i style="background:var(--bad)"></i>미당첨 71</span><span><i style="background:var(--good)"></i>당첨 0</span></div>
-</div>
-<div class="card">
-<div class="name">누적 당첨 (3개 플랫폼)</div>
-<div class="big" style="color:var(--good)">0</div>
-<div class="sub">기록 535건 신청 · 발표 대기 112건</div>
-<div class="bar"><span class="win" style="width:0"></span></div>
-<div class="legend"><span>아직 한 번도 당첨되지 않았습니다</span></div>
-</div>
-</div>
-<h2>다가오는 당첨 발표</h2>
-<div class="cal">
+
+<!-- ===================== 본부 ===================== -->
+<main class="view active" id="view-hq">
+  <section class="card">
+    <span class="eyebrow">👑 쌀 비서실 본부</span>
+    <h2 class="hero-title">오늘도 6개 파트가<br><em>열일 중</em>이에요</h2>
+    <p class="hero-sub">파트 배지나 쌀이를 눌러 보세요. 최근 보고와 진행 현황을 바로 볼 수 있어요.</p>
+    <div class="pillrow">
+      <span class="pill live"><i class="dot"></i>정기 루틴 ON</span>
+      <span class="pill amber"><i class="dot amber"></i>6개 파트 가동</span>
+      <span class="pill who"><span class="mini">ㅅ</span>쌀</span>
+    </div>
+
+    <div class="stage">
+      <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="바다가 보이는 방갈로 펍 — 우드 바 카운터와 병 선반, 네온 사인, 바 스툴, 라탄 테이블, 스트링 라이트, 바텐더 쌀이"><defs><clipPath id="floorClip"><polygon points="320,150 560,270 320,390 80,270"/></clipPath><clipPath id="oceanClip"><polygon points="320,150 560,270 640,270 640,0 320,0"/></clipPath><linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="skyStop1"/><stop offset="72%" class="skyStop2"/><stop offset="100%" class="skyStop3"/></linearGradient><linearGradient id="samiGrad" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0%" stop-color="#c4a8ff"/><stop offset="55%" stop-color="#a17cf0"/><stop offset="100%" stop-color="#7b4fd6"/></linearGradient><radialGradient id="sunGrad"><stop offset="0%" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="100%" stop-color="#ffb27a" stop-opacity="0"/></radialGradient><filter id="neonGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><polygon class="iso-sky" points="320.0,150.0 560.0,270.0 640.0,270.0 640.0,0.0 320.0,0.0"/><g clip-path="url(#oceanClip)"><rect class="iso-sea" x="300" y="150" width="350" height="150"/><rect class="iso-sead" x="300" y="196" width="350" height="110"/><circle class="iso-sun-halo" cx="466" cy="120" r="66"/><circle class="iso-sun" cx="466" cy="120" r="23"/><line class="iso-horizon" x1="300" y1="150" x2="640" y2="150"/><path class="iso-island" d="M348 150 q20 -15 40 0 z"/><path class="iso-boat" d="M566 146 l0 -15 l10 15 z"/><rect class="iso-boat" x="561" y="146" width="19" height="3.2" rx="1.6"/><path class="iso-wave" d="M 300 161 q 13 -1.5 26 0 q 13 1.5 26 0 q 13 -1.5 26 0 q 13 1.5 26 0 q 13 -1.5 26 0 q 13 1.5 26 0 q 13 -1.5 26 0 q 13 1.5 26 0 q 13 -1.5 26 0 q 13 1.5 26 0 q 13 -1.5 26 0 q 13 1.5 26 0 q 13 -1.5 26 0 q 13 1.5 26 0" stroke-opacity="0.36"/><path class="iso-wave" d="M 300 172 q 16 -2.0 33 0 q 16 2.0 33 0 q 16 -2.0 33 0 q 16 2.0 33 0 q 16 -2.0 33 0 q 16 2.0 33 0 q 16 -2.0 33 0 q 16 2.0 33 0 q 16 -2.0 33 0 q 16 2.0 33 0 q 16 -2.0 33 0" stroke-opacity="0.32"/><path class="iso-wave" d="M 300 186 q 20 -2.5 40 0 q 20 2.5 40 0 q 20 -2.5 40 0 q 20 2.5 40 0 q 20 -2.5 40 0 q 20 2.5 40 0 q 20 -2.5 40 0 q 20 2.5 40 0 q 20 -2.5 40 0" stroke-opacity="0.29"/><path class="iso-wave" d="M 300 203 q 24 -3.0 47 0 q 24 3.0 47 0 q 24 -3.0 47 0 q 24 3.0 47 0 q 24 -3.0 47 0 q 24 3.0 47 0 q 24 -3.0 47 0 q 24 3.0 47 0" stroke-opacity="0.26"/><path class="iso-wave" d="M 300 222 q 27 -3.5 54 0 q 27 3.5 54 0 q 27 -3.5 54 0 q 27 3.5 54 0 q 27 -3.5 54 0 q 27 3.5 54 0 q 27 -3.5 54 0" stroke-opacity="0.22"/><path class="iso-wave" d="M 300 244 q 30 -4.0 61 0 q 30 4.0 61 0 q 30 -4.0 61 0 q 30 4.0 61 0 q 30 -4.0 61 0 q 30 4.0 61 0" stroke-opacity="0.18"/><line class="iso-spark" x1="392" y1="157" x2="404" y2="157"/><line class="iso-spark" x1="452" y1="165" x2="461" y2="165"/><line class="iso-spark" x1="516" y1="159" x2="530" y2="159"/><line class="iso-spark" x1="572" y1="176" x2="582" y2="176"/><line class="iso-spark" x1="352" y1="181" x2="363" y2="181"/><line class="iso-spark" x1="486" y1="194" x2="499" y2="194"/><line class="iso-spark" x1="604" y1="189" x2="613" y2="189"/><line class="iso-spark" x1="420" y1="212" x2="432" y2="212"/><line class="iso-spark" x1="540" y1="224" x2="550" y2="224"/><line class="iso-spark" x1="372" y1="238" x2="381" y2="238"/><line class="iso-spark" x1="612" y1="242" x2="623" y2="242"/></g><polygon class="iso-edgeline" points="320.0,150.0 560.0,270.0 564.0,274.0 322.0,153.0"/><polygon class="iso-deck" points="320.0,150.0 560.0,270.0 320.0,390.0 80.0,270.0"/><g clip-path="url(#floorClip)"><line class="iso-deckline" x1="187.3" y1="216.4" x2="667.3" y2="216.4"/><line class="iso-deckline" x1="160.5" y1="229.8" x2="640.5" y2="229.8"/><line class="iso-deckline" x1="133.6" y1="243.2" x2="613.6" y2="243.2"/><line class="iso-deckline" x1="106.8" y1="256.6" x2="586.8" y2="256.6"/><line class="iso-deckline" x1="80.0" y1="270.0" x2="560.0" y2="270.0"/><line class="iso-deckline" x1="53.2" y1="283.4" x2="533.2" y2="283.4"/><line class="iso-deckline" x1="26.4" y1="296.8" x2="506.4" y2="296.8"/><line class="iso-deckline" x1="-0.5" y1="310.2" x2="479.5" y2="310.2"/><line class="iso-deckline" x1="-27.3" y1="323.6" x2="452.7" y2="323.6"/><ellipse class="iso-sunpatch" cx="470" cy="250" rx="150" ry="66"/></g><polygon class="iso-slat" points="80.0,270.0 106.7,256.7 106.7,134.7 80.0,148.0"/><polygon class="iso-slat2" points="106.7,256.7 133.3,243.3 133.3,121.3 106.7,134.7"/><polygon class="iso-slat" points="133.3,243.3 160.0,230.0 160.0,108.0 133.3,121.3"/><polygon class="iso-slat2" points="160.0,230.0 186.7,216.7 186.7,94.7 160.0,108.0"/><polygon class="iso-slat" points="186.7,216.7 213.3,203.3 213.3,81.3 186.7,94.7"/><polygon class="iso-slat2" points="213.3,203.3 240.0,190.0 240.0,68.0 213.3,81.3"/><polygon class="iso-slat" points="240.0,190.0 266.7,176.7 266.7,54.7 240.0,68.0"/><polygon class="iso-slat2" points="266.7,176.7 293.3,163.3 293.3,41.3 266.7,54.7"/><polygon class="iso-slat" points="293.3,163.3 320.0,150.0 320.0,28.0 293.3,41.3"/><polygon class="iso-beam" points="80.0,270.0 320.0,150.0 320.0,140.0 80.0,260.0"/><polygon class="iso-skirting" points="80.0,270.0 320.0,150.0 320.0,145.0 80.0,265.0"/><polygon class="iso-shelfboard" points="84.8,233.6 315.2,118.4 315.2,113.9 84.8,229.1"/><polygon class="iso-shelfboard" points="84.8,203.6 315.2,88.4 315.2,83.9 84.8,199.1"/><polygon class="iso-bottle-coral" points="93.2,229.4 98.9,226.5 98.9,213.5 93.2,216.4"/><polygon class="iso-bottleneck" points="94.8,215.6 97.3,214.3 97.3,209.8 94.8,211.1"/><polygon class="iso-bottlesheen" points="94.2,228.4 97.1,227.0 97.1,222.8 94.2,224.2"/><polygon class="iso-bottle-mint" points="112.9,219.6 118.6,216.7 118.6,200.2 112.9,203.1"/><polygon class="iso-bottleneck" points="114.5,202.3 117.0,201.0 117.0,196.5 114.5,197.8"/><polygon class="iso-bottlesheen" points="113.9,218.6 116.7,217.1 116.7,211.8 113.9,213.3"/><polygon class="iso-bottle-butter" points="132.6,209.7 138.3,206.9 138.3,186.9 132.6,189.7"/><polygon class="iso-bottleneck" points="134.2,188.9 136.7,187.7 136.7,183.2 134.2,184.4"/><polygon class="iso-bottlesheen" points="133.6,208.7 136.4,207.3 136.4,200.9 133.6,202.3"/><polygon class="iso-bottle-purple" points="152.2,199.9 158.0,197.0 158.0,184.0 152.2,186.9"/><polygon class="iso-bottleneck" points="153.8,186.1 156.4,184.8 156.4,180.3 153.8,181.6"/><polygon class="iso-bottlesheen" points="153.2,198.9 156.1,197.4 156.1,193.3 153.2,194.7"/><polygon class="iso-bottle-mint" points="171.9,190.0 177.6,187.2 177.6,170.7 171.9,173.5"/><polygon class="iso-bottleneck" points="173.5,172.7 176.0,171.5 176.0,167.0 173.5,168.2"/><polygon class="iso-bottlesheen" points="172.9,189.0 175.8,187.6 175.8,182.3 172.9,183.8"/><polygon class="iso-bottle-coral" points="191.6,180.2 197.3,177.3 197.3,157.3 191.6,160.2"/><polygon class="iso-bottleneck" points="193.2,159.4 195.7,158.1 195.7,153.6 193.2,154.9"/><polygon class="iso-bottlesheen" points="192.6,179.2 195.5,177.8 195.5,171.4 192.6,172.8"/><polygon class="iso-bottle-butter" points="211.3,170.4 217.0,167.5 217.0,154.5 211.3,157.4"/><polygon class="iso-bottleneck" points="212.9,156.6 215.4,155.3 215.4,150.8 212.9,152.1"/><polygon class="iso-bottlesheen" points="212.3,169.4 215.1,167.9 215.1,163.8 212.3,165.2"/><polygon class="iso-bottle-purple" points="231.0,160.5 236.7,157.7 236.7,141.2 231.0,144.0"/><polygon class="iso-bottleneck" points="232.6,143.2 235.1,142.0 235.1,137.5 232.6,138.7"/><polygon class="iso-bottlesheen" points="232.0,159.5 234.8,158.1 234.8,152.8 232.0,154.2"/><polygon class="iso-bottle-mint" points="250.6,150.7 256.4,147.8 256.4,127.8 250.6,130.7"/><polygon class="iso-bottleneck" points="252.2,129.9 254.8,128.6 254.8,124.1 252.2,125.4"/><polygon class="iso-bottlesheen" points="251.6,149.7 254.5,148.2 254.5,141.8 251.6,143.3"/><polygon class="iso-bottle-coral" points="270.3,140.8 276.0,138.0 276.0,125.0 270.3,127.8"/><polygon class="iso-bottleneck" points="271.9,127.0 274.4,125.8 274.4,121.3 271.9,122.5"/><polygon class="iso-bottlesheen" points="271.3,139.8 274.2,138.4 274.2,134.2 271.3,135.7"/><polygon class="iso-bottle-purple" points="290.0,131.0 295.7,128.1 295.7,111.6 290.0,114.5"/><polygon class="iso-bottleneck" points="291.6,113.7 294.1,112.4 294.1,107.9 291.6,109.2"/><polygon class="iso-bottlesheen" points="291.0,130.0 293.9,128.6 293.9,123.3 291.0,124.7"/><polygon class="iso-glassware" points="200.0,176.0 204.8,173.6 204.8,165.1 200.0,167.5"/><polygon class="iso-glassstem" points="201.6,175.2 203.2,174.4 203.2,169.9 201.6,170.7"/><polygon class="iso-glassware" points="267.2,142.4 272.0,140.0 272.0,131.5 267.2,133.9"/><polygon class="iso-glassstem" points="268.8,141.6 270.4,140.8 270.4,136.3 268.8,137.1"/><polygon class="iso-bottle-butter" points="93.2,199.4 98.9,196.5 98.9,183.5 93.2,186.4"/><polygon class="iso-bottleneck" points="94.8,185.6 97.3,184.3 97.3,179.8 94.8,181.1"/><polygon class="iso-bottlesheen" points="94.2,198.4 97.1,197.0 97.1,192.8 94.2,194.2"/><polygon class="iso-bottle-coral" points="112.9,189.6 118.6,186.7 118.6,170.2 112.9,173.1"/><polygon class="iso-bottleneck" points="114.5,172.3 117.0,171.0 117.0,166.5 114.5,167.8"/><polygon class="iso-bottlesheen" points="113.9,188.6 116.7,187.1 116.7,181.8 113.9,183.3"/><polygon class="iso-bottle-mint" points="132.6,179.7 138.3,176.9 138.3,156.9 132.6,159.7"/><polygon class="iso-bottleneck" points="134.2,158.9 136.7,157.7 136.7,153.2 134.2,154.4"/><polygon class="iso-bottlesheen" points="133.6,178.7 136.4,177.3 136.4,170.9 133.6,172.3"/><polygon class="iso-bottle-butter" points="152.2,169.9 158.0,167.0 158.0,154.0 152.2,156.9"/><polygon class="iso-bottleneck" points="153.8,156.1 156.4,154.8 156.4,150.3 153.8,151.6"/><polygon class="iso-bottlesheen" points="153.2,168.9 156.1,167.4 156.1,163.3 153.2,164.7"/><polygon class="iso-bottle-purple" points="171.9,160.0 177.6,157.2 177.6,140.7 171.9,143.5"/><polygon class="iso-bottleneck" points="173.5,142.7 176.0,141.5 176.0,137.0 173.5,138.2"/><polygon class="iso-bottlesheen" points="172.9,159.0 175.8,157.6 175.8,152.3 172.9,153.8"/><polygon class="iso-bottle-mint" points="191.6,150.2 197.3,147.3 197.3,127.3 191.6,130.2"/><polygon class="iso-bottleneck" points="193.2,129.4 195.7,128.1 195.7,123.6 193.2,124.9"/><polygon class="iso-bottlesheen" points="192.6,149.2 195.5,147.8 195.5,141.4 192.6,142.8"/><polygon class="iso-bottle-coral" points="211.3,140.4 217.0,137.5 217.0,124.5 211.3,127.4"/><polygon class="iso-bottleneck" points="212.9,126.6 215.4,125.3 215.4,120.8 212.9,122.1"/><polygon class="iso-bottlesheen" points="212.3,139.4 215.1,137.9 215.1,133.8 212.3,135.2"/><polygon class="iso-bottle-butter" points="231.0,130.5 236.7,127.7 236.7,111.2 231.0,114.0"/><polygon class="iso-bottleneck" points="232.6,113.2 235.1,112.0 235.1,107.5 232.6,108.7"/><polygon class="iso-bottlesheen" points="232.0,129.5 234.8,128.1 234.8,122.8 232.0,124.2"/><polygon class="iso-bottle-purple" points="250.6,120.7 256.4,117.8 256.4,97.8 250.6,100.7"/><polygon class="iso-bottleneck" points="252.2,99.9 254.8,98.6 254.8,94.1 252.2,95.4"/><polygon class="iso-bottlesheen" points="251.6,119.7 254.5,118.2 254.5,111.8 251.6,113.3"/><polygon class="iso-bottle-mint" points="270.3,110.8 276.0,108.0 276.0,95.0 270.3,97.8"/><polygon class="iso-bottleneck" points="271.9,97.0 274.4,95.8 274.4,91.3 271.9,92.5"/><polygon class="iso-bottlesheen" points="271.3,109.8 274.2,108.4 274.2,104.2 271.3,105.7"/><polygon class="iso-bottle-coral" points="290.0,101.0 295.7,98.1 295.7,81.6 290.0,84.5"/><polygon class="iso-bottleneck" points="291.6,83.7 294.1,82.4 294.1,77.9 291.6,79.2"/><polygon class="iso-bottlesheen" points="291.0,100.0 293.9,98.6 293.9,93.3 291.0,94.7"/><polygon class="iso-glassware" points="200.0,146.0 204.8,143.6 204.8,135.1 200.0,137.5"/><polygon class="iso-glassstem" points="201.6,145.2 203.2,144.4 203.2,139.9 201.6,140.7"/><polygon class="iso-glassware" points="267.2,112.4 272.0,110.0 272.0,101.5 267.2,103.9"/><polygon class="iso-glassstem" points="268.8,111.6 270.4,110.8 270.4,106.3 268.8,107.1"/><polygon class="iso-neonboard" points="148.1,117.9 251.9,66.1 251.9,102.1 148.1,153.9"/><text class="iso-neon" x="200.0" y="114.0" transform="matrix(0.894 -0.447 0 1 0 0)">SSAL PUB</text><text class="iso-neonsub" x="202.0" y="125.0" transform="matrix(0.894 -0.447 0 1 0 0)">OPEN · 오션뷰</text><path class="iso-neonicon" d="M124.0 102.0 l12 0 l-6 8 z"/><line class="iso-neonicon" x1="130.0" y1="110.0" x2="130.0" y2="114.0"/><line class="iso-cord" x1="150" y1="4" x2="150" y2="62"/><ellipse class="iso-pendantglow" cx="150" cy="84" rx="31" ry="15"/><path class="iso-pendant" d="M135 62 L165 62 L161 76 L139 76 Z"/><ellipse class="iso-pendantbulb" cx="150" cy="77" rx="4.5" ry="2.6"/><line class="iso-cord" x1="404" y1="4" x2="404" y2="88"/><ellipse class="iso-pendantglow" cx="404" cy="110" rx="29" ry="13"/><path class="iso-pendant" d="M391 88 L417 88 L413 102 L395 102 Z"/><ellipse class="iso-pendantbulb" cx="404" cy="103" rx="4.5" ry="2.6"/><polygon class="iso-counter-l" points="112.6,272.9 73.3,253.2 73.3,219.2 112.6,238.9"/><polygon class="iso-counter-r" points="212.7,222.8 112.6,272.9 112.6,238.9 212.7,188.8"/><polygon class="iso-counter-t" points="173.4,169.1 212.7,188.8 112.6,238.9 73.3,219.2"/><polygon class="iso-countertop-l" points="112.6,242.4 66.1,219.2 66.1,214.2 112.6,237.4"/><polygon class="iso-countertop-r" points="219.9,188.8 112.6,242.4 112.6,237.4 219.9,183.8"/><polygon class="iso-countertop-t" points="173.4,160.6 219.9,183.8 112.6,237.4 66.1,214.2"/><line class="iso-counterline" x1="157.3" y1="200.8" x2="157.3" y2="226.8"/><line class="iso-counterline" x1="135.8" y1="211.6" x2="135.8" y2="237.6"/><line class="iso-counterline" x1="114.4" y1="222.3" x2="114.4" y2="248.3"/><line class="iso-counterline" x1="92.9" y1="233.0" x2="92.9" y2="259.0"/><ellipse class="iso-beer" cx="177.0" cy="170.0" rx="7" ry="9"/><ellipse class="iso-foam" cx="177.0" cy="164.0" rx="7" ry="4"/><ellipse class="iso-foam2" cx="175.0" cy="161.0" rx="4" ry="3"/><ellipse class="iso-glassbase" cx="153.7" cy="192.6" rx="6" ry="2.6"/><line class="iso-glassstem" x1="153.7" y1="192.6" x2="153.7" y2="184.6"/><path class="iso-cocktail" d="M144.7 177.6 L162.7 177.6 L153.7 184.6 Z"/><ellipse class="iso-cocktailrim" cx="153.7" cy="177.6" rx="9" ry="3"/><circle class="iso-garnish" cx="160.7" cy="175.6" r="2.6"/><line class="iso-straw" x1="156.7" y1="177.6" x2="160.7" y2="169.6"/><rect class="iso-shaker" x="125.5" y="188.3" width="10" height="16" rx="3"/><ellipse class="iso-shakertop" cx="130.5" cy="188.3" rx="5" ry="2.4"/><ellipse class="iso-bowl" cx="109.0" cy="212.0" rx="8" ry="4"/><ellipse class="iso-stoolshadow" cx="198" cy="265" rx="13" ry="5"/><rect class="iso-stoolleg" x="196.2" y="238" width="3.6" height="25" rx="1.8"/><ellipse class="iso-stoolbase" cx="198" cy="262" rx="11" ry="4.6"/><ellipse class="iso-stoolseat" cx="198" cy="236" rx="13" ry="6"/><ellipse class="iso-stoolshadow" cx="240" cy="283" rx="13" ry="5"/><rect class="iso-stoolleg" x="238.2" y="256" width="3.6" height="25" rx="1.8"/><ellipse class="iso-stoolbase" cx="240" cy="280" rx="11" ry="4.6"/><ellipse class="iso-stoolseat" cx="240" cy="254" rx="13" ry="6"/><ellipse class="iso-rug" cx="352" cy="336" rx="96" ry="44"/><ellipse class="iso-rug-in" cx="352" cy="336" rx="76" ry="34"/><line class="iso-rugline" x1="352" y1="336" x2="428.0" y2="336.0"/><line class="iso-rugline" x1="352" y1="336" x2="417.8" y2="353.0"/><line class="iso-rugline" x1="352" y1="336" x2="390.0" y2="365.4"/><line class="iso-rugline" x1="352" y1="336" x2="352.0" y2="370.0"/><line class="iso-rugline" x1="352" y1="336" x2="314.0" y2="365.4"/><line class="iso-rugline" x1="352" y1="336" x2="286.2" y2="353.0"/><line class="iso-rugline" x1="352" y1="336" x2="276.0" y2="336.0"/><line class="iso-rugline" x1="352" y1="336" x2="286.2" y2="319.0"/><line class="iso-rugline" x1="352" y1="336" x2="314.0" y2="306.6"/><line class="iso-rugline" x1="352" y1="336" x2="352.0" y2="302.0"/><line class="iso-rugline" x1="352" y1="336" x2="390.0" y2="306.6"/><line class="iso-rugline" x1="352" y1="336" x2="417.8" y2="319.0"/><ellipse class="iso-tableshadow" cx="384" cy="334" rx="40" ry="16"/><rect class="iso-tableleg" x="381" y="310" width="6" height="22" rx="3"/><ellipse class="iso-tabletop" cx="384" cy="310" rx="40" ry="19"/><ellipse class="iso-tabletop2" cx="384" cy="308" rx="34" ry="15"/><path class="iso-cocktail2" d="M365.0 294.0 L379.0 294.0 L372.0 300.0 Z"/><ellipse class="iso-cocktailrim" cx="372.0" cy="294.0" rx="7" ry="2.4"/><line class="iso-glassstem" x1="372.0" y1="300.0" x2="372.0" y2="305.0"/><path class="iso-cocktail3" d="M389.0 296.0 L403.0 296.0 L396.0 302.0 Z"/><ellipse class="iso-cocktailrim" cx="396.0" cy="296.0" rx="7" ry="2.4"/><line class="iso-glassstem" x1="396.0" y1="302.0" x2="396.0" y2="307.0"/><polygon class="iso-pot-l" points="486.0,311.2 455.6,296.0 455.6,270.0 486.0,285.2"/><polygon class="iso-pot-r" points="516.4,296.0 486.0,311.2 486.0,285.2 516.4,270.0"/><polygon class="iso-pot-t" points="486.0,254.8 516.4,270.0 486.0,285.2 455.6,270.0"/><ellipse class="iso-potrim" cx="486" cy="270" rx="19" ry="9"/><ellipse class="iso-leaf" cx="462" cy="236" rx="15" ry="24" transform="rotate(-35 462 236)"/><ellipse class="iso-leaf2" cx="508" cy="232" rx="14" ry="25" transform="rotate(32 508 232)"/><ellipse class="iso-leaf" cx="480" cy="218" rx="16" ry="27" transform="rotate(-6 480 218)"/><ellipse class="iso-leaf2" cx="500" cy="210" rx="11" ry="19" transform="rotate(24 500 210)"/><ellipse class="iso-leaf2" cx="456" cy="214" rx="10" ry="17" transform="rotate(-50 456 214)"/><rect class="iso-railpost" x="322.2" y="125.4" width="5.2" height="29" rx="2.4"/><rect class="iso-railpost" x="375.0" y="151.8" width="5.2" height="29" rx="2.4"/><rect class="iso-railpost" x="427.8" y="178.2" width="5.2" height="29" rx="2.4"/><rect class="iso-railpost" x="480.6" y="204.6" width="5.2" height="29" rx="2.4"/><rect class="iso-railpost" x="533.4" y="231.0" width="5.2" height="29" rx="2.4"/><path class="iso-rail" d="M 320 123 L 560 243"/><path class="iso-rail2" d="M 320 134 L 560 254"/><path class="iso-string" d="M 86 152 Q 318 236 552 248"/><circle class="iso-bulbglow" cx="144.0" cy="175.9" r="10"/><circle class="iso-bulb" cx="144.0" cy="175.9" r="3.4"/><circle class="iso-bulbglow" cx="202.1" cy="193.5" r="10"/><circle class="iso-bulb" cx="202.1" cy="193.5" r="3.4"/><circle class="iso-bulbglow" cx="260.3" cy="208.9" r="10"/><circle class="iso-bulb" cx="260.3" cy="208.9" r="3.4"/><circle class="iso-bulbglow" cx="318.5" cy="222.0" r="10"/><circle class="iso-bulb" cx="318.5" cy="222.0" r="3.4"/><circle class="iso-bulbglow" cx="376.8" cy="232.9" r="10"/><circle class="iso-bulb" cx="376.8" cy="232.9" r="3.4"/><circle class="iso-bulbglow" cx="435.1" cy="241.5" r="10"/><circle class="iso-bulb" cx="435.1" cy="241.5" r="3.4"/><circle class="iso-bulbglow" cx="493.5" cy="247.9" r="10"/><circle class="iso-bulb" cx="493.5" cy="247.9" r="3.4"/><ellipse class="sami-shadow" cx="236" cy="220" rx="38" ry="10"/><g class="sami" id="sami" role="button" tabindex="0" aria-label="쌀 바텐더 캐릭터, 눌러서 인사 보기"><g class="sami-float"><path class="sami-arm" d="M198 162 q-17 2 -22 16"/><path class="sami-arm" d="M274 162 q17 2 22 16"/><path class="sami-body" d="M198 200 L223 110 Q228 93 236 93 Q244 93 249 110 L274 200 Q278 213 264 213 L208 213 Q194 213 198 200 Z"/><ellipse class="sami-shine" cx="226" cy="121" rx="7" ry="11"/><ellipse class="sami-cheek" cx="215" cy="163" rx="6" ry="3.6"/><ellipse class="sami-cheek" cx="257" cy="163" rx="6" ry="3.6"/><ellipse class="sami-eye" cx="224" cy="150" rx="3.6" ry="4.6"/><ellipse class="sami-eye" cx="248" cy="150" rx="3.6" ry="4.6"/><path class="sami-mouth" d="M230 161 q6 6 12 0"/><circle class="sami-flower" cx="236" cy="88" r="4.4"/><circle class="sami-flower-c" cx="236" cy="88" r="1.8"/><path class="sami-bow" d="M226 116 l10 5 l10 -5 l0 12 l-10 -5 l-10 5 z"/></g><g class="sami-tag"><rect x="212" y="222" width="48" height="24" rx="12"/><text x="236" y="238.5">쌀</text></g></g></svg>
+      <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="parts" id="parts">
+      <button class="part" type="button" data-part="gift">🎁 체험단</button>
+      <button class="part" type="button" data-part="checkin">✅ 출석체크</button>
+      <button class="part" type="button" data-part="shop">🛍️ 쇼핑</button>
+      <button class="part" type="button" data-part="event">🎉 이벤트</button>
+      <button class="part" type="button" data-part="aluko">📈 알루코</button>
+      <button class="part" type="button" data-part="soxl">🇺🇸 SOXL</button>
+    </div>
+    <p class="stage-note">배지를 누르면 파트 보고, 쌀이를 누르면 인사말이 열려요</p>
+  </section>
+
+  <section class="card">
+    <span class="eyebrow">📮 오늘의 보고</span>
+    <button class="report-row" type="button" data-view="news">
+      <span class="report-ic">📰</span>
+      <span class="report-tx"><b>뉴스 브리핑 완료</b><i>11/28 (토) 국내 5선 · 세계 5선</i></span>
+      <span class="report-arrow">›</span>
+    </button>
+    <button class="report-row" type="button" data-view="lotto">
+      <span class="report-ic" style="background:var(--butter-soft)">🎱</span>
+      <span class="report-tx"><b>1251회 결과 정리</b><i>14 · 18 · 19 · 29 · 40 · 45 + 1</i></span>
+      <span class="report-arrow">›</span>
+    </button>
+    <button class="report-row" type="button" data-view="schedule">
+      <span class="report-ic" style="background:var(--mint-soft)">✈️</span>
+      <span class="report-tx"><b>일정 확인</b><i>12/1 CGV 예매 · 12/8 시즈오카</i></span>
+      <span class="report-arrow">›</span>
+    </button>
+  </section>
+
+  <section class="card">
+    <span class="eyebrow">📋 작업실 · 자동 가동 스케줄</span>
+    <h2 class="hero-title" style="font-size:1.12rem;margin-top:10px">매일 돌아가는 정기 루틴</h2>
+    <ul class="sched-list"><li class="sched"><span class="sched-ic">🎁</span><span class="sched-tx"><b>아이디어스 체험단 신청</b><i>매일 10:30</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🛒</span><span class="sched-tx"><b>11번가 체험단 신청</b><i>매일 10:55</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📝</span><span class="sched-tx"><b>리뷰노트 체험단 신청</b><i>매일 11:05</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📰</span><span class="sched-tx"><b>낮 12시 뉴스 브리핑</b><i>매일 12:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🔍</span><span class="sched-tx"><b>체험단 누락 점검</b><i>매일 23:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">✅</span><span class="sched-tx"><b>G마켓 자정 출첵</b><i>매일 23:50</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🎱</span><span class="sched-tx"><b>로또 번호 브리핑</b><i>매주 금 18:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00</i></span><span class="badge off">대기</span></li><li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시</i></span><span class="badge off">대기</span></li></ul>
+    <button class="report-row" type="button" data-view="routine" style="margin-top:6px">
+      <span class="report-ic" style="background:var(--gray-soft)">📋</span>
+      <span class="report-tx"><b>전체 스케줄 보기</b><i>가동 7개 · 일시정지 2개</i></span>
+      <span class="report-arrow">›</span>
+    </button>
+  </section>
+
+  <p class="foot">
+    배송지·연락처·계정·주문번호·보유 수량 같은 개인 정보는 담지 않았어요. 상품명·일정·상태만 정리한 개인용 대시보드입니다.<br>
+    마지막 갱신 2026-11-28 (토) 22:10 KST
+  </p>
+</main>
+
+<!-- ===================== 체험단 ===================== -->
+<main class="view" id="view-gift">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">🎁</span><h2>체험단 파트</h2><span class="badge on" style="margin-left:auto">가동</span></div>
+    <p class="vh-sub">매일 10:30 아이디어스 · 10:55 11번가 · 11:05 리뷰노트를 돌며 조건에 맞는 공고만 골라 신청해요. 23:00에 누락분을 한 번 더 확인합니다.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">🎨 아이디어스</div>
+      <div class="v">254<small>건</small></div>
+      <div class="s">발표 대기 57 · 미당첨 197</div>
+      <div class="bar"><span class="wait" style="width:22.4%"></span><span class="lost" style="width:77.6%"></span></div>
+    </div>
+    <div class="stat">
+      <div class="k">🛒 11번가</div>
+      <div class="v">129<small>건</small></div>
+      <div class="s">발표 대기 20 · 미당첨 109</div>
+      <div class="bar"><span class="wait" style="width:15.5%"></span><span class="lost" style="width:84.5%"></span></div>
+    </div>
+    <div class="stat">
+      <div class="k">📝 리뷰노트</div>
+      <div class="v">147<small>건</small></div>
+      <div class="s">심사중 35 · 미당첨 71</div>
+      <div class="bar"><span class="wait" style="width:33%"></span><span class="lost" style="width:67%"></span></div>
+    </div>
+    <div class="stat">
+      <div class="k">누적 당첨</div>
+      <div class="v" style="color:var(--mint-ink)">0<small>건</small></div>
+      <div class="s">기록 535건 · 대기 112건</div>
+      <div class="legend"><span><i style="background:var(--butter)"></i>대기</span><span><i style="background:var(--line)"></i>미당첨</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2>다가오는 당첨 발표</h2><span>11/29 ~ 12/10</span></div>
+    <div class="cal">
 <div class="day">
 <div class="d">11/29 (일)</div>
 <div class="cnt">7건</div>
@@ -324,36 +813,16 @@ a:hover{text-decoration:underline}
 <li><span class="pf">🎨 아이디어스</span>영심당수제청 수제청 선물세트</li>
 </ul></div>
 </div>
-<h2>적용 중인 필터링 기준</h2>
-<div class="rules">
-<div class="card"><strong>🎨 아이디어스</strong><ul>
-<li>기신청 작품은 다시 넣지 않음</li>
-<li>골프·유아(아동 전용) 품목 제외</li>
-<li>필수 옵션에 0원 초과 추가금이 붙은 작품 제외 (쿠폰 0원 주문이 안 되는 건)</li>
-<li>인스타그램 게시가 필수인 작품 제외</li>
-<li>과도한 경쟁률(모집 1~3명에 신청 폭주) 제외</li>
-</ul></div>
-<div class="card"><strong>🛒 11번가</strong><ul>
-<li>경쟁률(모집 인원 ÷ 신청 인원)이 낮은 순서로 고름</li>
-<li>실제로 쓸모 있는 식품·생필품 위주</li>
-<li>모집 1~2명짜리 초고경쟁 공고 제외 (11/24 확정, 이후 신규 공고에만 적용)</li>
-<li>유아·아동 품목 제외</li>
-<li>반려묘가 없어 고양이 전용 품목 제외 (단, 11/18 &#x27;품목 무관 전수&#x27; 지시로 고양이모래 1건은 예외 접수)</li>
-<li>여성 Y존 제품 등 민감 품목 제외</li>
-<li>옵션은 기본 구성만 선택 (추가 결제 없음)</li>
-</ul></div>
-<div class="card"><strong>📝 리뷰노트</strong><ul>
-<li>블로그 단일 채널만 (클립·릴스·인스타그램·유튜브 병행 공고 제외)</li>
-<li>실물 택배 배송형만 (방문·출장·상담·서비스·디지털 상품 제외)</li>
-<li>0P 공고만 (유료 포인트가 붙는 공고 제외)</li>
-<li>신청 전에 미션 문구까지 확인 — 얼굴 노출, 차량 내 촬영, 모발 비포&amp;애프터, 민감 키워드 요구는 제외</li>
-<li>유아·어린이 타깃, 초고경쟁(모집 1명) 제외</li>
-<li>조건이 맞지 않는 걸 신청했더라도 발견 즉시 취소</li>
-<li>목록은 첫 화면만 보지 않고 끝까지 내려 최신순으로 확인</li>
-</ul></div>
-</div>
-<h2>날짜별 신청 내역</h2>
-<details>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2>신청 내역 전체</h2><span>검색해서 찾아보세요</span></div>
+    <div class="searchbar">
+      <input id="giftSearch" type="search" placeholder="작가·상품·날짜로 검색" aria-label="신청 내역 검색">
+      <button type="button" id="toggleAll">모두 펼치기</button>
+    </div>
+    <p class="hits" id="hits"></p>
+    <div id="giftTables"><details>
 <summary>🎨 아이디어스 — 신청 254건 · 발표 대기 57 · 당첨 0 · 미당첨 197</summary>
 <div class="body">
 <p class="note">무료 체험단. 당첨 시 알림톡으로 0원 쿠폰이 오고, 3일 안에 0원 주문 → 발송 완료 후 8일 안에 포토 후기를 남깁니다. 모든 신청은 작가 팔로우 후 원클릭 접수이며 결제는 없습니다.</p>
@@ -914,9 +1383,637 @@ a:hover{text-decoration:underline}
 <tr><td>11/13 (금)</td><td>클라로스위스</td><td>애견용 정수기 저그+필터</td><td>11/23 (월)</td><td><span class="tag lost">미당첨</span></td></tr>
 <tr><td>11/13 (금)</td><td>FLUTY</td><td>플루티 펫 고체탈취제 240ml</td><td>11/24 (화)</td><td><span class="tag lost">미당첨</span></td></tr>
 </tbody></table></div>
-</div></details>
-<footer>
-Notion 날짜별 신청 목록에서 옮겨 적은 개인용 기록입니다. 배송지·연락처·계정·블로그 주소는 담지 않았습니다.<br>
-발표일이 지난 항목은 플랫폼 집계(누적 당첨 0건)를 기준으로 미당첨으로 표기했습니다.
-</footer>
-</div></body></html>
+</div></details></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2>적용 중인 필터링 기준</h2></div>
+    <div class="rules">
+<div class="card"><strong>🎨 아이디어스</strong><ul>
+<li>기신청 작품은 다시 넣지 않음</li>
+<li>골프·유아(아동 전용) 품목 제외</li>
+<li>필수 옵션에 0원 초과 추가금이 붙은 작품 제외 (쿠폰 0원 주문이 안 되는 건)</li>
+<li>인스타그램 게시가 필수인 작품 제외</li>
+<li>과도한 경쟁률(모집 1~3명에 신청 폭주) 제외</li>
+</ul></div>
+<div class="card"><strong>🛒 11번가</strong><ul>
+<li>경쟁률(모집 인원 ÷ 신청 인원)이 낮은 순서로 고름</li>
+<li>실제로 쓸모 있는 식품·생필품 위주</li>
+<li>모집 1~2명짜리 초고경쟁 공고 제외 (11/24 확정, 이후 신규 공고에만 적용)</li>
+<li>유아·아동 품목 제외</li>
+<li>반려묘가 없어 고양이 전용 품목 제외 (단, 11/18 &#x27;품목 무관 전수&#x27; 지시로 고양이모래 1건은 예외 접수)</li>
+<li>여성 Y존 제품 등 민감 품목 제외</li>
+<li>옵션은 기본 구성만 선택 (추가 결제 없음)</li>
+</ul></div>
+<div class="card"><strong>📝 리뷰노트</strong><ul>
+<li>블로그 단일 채널만 (클립·릴스·인스타그램·유튜브 병행 공고 제외)</li>
+<li>실물 택배 배송형만 (방문·출장·상담·서비스·디지털 상품 제외)</li>
+<li>0P 공고만 (유료 포인트가 붙는 공고 제외)</li>
+<li>신청 전에 미션 문구까지 확인 — 얼굴 노출, 차량 내 촬영, 모발 비포&amp;애프터, 민감 키워드 요구는 제외</li>
+<li>유아·어린이 타깃, 초고경쟁(모집 1명) 제외</li>
+<li>조건이 맞지 않는 걸 신청했더라도 발견 즉시 취소</li>
+<li>목록은 첫 화면만 보지 않고 끝까지 내려 최신순으로 확인</li>
+</ul></div>
+</div>
+  </div>
+</main>
+
+<!-- ===================== 출석체크 ===================== -->
+<main class="view" id="view-checkin">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">✅</span><h2>출석체크 파트</h2><span class="badge on" style="margin-left:auto">가동</span></div>
+    <p class="vh-sub">매일 23:50에 G마켓 자정 출첵을 하고, 00:08에 아모레몰 블프박스를 엽니다. 조건이 안 맞는 쿠폰은 결제 없이 넘겨요.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">🛒 G마켓 출첵</div>
+      <div class="v">28<small>일 연속</small></div>
+      <div class="s">오늘 +20원 적립</div>
+    </div>
+    <div class="stat">
+      <div class="k">💰 스마일캐시</div>
+      <div class="v">8,366<small>원</small></div>
+      <div class="s">소멸예정 2,160원</div>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">🔥 28일 연속</span>
+    <div class="streak"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done today"></i><i class="done today"></i></div>
+    <p class="streak-note">하루 +20원씩, 스마일캐시로 차곡차곡 쌓여요. 소멸 예정분부터 먼저 씁니다.</p>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">✅ 오늘의 출첵</span>
+    <ul class="check-list" id="checkinList">
+      <li class="check"><input type="checkbox" id="ck-gm" data-key="gm"><label class="ct" for="ck-gm"><b>G마켓 자정 출첵</b><em>23:50에 미리 열어 두고 자정에 누르기</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-am" data-key="am"><label class="ct" for="ck-am"><b>아모레몰 블프박스</b><em>00:08 오늘의 택배 박스 열기</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-cp" data-key="cp"><label class="ct" for="ck-cp"><b>쿠폰함 확인</b><em>오늘 소멸하는 쿠폰 있는지 보기</em></label></li>
+    </ul>
+    <div class="progress"><i id="checkinProgress"></i></div>
+    <p class="progress-tx" id="checkinProgressTx">0 / 3 완료</p>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">🎁 오늘 받은 쿠폰</span>
+    <h3 style="margin:10px 0 2px;font-size:.92rem;letter-spacing:-.02em">아모레몰 매일블프박스 · 뷰티포인트 5,000P</h3>
+    <p style="margin:0;font-size:.76rem;color:var(--muted)">7만 원 이상 결제 시 사용 · 2026-11-28 23:59 소멸</p>
+    <dl class="kv">
+      <div><dt>형태</dt><dd>결제 후 포인트 적립</dd></div>
+      <div><dt>대상</dt><dd>아모레몰 주요 브랜드</dd></div>
+      <div><dt>비고</dt><dd>소액 구매엔 못 씀</dd></div>
+    </dl>
+  </section>
+</main>
+
+<!-- ===================== 쇼핑 ===================== -->
+<main class="view" id="view-shop">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">🛍️</span><h2>쇼핑 파트</h2><span class="badge on" style="margin-left:auto">가동</span></div>
+    <p class="vh-sub">주문한 것 중 포토 상품평 대상만 골라 사진과 함께 남겨요. 개인 주문번호·배송지는 담지 않습니다.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">📸 포토 상품평</div>
+      <div class="v">5<small>건 완료</small></div>
+      <div class="s">11/28 등록 · 100원 적립 대상</div>
+    </div>
+    <div class="stat">
+      <div class="k">🏪 매장 리뷰</div>
+      <div class="v">31<small>건</small></div>
+      <div class="s">다이소몰 미작성</div>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">📦 최근 진행</span>
+    <ul class="sched-list" style="margin-top:10px">
+      <li class="sched"><span class="sched-ic">🍲</span><span class="sched-tx"><b>지마켓 국밥 5건 포토 상품평</b><i>11/28 등록 완료 · 사진 2장씩</i></span><span class="badge on">완료</span></li>
+      <li class="sched"><span class="sched-ic">⭐</span><span class="sched-tx"><b>포토 상품평 100원 적립</b><i>영업일 7일 이내 입금 예정</i></span><span class="badge off">대기</span></li>
+      <li class="sched"><span class="sched-ic">🧾</span><span class="sched-tx"><b>11/16 주문 건 상품평</b><i>4건 작성 · 문구는 각각 다르게</i></span><span class="badge on">완료</span></li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">✅ 쇼핑 체크리스트</span>
+    <ul class="check-list" id="shopList">
+      <li class="check"><input type="checkbox" id="ck-cart" data-key="cart"><label class="ct" for="ck-cart"><b>장바구니 정리</b><em>필요한 것만 남기고 덜어내기</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-coupon" data-key="coupon"><label class="ct" for="ck-coupon"><b>쿠폰 기한 확인</b><em>오늘·내일 소멸하는 쿠폰부터</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-photo" data-key="photo"><label class="ct" for="ck-photo"><b>리뷰 사진 새로 찍기</b><em>다른 주문에 같은 사진 쓰지 않기</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-ship" data-key="ship"><label class="ct" for="ck-ship"><b>배송 상태 확인</b><em>도착한 것부터 상품평 남기기</em></label></li>
+    </ul>
+    <div class="progress"><i id="shopProgress"></i></div>
+    <p class="progress-tx" id="shopProgressTx">0 / 4 완료</p>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">🛒 찜 목록 · 살 것</span>
+    <p class="note" style="margin-top:10px">찜해 둔 것과 살 것만 적어 두세요. 이 브라우저에만 저장됩니다.</p>
+    <textarea class="memo" id="shopMemo" placeholder="예) 주방 세제 리필 — 쿠폰 3,000원 남음&#10;강아지 배변패드 (체험단 신청 결과 보고)"></textarea>
+    <div class="memo-foot">
+      <span>이 브라우저에만 저장돼요</span>
+      <button class="memo-save" type="button" id="shopMemoSave">저장</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 이벤트 ===================== -->
+<main class="view" id="view-event">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">🎉</span><h2>이벤트 파트</h2><span class="badge on" style="margin-left:auto">진행 중</span></div>
+    <p class="vh-sub">매일 00:08 아모레몰 블프박스처럼 매일 열리는 이벤트와 선착순·기간 한정 이벤트를 챙겨요. 조건이 안 맞으면 결제 없이 넘깁니다.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">🎁 이번 주 당첨</div>
+      <div class="v">2<small>건</small></div>
+      <div class="s">기프트카드 · 포인트 쿠폰</div>
+    </div>
+    <div class="stat">
+      <div class="k">🧩 응모 중</div>
+      <div class="v">14<small>건</small></div>
+      <div class="s">공공기관 퀴즈·설문</div>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">🎊 최근 당첨</span>
+    <ul class="sched-list" style="margin-top:10px">
+      <li class="sched"><span class="sched-ic">🏷️</span><span class="sched-tx"><b>아모레몰 매일블프박스 · 3,000원 기프트카드</b><i>11/27 (금) 당첨 · 당일 소멸이라 샘플 키트 0원 결제에 사용</i></span><span class="badge on">사용</span></li>
+      <li class="sched"><span class="sched-ic">💜</span><span class="sched-tx"><b>아모레몰 매일블프박스 · 뷰티포인트 5,000P</b><i>11/28 (토) 당첨 · 7만 원 이상 결제 시 · 오늘 23:59 소멸</i></span><span class="badge off">조건 확인</span></li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">📅 진행 중인 이벤트</span>
+    <ul class="sched-list" style="margin-top:10px">
+      <li class="sched"><span class="sched-ic">📦</span><span class="sched-tx"><b>아모레몰 매일블프박스</b><i>매일 00:08 · 하루 한 번 박스 열기</i></span><span class="badge on">가동</span></li>
+      <li class="sched"><span class="sched-ic">🧩</span><span class="sched-tx"><b>공공기관 퀴즈·설문</b><i>11/19 5건 · 11/27 9건 응모 완료</i></span><span class="badge off">발표 대기</span></li>
+      <li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00 두 번 · 잠시 멈춤</i></span><span class="badge off">일시정지</span></li>
+      <li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시 · 잠시 멈춤</i></span><span class="badge off">일시정지</span></li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">✅ 이벤트 체크리스트</span>
+    <ul class="check-list" id="eventList">
+      <li class="check"><input type="checkbox" id="ck-box" data-key="box"><label class="ct" for="ck-box"><b>오늘의 박스 열기</b><em>아모레몰 00:08 · 하루 한 번</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-10" data-key="ten"><label class="ct" for="ck-10"><b>10:00 선착순 확인</b><em>재개하면 이 시간에 맞춰 열기</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-17" data-key="five"><label class="ct" for="ck-17"><b>17:00 선착순 확인</b><em>하루 두 번째 시간대</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-res" data-key="res"><label class="ct" for="ck-res"><b>응모 결과 확인</b><em>공공기관 퀴즈·설문 발표</em></label></li>
+      <li class="check"><input type="checkbox" id="ck-end" data-key="end"><label class="ct" for="ck-end"><b>마감 임박 쿠폰 보기</b><em>오늘 23:59에 사라지는 것부터</em></label></li>
+    </ul>
+    <div class="progress"><i id="eventProgress"></i></div>
+    <p class="progress-tx" id="eventProgressTx">0 / 5 완료</p>
+  </section>
+</main>
+
+<!-- ===================== 알루코 ===================== -->
+<main class="view" id="view-aluko">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">📈</span><h2>알루코</h2><span class="badge off" style="margin-left:auto">001780 · 코스피</span></div>
+    <p class="vh-sub">관심 종목으로만 보고 있어요. 보유 수량·매수가·손익은 이 페이지에 담지 않습니다.</p>
+  </div>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">📊 11/27 종가 기준</span>
+    <div class="stock-price">
+      <span class="sp">1,245원</span>
+      <span class="sp-chg up">+76 (+6.50%)</span>
+    </div>
+    <svg class="spark" viewBox="0 0 280 64" aria-hidden="true"><polygon class="spark-area up" points="6,58 6.0,6.0 32.8,21.9 59.6,30.3 86.4,22.4 113.2,6.8 140.0,24.9 166.8,32.0 193.6,33.3 220.4,58.0 247.2,56.7 274.0,24.9 274,58"/><polyline class="spark-line up" points="6.0,6.0 32.8,21.9 59.6,30.3 86.4,22.4 113.2,6.8 140.0,24.9 166.8,32.0 193.6,33.3 220.4,58.0 247.2,56.7 274.0,24.9"/></svg>
+    <dl class="kv">
+      <div><dt>52주 최고 / 최저</dt><dd>3,495원 / 1,159원</dd></div>
+      <div><dt>시가총액</dt><dd>약 1,200억 원</dd></div>
+      <div><dt>업종</dt><dd>철강·비철금속</dd></div>
+    </dl>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">🗞️ 최근 이슈</span>
+    <ul class="sched-list" style="margin-top:10px">
+      <li class="sched"><span class="sched-ic">🏭</span><span class="sched-tx"><b>미국 테네시 생산 거점 확대</b><i>태양광 모듈 프레임 장기 공급 계약과 함께 성장 축으로 꼽혀요</i></span></li>
+      <li class="sched"><span class="sched-ic">📉</span><span class="sched-tx"><b>3분기 영업이익은 늘고 순손익은 적자</b><i>영업이익 133억 원인데 지배주주 순손실 155억 원이었어요</i></span></li>
+    </ul>
+    <p class="disclaim">11/27 종가 기준이며 사이트마다 1,245~1,254원으로 조금씩 다릅니다. 참고용 정보이고 투자 권유가 아니에요.</p>
+  </section>
+
+  <div class="links">
+    <a class="link-btn" href="https://finance.naver.com/item/main.naver?code=001780" target="_blank" rel="noopener noreferrer"><span>🟢</span>네이버 금융</a>
+    <a class="link-btn" href="https://finance.yahoo.com/quote/001780.KS" target="_blank" rel="noopener noreferrer"><span>🟣</span>야후 파이낸스</a>
+  </div>
+</main>
+
+<!-- ===================== SOXL ===================== -->
+<main class="view" id="view-soxl">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">🇺🇸</span><h2>SOXL</h2><span class="badge off" style="margin-left:auto">반도체 3X · AMEX</span></div>
+    <p class="vh-sub">Direxion Daily Semiconductor Bull 3X Shares. 관심 종목으로만 보고 있어요.</p>
+  </div>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">📊 11/27 종가 기준</span>
+    <div class="stock-price">
+      <span class="sp">$36.57</span>
+      <span class="sp-chg up">+4.55 (+14.21%)</span>
+    </div>
+    <svg class="spark" viewBox="0 0 280 64" aria-hidden="true"><polygon class="spark-area up" points="6,58 6.0,6.0 35.8,24.1 65.6,23.5 95.3,23.2 125.1,30.7 154.9,58.0 184.7,34.6 214.4,54.7 244.2,55.8 274.0,47.2 274,58"/><polyline class="spark-line up" points="6.0,6.0 35.8,24.1 65.6,23.5 95.3,23.2 125.1,30.7 154.9,58.0 184.7,34.6 214.4,54.7 244.2,55.8 274.0,47.2"/></svg>
+    <dl class="kv">
+      <div><dt>애프터마켓</dt><dd>$35.85 (-1.97%)</dd></div>
+      <div><dt>52주 최저 / 최고</dt><dd>$24.61 / $302.00</dd></div>
+      <div><dt>구성</dt><dd>미국 반도체 30개 종목 3배 레버리지</dd></div>
+    </dl>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">🗞️ 최근 동향</span>
+    <ul class="sched-list" style="margin-top:10px">
+      <li class="sched"><span class="sched-ic">📈</span><span class="sched-tx"><b>하루 만에 +14% 반등</b><i>11/25 32.02달러 → 11/27 36.57달러</i></span></li>
+      <li class="sched"><span class="sched-ic">🎢</span><span class="sched-tx"><b>3배 레버리지라 하루 등락이 큼</b><i>11/23 43.21달러 → 11/25 32.02달러처럼 크게 흔들렸어요</i></span></li>
+    </ul>
+    <p class="disclaim">11/27 미국 장 마감 기준이에요. 레버리지 ETF는 장기 보유 시 변동성 손실이 커질 수 있어 참고용으로만 봐 주세요.</p>
+  </section>
+
+  <div class="links">
+    <a class="link-btn" href="https://finance.yahoo.com/quote/SOXL" target="_blank" rel="noopener noreferrer"><span>🟣</span>야후 파이낸스</a>
+    <a class="link-btn" href="https://www.tradingview.com/symbols/AMEX-SOXL/" target="_blank" rel="noopener noreferrer"><span>📉</span>트레이딩뷰</a>
+  </div>
+</main>
+
+<!-- ===================== 뉴스 ===================== -->
+<main class="view" id="view-news">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">📰</span><h2>뉴스 브리핑</h2><span class="badge on" style="margin-left:auto">매일 12:00</span></div>
+    <p class="vh-sub">그날 아침 국내 5선·세계 5선을 골라 짧게 정리해요. 전달한 브리핑은 노션 📰 뉴스 폴더에 회차별로 쌓입니다.</p>
+  </div>
+
+  <div class="subhead">🇰🇷 11/28 (토) 국내 5선</div>
+  <ul class="news-list"><li><span class="nws-no">1</span><div><p class="nws-t">한국은행 기준금리 연 3.25%로 인상</p><p class="nws-d">0.25%p 올렸어요. 시장 예상에 가까웠지만 소비심리는 두 달째 내리막.</p><span class="nws-tag">경제</span></div></li><li><span class="nws-no">2</span><div><p class="nws-t">민주당, 최민희 의원에 '당원권 정지 2년' 중징계</p><p class="nws-d">당내 징계 절차 결과가 나왔어요.</p><span class="nws-tag">정치</span></div></li><li><span class="nws-no">3</span><div><p class="nws-t">노사 '정년 연장' 협상 불발</p><p class="nws-d">이번 주 안에 결론을 못 내고 다음 테이블로 넘어갔어요.</p><span class="nws-tag">사회</span></div></li><li><span class="nws-no">4</span><div><p class="nws-t">내년도 예산안 법정 시한 D-4, 여야 평행선</p><p class="nws-d">'미래대응기금' 규모와 재원을 두고 접점을 못 찾고 있어요.</p><span class="nws-tag">정치</span></div></li><li><span class="nws-no">5</span><div><p class="nws-t">서울 아파트 하락세 지역 확산, 매물 43% 증가</p><p class="nws-d">조정 국면이 강남 밖으로 번지는 모습이에요.</p><span class="nws-tag">부동산</span></div></li></ul>
+
+  <div class="subhead">🌏 11/28 (토) 세계 5선</div>
+  <ul class="news-list"><li><span class="nws-no">6</span><div><p class="nws-t">쿠웨이트 드론 공격, 이란산으로 확인</p><p class="nws-d">호르무즈 해협에서는 유조선 피격까지 이어졌어요.</p><span class="nws-tag">중동</span></div></li><li><span class="nws-no">7</span><div><p class="nws-t">미국, 우크라이나 군사지원 재개</p><p class="nws-d">30일 휴전안도 함께 추진 중이에요.</p><span class="nws-tag">우크라이나</span></div></li><li><span class="nws-no">8</span><div><p class="nws-t">미국 철강·알루미늄 25% 관세, EU 보복관세 예고</p><p class="nws-d">관세 전선이 다시 넓어지는 분위기예요.</p><span class="nws-tag">통상</span></div></li><li><span class="nws-no">9</span><div><p class="nws-t">EU 장기 예산안 정상회의 결렬</p><p class="nws-d">분담금과 지원 규모를 두고 합의에 이르지 못했어요.</p><span class="nws-tag">유럽</span></div></li><li><span class="nws-no">10</span><div><p class="nws-t">CPTPP, 일본에 지원 사무국 설치</p><p class="nws-d">3개국 가입 협상도 함께 시작됐어요.</p><span class="nws-tag">통상</span></div></li></ul>
+
+  <div class="sec" style="margin-top:16px">
+    <p class="note">그날 아침 기준으로 정리한 내용이라, 이후 보도로 수치나 표현이 달라질 수 있어요.</p>
+  </div>
+</main>
+
+<!-- ===================== 로또 ===================== -->
+<main class="view" id="view-lotto">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">🎱</span><h2>로또 브리핑</h2><span class="badge on" style="margin-left:auto">금 18:00</span></div>
+    <p class="vh-sub">매주 금요일 18:00에 직전 4주 당첨번호와 함께 추천 5게임을 뽑아 드려요. 회차별 기록은 노션 🎱 로또 브리핑에 모여 있어요.</p>
+  </div>
+
+  <section class="card" style="margin-top:12px">
+    <span class="eyebrow">🏆 1251회 결과 · 11/21 추첨</span>
+    <div class="balls"><span class="ball">14</span><span class="ball">18</span><span class="ball">19</span><span class="ball">29</span><span class="ball">40</span><span class="ball">45</span><span class="ball-plus">+</span><span class="ball bonus">1</span></div>
+    <dl class="kv">
+      <div><dt>1등</dt><dd>14명 · 각 20억 6,884만 원</dd></div>
+      <div><dt>보너스</dt><dd>1</dd></div>
+      <div><dt>다음 브리핑</dt><dd>12/4 (금) 18:00</dd></div>
+    </dl>
+  </section>
+
+  <div class="sec">
+    <div class="sec-head"><h2>직전 4회차</h2><span>당첨번호 + 보너스</span></div>
+    <div class="card" style="margin:0;padding:12px 13px">
+      <table class="rtable">
+        <thead><tr><th>회차</th><th>추첨일</th><th>당첨번호</th><th>1등</th></tr></thead>
+        <tbody><tr><td>1251회</td><td>11/21</td><td class="nums">14 · 18 · 19 · 29 · 40 · 45<span class="muted"> + 1</span></td><td>14명 · 각 20억 6,884만 원</td></tr><tr><td>1250회</td><td>11/14</td><td class="nums">1 · 5 · 18 · 23 · 27 · 28<span class="muted"> + 8</span></td><td>각 31억 316만 원</td></tr><tr><td>1249회</td><td>11/07</td><td class="nums">2 · 11 · 16 · 25 · 34 · 35<span class="muted"> + 14</span></td><td>각 20억 2,504만 원</td></tr><tr><td>1248회</td><td>10/31</td><td class="nums">16 · 18 · 27 · 36 · 38 · 42<span class="muted"> + 22</span></td><td>각 19억 3,365만 원</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="note">추천 번호는 통계 기준으로 만든 참고용이에요. 당첨을 보장하지 않습니다.</p>
+  </div>
+</main>
+
+<!-- ===================== 일정 ===================== -->
+<main class="view" id="view-schedule">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">✈️</span><h2>일정 파트</h2><span class="badge on" style="margin-left:auto">가동</span></div>
+    <p class="vh-sub">여행·예매처럼 시간이 정해진 일은 미리 체크해 두고, 놓치면 안 되는 날은 그날 아침에 다시 알려 드려요.</p>
+  </div>
+
+  <ul class="timeline">
+    <li class="tl">
+      <span class="tl-when">11/29 (일)</span>
+      <h4>체험단 발표 7건</h4>
+      <p>아이디어스 6건 · 리뷰노트 1건. 11/30(월)에는 23건이 한꺼번에 나와요.</p>
+    </li>
+    <li class="tl future">
+      <span class="tl-when">12/1 (화) 14:00</span>
+      <h4>CGV 《어벤져스: 둠스데이》 예매 오픈 체크</h4>
+      <p>오픈 시각에 맞춰 좌석과 회차를 확인할 예정이에요.</p>
+    </li>
+    <li class="tl future">
+      <span class="tl-when">12/8 (화) ~ 12/12 (토)</span>
+      <h4>시즈오카 여행 · 2인</h4>
+      <p>항공권 최저가까지 봐 둔 상태로 일정 확정만 남았어요. 휴무에 연차를 붙이는 방향으로 조정 중이에요.</p>
+    </li>
+    <li class="tl future">
+      <span class="tl-when">매주 금 18:00</span>
+      <h4>로또 브리핑</h4>
+      <p>직전 4주 번호와 추천 5게임을 함께 정리해요.</p>
+    </li>
+  </ul>
+</main>
+
+<!-- ===================== 루틴 ===================== -->
+<main class="view" id="view-routine">
+  <div class="view-hero">
+    <div class="vh-top"><span class="vh-ic">📋</span><h2>루틴 파트</h2><span class="badge on" style="margin-left:auto">7개 가동</span></div>
+    <p class="vh-sub">매일·매주 정해진 시간에 알아서 도는 일들이에요. 잠시 멈춘 루틴은 다시 켜 달라고 하면 바로 재가동합니다.</p>
+  </div>
+  <section class="card" style="margin-top:12px">
+    <ul class="sched-list"><li class="sched"><span class="sched-ic">🎁</span><span class="sched-tx"><b>아이디어스 체험단 신청</b><i>매일 10:30</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🛒</span><span class="sched-tx"><b>11번가 체험단 신청</b><i>매일 10:55</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📝</span><span class="sched-tx"><b>리뷰노트 체험단 신청</b><i>매일 11:05</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📰</span><span class="sched-tx"><b>낮 12시 뉴스 브리핑</b><i>매일 12:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🔍</span><span class="sched-tx"><b>체험단 누락 점검</b><i>매일 23:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">✅</span><span class="sched-tx"><b>G마켓 자정 출첵</b><i>매일 23:50</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🎱</span><span class="sched-tx"><b>로또 번호 브리핑</b><i>매주 금 18:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00</i></span><span class="badge off">대기</span></li><li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시</i></span><span class="badge off">대기</span></li></ul>
+  </section>
+</main>
+
+</div>
+
+<nav class="tabbar" aria-label="파트 이동">
+  <div class="tabbar-inner" id="tabbar">
+    <button class="tab active" type="button" data-view="hq"><span class="ic">🍹</span>본부</button>
+    <button class="tab" type="button" data-view="gift"><span class="ic">🎁</span>체험단</button>
+    <button class="tab" type="button" data-view="checkin"><span class="ic">✅</span>출석체크</button>
+    <button class="tab" type="button" data-view="shop"><span class="ic">🛍️</span>쇼핑</button>
+    <button class="tab" type="button" data-view="event"><span class="ic">🎉</span>이벤트</button>
+    <button class="tab" type="button" data-view="aluko"><span class="ic">📈</span>알루코</button>
+    <button class="tab" type="button" data-view="soxl"><span class="ic">🇺🇸</span>SOXL</button>
+  </div>
+</nav>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <span class="sh-ic" id="sheetIcon">🎁</span>
+    <div>
+      <h3 id="sheetTitle">체험단</h3>
+      <p id="sheetMeta">아이디어스 · 11번가 · 리뷰노트</p>
+    </div>
+    <span class="badge on" id="sheetBadge" style="margin-left:auto">가동</span>
+  </div>
+  <p class="sheet-line" id="sheetLine"></p>
+  <dl class="kv" id="sheetKv"></dl>
+  <button class="sheet-cta" type="button" id="sheetCta">파트 페이지 열기</button>
+</div>
+
+<noscript><style>.view{display:block!important}.tabbar{display:none}</style></noscript>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 테마 ---------- */
+  var html = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var saved = null;
+  try { saved = localStorage.getItem("sami-theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") html.setAttribute("data-theme", saved);
+
+  function syncThemeBtn() {
+    var dark = html.getAttribute("data-theme") !== "light";
+    themeBtn.textContent = dark ? "☀️" : "🌙";
+    themeBtn.setAttribute("aria-label", dark ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
+  }
+  syncThemeBtn();
+  themeBtn.addEventListener("click", function () {
+    var next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    try { localStorage.setItem("sami-theme", next); } catch (e) {}
+    syncThemeBtn();
+  });
+
+  /* ---------- 화면 전환 ---------- */
+  var views = document.querySelectorAll(".view");
+  var tabs = document.querySelectorAll(".tab");
+
+  function showView(name) {
+    var found = false;
+    views.forEach(function (v) {
+      var on = v.id === "view-" + name;
+      v.classList.toggle("active", on);
+      if (on) found = true;
+    });
+    if (!found) return;
+    tabs.forEach(function (t) { t.classList.toggle("active", t.dataset.view === name); });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (history.replaceState) history.replaceState(null, "", "#" + name);
+  }
+
+  document.querySelectorAll("[data-view]").forEach(function (el) {
+    el.addEventListener("click", function () { showView(el.dataset.view); });
+  });
+
+  /* ---------- 파트 시트 ---------- */
+  var PARTS = {
+    gift: {
+      icon: "🎁", name: "체험단", meta: "아이디어스 · 11번가 · 리뷰노트", badge: "가동",
+      line: "세 플랫폼을 매일 오전에 돌며 조건에 맞는 공고만 골라 신청해요. 발표가 지난 건은 미당첨으로 정리하고, 밤 11시에 누락분을 한 번 더 확인합니다.",
+      rows: [["누적 신청", "535건 (기록)"], ["발표 대기", "112건"], ["당첨", "0건"], ["오늘 접수", "신규 12건"]]
+    },
+    checkin: {
+      icon: "✅", name: "출석체크", meta: "G마켓 · 아모레몰", badge: "가동",
+      line: "매일 23:50에 G마켓 자정 출첵을 준비하고, 00:08에 아모레몰 블프박스를 열어요. 조건이 안 맞으면 결제 없이 넘깁니다.",
+      rows: [["G마켓 출첵", "28일 연속 · +20원"], ["스마일캐시", "8,366원"], ["소멸예정", "2,160원"], ["아모레몰", "5,000P (오늘 23:59)"]]
+    },
+    shop: {
+      icon: "🛍️", name: "쇼핑", meta: "포토 상품평 · 매장 리뷰", badge: "가동",
+      line: "주문한 것 중 포토 상품평 대상만 골라 사진과 함께 남겨요. 사진은 매번 새로 찍고, 개인 주문번호는 기록하지 않습니다.",
+      rows: [["포토 상품평", "5건 완료 (11/28)"], ["매장 리뷰", "31건 대기"], ["적립 대기", "100원 · 영업일 7일"]]
+    },
+    aluko: {
+      icon: "📈", name: "알루코", meta: "001780 · 코스피", badge: "관심",
+      line: "알루코(001780)를 관심 종목으로만 보고 있어요. 미국 테네시 증설과 태양광 프레임 공급이 최근 이슈예요.",
+      rows: [["11/27 종가", "1,245원 (+6.50%)"], ["52주 최고", "3,495원"], ["52주 최저", "1,159원"], ["보유·손익", "표시하지 않음"]]
+    },
+    soxl: {
+      icon: "🇺🇸", name: "SOXL", meta: "반도체 3X 레버리지 ETF", badge: "관심",
+      line: "미국 반도체 30개 종목을 3배로 추종하는 레버리지 ETF예요. 하루 등락이 커서 참고용으로만 봅니다.",
+      rows: [["11/27 종가", "$36.57 (+14.21%)"], ["애프터마켓", "$35.85 (-1.97%)"], ["52주 범위", "$24.61 ~ $302.00"], ["보유·손익", "표시하지 않음"]]
+    },
+    event: {
+      icon: "🎉", name: "이벤트", meta: "매일 박스 · 선착순 · 응모", badge: "진행 중",
+      line: "매일 00:08에 아모레몰 블프박스를 열고, 선착순·기간 한정 이벤트를 확인해요. 조건이 안 맞으면 결제 없이 넘깁니다.",
+      rows: [["이번 주 당첨", "2건"], ["매일 박스", "00:08"], ["응모 중", "공공기관 14건"], ["일시정지", "신세계 · 펨코"]]
+    },
+    routine: {
+      icon: "📋", name: "루틴", meta: "정기 가동 스케줄", badge: "7개 가동",
+      line: "매일·매주 정해진 시간에 알아서 도는 일들이에요. 잠시 멈춘 루틴은 다시 켜 달라고 하면 바로 재가동합니다.",
+      rows: [["가동 중", "7개"], ["일시정지", "신세계 적립금 · 펨코 핫딜"], ["다음 실행", "오늘 23:00 누락 점검"]]
+    }
+  };
+
+  var sheet = document.getElementById("sheet");
+  var backdrop = document.getElementById("backdrop");
+  var sheetIcon = document.getElementById("sheetIcon");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var sheetMeta = document.getElementById("sheetMeta");
+  var sheetBadge = document.getElementById("sheetBadge");
+  var sheetLine = document.getElementById("sheetLine");
+  var sheetKv = document.getElementById("sheetKv");
+  var sheetCta = document.getElementById("sheetCta");
+  var currentPart = null;
+
+  function openSheet(key) {
+    var p = PARTS[key];
+    if (!p) return;
+    currentPart = key;
+    sheetIcon.textContent = p.icon;
+    sheetTitle.textContent = p.name;
+    sheetMeta.textContent = p.meta;
+    sheetBadge.textContent = p.badge;
+    sheetLine.textContent = p.line;
+    sheetKv.innerHTML = p.rows.map(function (r) {
+      return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
+    }).join("");
+    sheet.classList.add("open");
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet() {
+    sheet.classList.remove("open");
+    backdrop.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("[data-part]").forEach(function (b) {
+    b.addEventListener("click", function () { openSheet(b.dataset.part); });
+  });
+  backdrop.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeSheet(); hideBubble(); }
+  });
+  sheetCta.addEventListener("click", function () {
+    var target = currentPart || "hq";
+    closeSheet();
+    showView(target);
+  });
+
+  /* ---------- 쌀이 인사 ---------- */
+  var bubble = document.getElementById("bubble");
+  var sami = document.getElementById("sami");
+  var LINES = [
+    "<b>오늘 6개 파트 다 돌았어요.</b> 23:00에 체험단 누락 점검 한 번 더 하고 올게요.",
+    "<b>체험단 발표 대기 112건이에요.</b> 11/29(일)에 7건부터 결과가 나와요.",
+    "<b>출석체크 28일 연속이에요.</b> 23:50에 G마켓부터 챙길게요.",
+    "<b>알루코는 어제 +6.5% 올랐어요.</b> 자세한 건 알루코 탭에서 볼 수 있어요.",
+    "<b>SOXL은 하루에 14%씩 움직여요.</b> 3배 레버리지라 참고만 해 주세요."
+  ];
+  var lineIdx = 0;
+  var bubbleTimer = null;
+  function hideBubble() {
+    bubble.classList.remove("show");
+    if (bubbleTimer) { clearTimeout(bubbleTimer); bubbleTimer = null; }
+  }
+  function toggleBubble() {
+    if (bubble.classList.contains("show")) { hideBubble(); return; }
+    bubble.innerHTML = LINES[lineIdx % LINES.length];
+    lineIdx += 1;
+    bubble.classList.add("show");
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(hideBubble, 7000);
+  }
+  if (sami) {
+    sami.addEventListener("click", toggleBubble);
+    sami.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleBubble(); }
+    });
+  }
+
+  /* ---------- 체험단 검색 ---------- */
+  var search = document.getElementById("giftSearch");
+  var hits = document.getElementById("hits");
+  var toggleAll = document.getElementById("toggleAll");
+  var tablesBox = document.getElementById("giftTables");
+  var allRows = tablesBox ? Array.prototype.slice.call(tablesBox.querySelectorAll("tbody tr")) : [];
+  var allDetails = tablesBox ? Array.prototype.slice.call(tablesBox.querySelectorAll("details")) : [];
+
+  function applyFilter() {
+    var q = (search && search.value || "").trim().toLowerCase();
+    var shown = 0;
+    allRows.forEach(function (tr) {
+      var match = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+      tr.style.display = match ? "" : "none";
+      if (match) shown += 1;
+    });
+    if (hits) hits.textContent = q ? shown + "건 찾았어요 (전체 " + allRows.length + "건)" : "전체 " + allRows.length + "건";
+    if (q) {
+      allDetails.forEach(function (d) {
+        d.open = d.querySelectorAll("tbody tr:not([style*='none'])").length > 0;
+      });
+    }
+  }
+  if (search) { search.addEventListener("input", applyFilter); applyFilter(); }
+  if (toggleAll) {
+    toggleAll.addEventListener("click", function () {
+      var open = toggleAll.textContent.indexOf("펼치기") !== -1;
+      allDetails.forEach(function (d) { d.open = open; });
+      toggleAll.textContent = open ? "모두 접기" : "모두 펼치기";
+    });
+  }
+
+  /* ---------- 오늘의 체크리스트 ---------- */
+  var today = new Date();
+  var todayKey = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+
+  function wireChecklist(listId, storageKey, barId, txId) {
+    var list = document.getElementById(listId);
+    if (!list) return;
+    var boxes = Array.prototype.slice.call(list.querySelectorAll("input[type=checkbox]"));
+    var bar = document.getElementById(barId);
+    var tx = document.getElementById(txId);
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || "null"); } catch (e) {}
+    if (saved && saved.date === todayKey && saved.done) {
+      boxes.forEach(function (b) { b.checked = !!saved.done[b.dataset.key]; });
+    }
+    function sync() {
+      var done = {};
+      var n = 0;
+      boxes.forEach(function (b) {
+        done[b.dataset.key] = b.checked;
+        if (b.checked) n += 1;
+        var row = b.closest(".check");
+        if (row) row.style.opacity = b.checked ? ".6" : "1";
+      });
+      if (bar) bar.style.width = Math.round((n / boxes.length) * 100) + "%";
+      if (tx) tx.textContent = n + " / " + boxes.length + " 완료" + (n === boxes.length ? " · 오늘 몫 끝!" : "");
+      try { localStorage.setItem(storageKey, JSON.stringify({ date: todayKey, done: done })); } catch (e) {}
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", sync); });
+    sync();
+  }
+  wireChecklist("checkinList", "sami-checkin", "checkinProgress", "checkinProgressTx");
+  wireChecklist("shopList", "sami-shop", "shopProgress", "shopProgressTx");
+  wireChecklist("eventList", "sami-event", "eventProgress", "eventProgressTx");
+
+  /* ---------- 메모 저장 ---------- */
+  function wireMemo(id, btnId, key) {
+    var box = document.getElementById(id);
+    var btn = document.getElementById(btnId);
+    if (!box || !btn) return;
+    try {
+      var v = localStorage.getItem(key);
+      if (v) box.value = v;
+    } catch (e) {}
+    btn.addEventListener("click", function () {
+      try { localStorage.setItem(key, box.value); } catch (e) {}
+      btn.textContent = "저장됨";
+      setTimeout(function () { btn.textContent = "저장"; }, 1400);
+    });
+  }
+  wireMemo("shopMemo", "shopMemoSave", "sami-shop-memo");
+
+  /* ---------- 해시 ---------- */
+  var hash = (location.hash || "").replace("#", "");
+  if (hash) showView(hash);
+})();
+</script>
+</body>
+</html>
