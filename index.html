@@ -72,8 +72,9 @@ html[data-theme="light"]{
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
-  line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;
 }
+@supports not (overflow:clip){body{overflow-x:hidden}}
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
@@ -83,7 +84,14 @@ body::before{
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 0 104px}
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 0 calc(132px + env(safe-area-inset-bottom))}
+
+/* ---------- layout: 좁은 화면 1단 / 넓은 화면 2단 ---------- */
+.layout{display:block}
+.col-hero{display:none}
+body[data-view="hq"] .col-hero{display:block}
+.col-hero > .card{padding-bottom:28px}
+.panel-tabs{display:none}
 
 /* ---------- top bar ---------- */
 .topbar{
@@ -100,6 +108,23 @@ a{color:inherit}
 .brand h1{font-size:1.06rem;margin:0;letter-spacing:-.03em;line-height:1.25}
 .brand p{margin:1px 0 0;font-size:.72rem;color:var(--muted)}
 .top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.head-clock{
+  display:none;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.1);
+  font-size:.84rem;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+.head-clock .dot{background:var(--mint);box-shadow:0 0 0 3px rgba(143,239,203,.2)}
+/* ---------- 넓은 화면용 패널 탭 (하단 바 대신) ---------- */
+.ptab{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:8px 12px;border-radius:13px;color:var(--muted);font-size:.74rem;font-weight:800;
+  letter-spacing:-.02em;white-space:nowrap;transition:background .18s,color .18s;
+}
+.ptab .ic{font-size:.94rem;line-height:1;filter:grayscale(.35);opacity:.9}
+.ptab:hover{background:var(--gray-soft);color:var(--ink-dim)}
+.ptab.active{background:var(--coral-soft);color:var(--coral-ink)}
+.ptab.active .ic{filter:none;opacity:1}
+.ptab:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 .badge{
   display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
   font-size:.7rem;font-weight:800;white-space:nowrap;
@@ -771,6 +796,54 @@ td{color:var(--ink-dim)}
   background:linear-gradient(150deg,#ffb27a,#ff8f6e);color:#431f14;box-shadow:0 10px 20px rgba(255,143,110,.3)}
 .sheet-cta:active{transform:scale(.985)}
 
+/* ---------- 넓은 화면(태블릿 가로·PC): 화면 폭을 채우는 2단 ---------- */
+@media (min-width:860px){
+  .app{max-width:1400px;width:100%;padding:0 0 48px}
+  .topbar{padding:14px clamp(18px,2.4vw,30px);gap:16px}
+  .head-clock{display:inline-flex}
+  .layout{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(18px,1.6vw,28px);align-items:start;
+    padding:0 clamp(18px,2.2vw,30px);
+  }
+  .col-hero{display:block;position:sticky;top:76px;align-self:start;min-width:0}
+  .col-main{min-width:0}
+  .panel-tabs{
+    display:flex;flex-wrap:wrap;gap:6px;padding:8px;margin:0 0 12px;border-radius:18px;
+    background:linear-gradient(175deg,var(--card),var(--card-2));border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .tabbar{display:none}
+  /* 열 안에서는 좌우 여백을 열 패딩에 맡긴다 */
+  .col-hero .card,
+  .col-main .card,
+  .col-main .view-hero,
+  .col-main .stats,
+  .col-main .sec,
+  .col-main .news-list,
+  .col-main .subhead,
+  .col-main .timeline,
+  .col-main .foot{margin-left:0;margin-right:0}
+  .col-hero > :first-child,
+  .col-main .view > :first-child{margin-top:0}
+  .col-hero .card{padding:16px 16px 18px;border-radius:26px}
+  .col-hero .hero-title{font-size:1.5rem;margin:10px 0 4px}
+  .col-hero .hero-title br{display:none}
+  .col-hero .hero-sub{font-size:.86rem;line-height:1.5}
+  .col-hero .pillrow{margin-top:10px}
+  /* 일러스트는 비율을 지킨 채 화면 높이에 맞춰 줄어든다(배지가 화면 밖으로 나가지 않게) */
+  .col-hero .stage{margin-top:12px;margin-left:auto;margin-right:auto;
+    max-width:min(100%,max(240px,calc((100vh - 430px) * 1.6)))}
+  .col-hero .parts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .col-hero .part{height:32px;font-size:.76rem;padding:0 8px}
+  .stage-note{font-size:.74rem;margin-top:10px}
+  .col-main .view-hero{padding:18px 20px;border-radius:24px}
+  .col-main .stats{gap:10px}
+  .col-main .sec{margin-top:18px}
+  .foot{margin-top:18px}
+  .sheet{max-width:560px;bottom:24px;border-radius:26px}
+}
+
 @media (max-width:430px){
   .tab{font-size:.55rem;letter-spacing:-.045em}
   .tab .ic{font-size:.98rem}
@@ -786,7 +859,7 @@ td{color:var(--ink-dim)}
 }
 </style>
 </head>
-<body>
+<body data-view="hq">
 <div class="app">
 
 <header class="topbar">
@@ -798,13 +871,15 @@ td{color:var(--ink-dim)}
     </div>
   </div>
   <div class="top-actions">
+    <span class="head-clock" aria-label="서울 시간"><i class="dot"></i><b id="headTime">--:--</b></span>
     <span class="badge live"><i class="dot"></i>정기 루틴 ON</span>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트 모드로 바꾸기">☀️</button>
   </div>
 </header>
 
-<!-- ===================== 본부 ===================== -->
-<main class="view active" id="view-hq">
+<div class="layout">
+<!-- ===================== 왼쪽: 본부 일러스트 + 파트 배지 ===================== -->
+<aside class="col-hero">
   <section class="card">
     <span class="eyebrow">👑 지중해 방갈로 본부</span>
     <h2 class="hero-title">오늘도 9개 파트가<br><em>열일 중</em>이에요</h2>
@@ -833,7 +908,24 @@ td{color:var(--ink-dim)}
     </div>
     <p class="stage-note">배지를 누르면 파트 보고, 쌀이·강아지를 누르면 한마디가 열려요</p>
   </section>
+</aside>
 
+<!-- ===================== 오른쪽: 파트 패널 ===================== -->
+<div class="col-main">
+  <nav class="panel-tabs" id="panelTabs" aria-label="파트 이동">
+    <button class="ptab active" type="button" data-view="hq" aria-current="page"><span class="ic">🛋️</span>본부</button>
+    <button class="ptab" type="button" data-view="news"><span class="ic">📰</span>뉴스</button>
+    <button class="ptab" type="button" data-view="gift"><span class="ic">🎁</span>체험단</button>
+    <button class="ptab" type="button" data-view="checkin"><span class="ic">✅</span>출석체크</button>
+    <button class="ptab" type="button" data-view="shop"><span class="ic">🛍️</span>쇼핑</button>
+    <button class="ptab" type="button" data-view="event"><span class="ic">🎉</span>이벤트</button>
+    <button class="ptab" type="button" data-view="aluko"><span class="ic">📈</span>알루코</button>
+    <button class="ptab" type="button" data-view="soxl"><span class="ic">🇺🇸</span>SOXL</button>
+    <button class="ptab" type="button" data-view="lotto"><span class="ic">🎱</span>로또</button>
+    <button class="ptab" type="button" data-view="schedule"><span class="ic">✈️</span>일정</button>
+  </nav>
+
+<main class="view active" id="view-hq">
   <section class="card">
     <span class="eyebrow">📮 오늘의 보고</span>
     <button class="report-row" type="button" data-view="news">
@@ -2031,6 +2123,9 @@ td{color:var(--ink-dim)}
   </section>
 </main>
 
+</div><!-- /.col-main -->
+</div><!-- /.layout -->
+
 </div>
 
 <nav class="tabbar" aria-label="파트 이동">
@@ -2089,7 +2184,7 @@ td{color:var(--ink-dim)}
 
   /* ---------- 화면 전환 ---------- */
   var views = document.querySelectorAll(".view");
-  var navItems = document.querySelectorAll(".tab");
+  var navItems = document.querySelectorAll(".tab, .ptab");
 
   function showView(name) {
     var found = false;
@@ -2099,6 +2194,7 @@ td{color:var(--ink-dim)}
       if (on) found = true;
     });
     if (!found) return;
+    document.body.setAttribute("data-view", name);
     navItems.forEach(function (t) {
       var on = t.dataset.view === name;
       t.classList.toggle("active", on);
@@ -2346,6 +2442,7 @@ td{color:var(--ink-dim)}
   var clockDateEl = document.getElementById("bungalowDate");
   var clockTimeEl = document.getElementById("bungalowTime");
   var clockGlowEl = document.getElementById("bungalowTimeGlow");
+  var headTimeEl = document.getElementById("headTime");
   if (clockDateEl && clockTimeEl) {
     var WD = ["일", "월", "화", "수", "목", "금", "토"];
     var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -2361,6 +2458,7 @@ td{color:var(--ink-dim)}
       clockDateEl.textContent = y + "." + mo + "." + d + " (" + wd + ")";
       clockTimeEl.textContent = t;
       if (clockGlowEl) clockGlowEl.textContent = t;
+      if (headTimeEl) headTimeEl.textContent = pad2(kst.getUTCHours()) + ":" + pad2(kst.getUTCMinutes());
     }
     clockTick();
     setInterval(clockTick, 1000);
