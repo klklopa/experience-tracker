@@ -673,6 +673,41 @@ td{color:var(--ink-dim)}
 .tag.unk{background:transparent;color:var(--muted);border:1px dashed var(--line)}
 .tag.win{background:var(--mint-soft);color:var(--mint-ink)}
 
+/* ---------- 공공기관 응모 현황 ---------- */
+.apl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.apl-total{font-size:.7rem;color:var(--muted)}
+.apl-total b{color:var(--coral-ink);font-size:.96rem;font-weight:800;font-variant-numeric:tabular-nums;margin:0 1px 0 2px}
+.apl-mode{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 10px}
+.fbtn{
+  display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card-2);color:var(--muted);
+  font-size:.71rem;font-weight:800;letter-spacing:-.02em;transition:background .18s,color .18s;
+}
+.fbtn b{font-variant-numeric:tabular-nums;color:inherit}
+.fbtn:hover{color:var(--ink-dim)}
+.fbtn.on{background:var(--coral-soft);color:var(--coral-ink);border-color:transparent}
+.fbtn:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.ndot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ndot.n79{background:var(--purple)}
+.ndot.n76{background:var(--mint)}
+.apl-hint{flex:1 0 100%;font-size:.64rem;color:var(--muted);line-height:1.45}
+.apl-list{gap:8px}
+.apl-list .day{padding:11px 13px;background:var(--card-2)}
+.apl-cnt{font-size:.66rem;color:var(--coral-ink);font-weight:800;margin-left:6px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.apl-list ul{margin-top:6px}
+.apl{display:block;padding:7px 0}
+.apl-t{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.apl-t b{font-size:.78rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.numb{display:inline-flex;gap:3px;flex:0 0 auto;padding-top:1px}
+.nb{
+  font-style:normal;display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;
+  font-size:.6rem;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.nb.n79{background:var(--purple-soft);color:var(--purple-ink)}
+.nb.n76{background:var(--mint-soft);color:var(--mint-ink)}
+.apl-m{font-size:.66rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.apl-m .due{font-style:normal;color:var(--coral-ink);font-weight:800}
+
 .searchbar{display:flex;gap:7px;margin:0 0 9px}
 .searchbar input{
   flex:1;min-width:0;padding:10px 13px;border-radius:14px;border:1px solid var(--line);
@@ -960,6 +995,11 @@ td{color:var(--ink-dim)}
       <span class="report-tx"><b>1251회 결과 정리</b><i>14 · 18 · 19 · 29 · 40 · 45 + 1</i></span>
       <span class="report-arrow">›</span>
     </button>
+    <button class="report-row" type="button" data-view="event">
+      <span class="report-ic" style="background:var(--purple-soft)">🏛️</span>
+      <span class="report-tx"><b>공공기관 응모 33건</b><i>📱 0079 23건 · 📱 6876 10건 · 11/19 ~ 11/30</i></span>
+      <span class="report-arrow">›</span>
+    </button>
     <button class="report-row" type="button" data-view="schedule">
       <span class="report-ic" style="background:var(--mint-soft)">✈️</span>
       <span class="report-tx"><b>일정 확인</b><i>12/1 CGV 예매 · 12/8 시즈오카</i></span>
@@ -970,17 +1010,17 @@ td{color:var(--ink-dim)}
   <section class="card">
     <span class="eyebrow">📋 작업실 · 자동 가동 스케줄</span>
     <h2 class="hero-title" style="font-size:1.12rem;margin-top:10px">매일 돌아가는 정기 루틴</h2>
-    <ul class="sched-list"><li class="sched"><span class="sched-ic">🎁</span><span class="sched-tx"><b>아이디어스 체험단 신청</b><i>매일 10:30</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🛒</span><span class="sched-tx"><b>11번가 체험단 신청</b><i>매일 10:55</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📝</span><span class="sched-tx"><b>리뷰노트 체험단 신청</b><i>매일 11:05</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📰</span><span class="sched-tx"><b>아침 9시 뉴스 브리핑</b><i>매일 09:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🔍</span><span class="sched-tx"><b>체험단 누락 점검</b><i>매일 23:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">✅</span><span class="sched-tx"><b>G마켓 자정 출첵</b><i>매일 23:50</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🎱</span><span class="sched-tx"><b>로또 번호 브리핑</b><i>매주 금 18:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00</i></span><span class="badge off">대기</span></li><li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시</i></span><span class="badge off">대기</span></li></ul>
+    <ul class="sched-list"><li class="sched"><span class="sched-ic">🎁</span><span class="sched-tx"><b>아이디어스 체험단 신청</b><i>매일 10:30</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🛒</span><span class="sched-tx"><b>11번가 체험단 신청</b><i>매일 10:55</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📝</span><span class="sched-tx"><b>리뷰노트 체험단 신청</b><i>매일 11:05</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📰</span><span class="sched-tx"><b>아침 9시 뉴스 브리핑</b><i>매일 09:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🔍</span><span class="sched-tx"><b>체험단 누락 점검</b><i>매일 23:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">✅</span><span class="sched-tx"><b>G마켓 자정 출첵</b><i>매일 23:50</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🎱</span><span class="sched-tx"><b>로또 번호 브리핑</b><i>매주 금 18:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🏛️</span><span class="sched-tx"><b>공공기관 설문·퀴즈 응모</b><i>매일 11:00 · 12/1 시작</i></span><span class="badge off">예정</span></li><li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00</i></span><span class="badge off">대기</span></li><li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시</i></span><span class="badge off">대기</span></li></ul>
     <button class="report-row" type="button" data-view="routine" style="margin-top:6px">
       <span class="report-ic" style="background:var(--gray-soft)">📋</span>
-      <span class="report-tx"><b>전체 스케줄 보기</b><i>가동 7개 · 일시정지 2개</i></span>
+      <span class="report-tx"><b>전체 스케줄 보기</b><i>가동 7개 · 예정 1개 · 일시정지 2개</i></span>
       <span class="report-arrow">›</span>
     </button>
   </section>
 
   <p class="foot">
     배송지·연락처·계정·주문번호·보유 수량 같은 개인 정보는 담지 않았어요. 상품명·일정·상태만 정리한 개인용 대시보드입니다.<br>
-    마지막 갱신 2026-11-30 (월) 17:32 KST
+    마지막 갱신 2026-11-30 (월) 22:20 KST
   </p>
 </main>
 
@@ -1944,11 +1984,69 @@ td{color:var(--ink-dim)}
       <div class="s">기프트카드 2 · 포인트 쿠폰 1</div>
     </div>
     <div class="stat">
-      <div class="k">🧩 응모 중</div>
-      <div class="v">14<small>건</small></div>
-      <div class="s">공공기관 퀴즈·설문</div>
+      <div class="k">🏛️ 공공기관 응모</div>
+      <div class="v">33<small>건</small></div>
+      <div class="s">누적 · 📱 0079 23 · 📱 6876 10</div>
     </div>
   </div>
+
+  <section class="card" style="margin-top:12px" id="publicApply">
+    <div class="apl-head">
+      <span class="eyebrow">🏛️ 공공기관 응모 현황</span>
+      <span class="apl-total" id="publicApplySum">누적 <b>33</b>건</span>
+    </div>
+    <div class="apl-mode">
+      <button class="fbtn on" type="button" data-numfilter="all">전체 <b>33</b></button>
+      <button class="fbtn" type="button" data-numfilter="0079"><i class="ndot n79"></i>0079 <b>23</b></button>
+      <button class="fbtn" type="button" data-numfilter="6876"><i class="ndot n76"></i>6876 <b>10</b></button>
+      <span class="apl-hint">같은 설문도 번호마다 따로 응모해서, 항목 23개가 번호별 합계 33건(0079 23 + 6876 10)으로 잡혔어요.</span>
+    </div>
+
+    <div class="cal apl-list" id="publicApplyList">
+      <div class="day">
+        <div class="d">11/19 (목)<span class="apl-cnt">0079 · 5건</span></div>
+        <ul>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>한국저작권보호원</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>국가데이터처</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>한국고용정보원</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>환경보전원</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>국립특수교육원</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <div class="d">11/27 (금)<span class="apl-cnt">0079 · 7건</span></div>
+        <ul>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>국립과천과학관</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>국민권익위원회 (생각함)</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>고용노동부 (청년고용정책)</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>해양수산부 (해양수산뉴스)</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>통계청 (국민소통단)</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>국토교통부 (공공임대주택)</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>국립중앙박물관</b><span class="numb"><i class="nb n79">0079</i></span></div></li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <div class="d">11/30 (월)<span class="apl-cnt">0079 · 11건 / 6876 · 10건</span></div>
+        <ul>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>SKT 공공임대주택 국민인식 조사</b><span class="numb"><i class="nb n79">0079</i></span></div><div class="apl-m">12/2 마감 · 종료 후 10일 내 지급 · CU 모바일 1천 원</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>서울특별시자립지원전담기관 홍보 채널 만족도</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">~12/11 · 편의점 쿠폰</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>경기관광공사 플랫폼 만족도</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">~12/6 · 여기어때 5만 원권 또는 돌체라떼 · 12/9 발표</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>서울시설공단 올림픽스포츠센터 AI 챗봇</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">~12/2 · 기프티콘</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>국립해양박물관 SNS 만족도</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">~12/13 · 커피 100명</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>국가유산진흥원 홈페이지 만족도</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">~12/6 · 편의점 1만 원 · 12/11 발표</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>질병관리청 건강 궁금증 톡</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">~12/9 · 커피 2만 원 · 12/16 발표</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>새만금개발청 누리집 만족도</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">상시 · 1만 원 상품권 · 12월 중 지급</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>국립한글박물관 한박웃음 11월호 소식지 퀴즈</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m"><span class="due">11/30 오늘 마감</span> · 네이버페이 5천 원</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>국립한글박물관 한박웃음 11월호 맞춤법 퀴즈</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m"><span class="due">11/30 오늘 마감</span> · 메가커피 3천 원</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>신용회복위원회·다음 1375 이벤트 01</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m"><span class="due">11/30 오늘 마감</span> · 치킨 / 커피 · 12/4 발표</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note" style="margin:10px 0 0">정리 기준은 응모가 끝난 순서예요. 11/30 21건은 두 번호가 거의 같이 응모했고, SKT만 0079로만 했어요. 12/1부터 매일 오전 11시에 콩이 비서가 새 공고를 찾고 발표를 확인해 이 표에 이어 붙일 예정입니다.</p>
+  </section>
 
   <section class="card" style="margin-top:12px">
     <span class="eyebrow">🎊 최근 당첨</span>
@@ -1962,7 +2060,7 @@ td{color:var(--ink-dim)}
   <section class="card" style="margin-top:12px">
     <span class="eyebrow">📅 진행 중인 이벤트</span>
     <ul class="sched-list" style="margin-top:10px">
-      <li class="sched"><span class="sched-ic">🧩</span><span class="sched-tx"><b>공공기관 퀴즈·설문</b><i>11/19 5건 · 11/27 9건 응모 완료</i></span><span class="badge off">발표 대기</span></li>
+      <li class="sched"><span class="sched-ic">🏛️</span><span class="sched-tx"><b>공공기관 퀴즈·설문</b><i>11/19 5건 · 11/27 7건 · 11/30 21건 · 누적 33건</i></span><span class="badge off">발표 대기</span></li>
       <li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00 두 번 · 잠시 멈춤</i></span><span class="badge off">일시정지</span></li>
       <li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시 · 잠시 멈춤</i></span><span class="badge off">일시정지</span></li>
     </ul>
@@ -2142,7 +2240,7 @@ td{color:var(--ink-dim)}
     <p class="vh-sub">매일·매주 정해진 시간에 알아서 도는 일들이에요. 잠시 멈춘 루틴은 다시 켜 달라고 하면 바로 재가동합니다.</p>
   </div>
   <section class="card" style="margin-top:12px">
-    <ul class="sched-list"><li class="sched"><span class="sched-ic">🎁</span><span class="sched-tx"><b>아이디어스 체험단 신청</b><i>매일 10:30</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🛒</span><span class="sched-tx"><b>11번가 체험단 신청</b><i>매일 10:55</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📝</span><span class="sched-tx"><b>리뷰노트 체험단 신청</b><i>매일 11:05</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📰</span><span class="sched-tx"><b>아침 9시 뉴스 브리핑</b><i>매일 09:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🔍</span><span class="sched-tx"><b>체험단 누락 점검</b><i>매일 23:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">✅</span><span class="sched-tx"><b>G마켓 자정 출첵</b><i>매일 23:50</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🎱</span><span class="sched-tx"><b>로또 번호 브리핑</b><i>매주 금 18:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00</i></span><span class="badge off">대기</span></li><li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시</i></span><span class="badge off">대기</span></li></ul>
+    <ul class="sched-list"><li class="sched"><span class="sched-ic">🎁</span><span class="sched-tx"><b>아이디어스 체험단 신청</b><i>매일 10:30</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🛒</span><span class="sched-tx"><b>11번가 체험단 신청</b><i>매일 10:55</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📝</span><span class="sched-tx"><b>리뷰노트 체험단 신청</b><i>매일 11:05</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">📰</span><span class="sched-tx"><b>아침 9시 뉴스 브리핑</b><i>매일 09:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🔍</span><span class="sched-tx"><b>체험단 누락 점검</b><i>매일 23:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">✅</span><span class="sched-tx"><b>G마켓 자정 출첵</b><i>매일 23:50</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🎱</span><span class="sched-tx"><b>로또 번호 브리핑</b><i>매주 금 18:00</i></span><span class="badge on">가동</span></li><li class="sched"><span class="sched-ic">🏛️</span><span class="sched-tx"><b>공공기관 설문·퀴즈 응모</b><i>매일 11:00 · 12/1 시작</i></span><span class="badge off">예정</span></li><li class="sched"><span class="sched-ic">💛</span><span class="sched-tx"><b>신세계 선착순 적립금</b><i>10:00 · 17:00</i></span><span class="badge off">대기</span></li><li class="sched"><span class="sched-ic">🔥</span><span class="sched-tx"><b>펨코 핫딜 알림</b><i>수시</i></span><span class="badge off">대기</span></li></ul>
   </section>
 </main>
 
@@ -2267,7 +2365,7 @@ td{color:var(--ink-dim)}
     event: {
       icon: "🎉", name: "이벤트", meta: "매일 박스 · 선착순 · 응모", badge: "진행 중",
       line: "선착순·기간 한정 이벤트를 확인해요. 조건이 안 맞으면 결제 없이 넘깁니다. 아모레몰 블프박스는 11/29 마지막 회차로 종료됐어요.",
-      rows: [["이번 주 당첨", "3건"], ["매일 박스", "11/29 마지막 회차로 종료"], ["응모 중", "공공기관 14건"], ["일시정지", "신세계 · 펨코"]]
+      rows: [["이번 주 당첨", "3건"], ["매일 박스", "11/29 마지막 회차로 종료"], ["공공기관 응모", "누적 33건 · 0079 23 / 6876 10"], ["일시정지", "신세계 · 펨코"]]
     },
     lotto: {
       icon: "🎱", name: "로또", meta: "매주 금 18:00 · 추천 5게임", badge: "금 18:00",
@@ -2282,7 +2380,7 @@ td{color:var(--ink-dim)}
     routine: {
       icon: "📋", name: "루틴", meta: "정기 가동 스케줄", badge: "7개 가동",
       line: "매일·매주 정해진 시간에 알아서 도는 일들이에요. 잠시 멈춘 루틴은 다시 켜 달라고 하면 바로 재가동합니다.",
-      rows: [["가동 중", "7개"], ["일시정지", "신세계 적립금 · 펨코 핫딜"], ["다음 실행", "오늘 23:00 누락 점검"]]
+      rows: [["가동 중", "7개"], ["예정", "공공기관 응모 점검 · 12/1 11:00"], ["일시정지", "신세계 적립금 · 펨코 핫딜"], ["다음 실행", "오늘 23:00 누락 점검"]]
     }
   };
 
@@ -2336,6 +2434,7 @@ td{color:var(--ink-dim)}
   var sami = document.getElementById("sami");
   var LINES = [
     "<b>오늘 9개 파트 다 돌았어요.</b> 23:00에 체험단 누락 점검 한 번 더 하고 올게요.",
+    "<b>공공기관 설문·퀴즈 33건 응모했어요.</b> 0079로 23건, 6876으로 10건이에요. 발표는 12/4부터 순서대로 나와요.",
     "<b>체험단 발표 대기 116건이에요.</b> 10:30부터 순차 점검할게요.",
     "<b>출석체크 30일 연속이에요.</b> 오늘 700원 보너스까지 받았어요.",
     "<b>아모레몰 블프박스는 오늘 마지막 회차였어요.</b> 마지막 3,000원도 장바구니에 썼어요.",
@@ -2429,6 +2528,31 @@ td{color:var(--ink-dim)}
       var open = toggleAll.textContent.indexOf("펼치기") !== -1;
       allDetails.forEach(function (d) { d.open = open; });
       toggleAll.textContent = open ? "모두 접기" : "모두 펼치기";
+    });
+  }
+
+  /* ---------- 공공기관 응모 번호 필터 ---------- */
+  var aplList = document.getElementById("publicApplyList");
+  if (aplList) {
+    var aplBtns = Array.prototype.slice.call(document.querySelectorAll("[data-numfilter]"));
+    var aplRows = Array.prototype.slice.call(aplList.querySelectorAll(".apl"));
+    var aplDays = Array.prototype.slice.call(aplList.querySelectorAll(".day"));
+    var aplSum = document.getElementById("publicApplySum");
+    var APL_TEXT = { all: "누적 <b>33</b>건", "0079": "<b>23</b>건 · 0079", "6876": "<b>10</b>건 · 6876" };
+    function aplFilter(num) {
+      aplRows.forEach(function (li) {
+        var ok = num === "all" || (li.dataset.num || "").split(" ").indexOf(num) !== -1;
+        li.style.display = ok ? "" : "none";
+      });
+      aplDays.forEach(function (day) {
+        var left = day.querySelectorAll(".apl:not([style*='none'])").length;
+        day.style.display = left ? "" : "none";
+      });
+      aplBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.numfilter === num); });
+      if (aplSum) aplSum.innerHTML = APL_TEXT[num] || APL_TEXT.all;
+    }
+    aplBtns.forEach(function (b) {
+      b.addEventListener("click", function () { aplFilter(b.dataset.numfilter); });
     });
   }
 
