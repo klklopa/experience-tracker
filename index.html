@@ -2935,7 +2935,7 @@ td{color:var(--ink-dim)}
     var daysEl = document.getElementById("wxDays");
     var daysNote = document.getElementById("wxDaysNote");
     var dustMeta = document.getElementById("wxDustMeta");
-    var busy = false, lastAt = 0, abortTimer = null;
+    var busy = false, lastAt = 0, abortTimer = null, liveAt = "";
 
     function $(id) { return document.getElementById(id); }
     function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
@@ -3070,7 +3070,7 @@ td{color:var(--ink-dim)}
       }
       busy = true; lastAt = nowMs;
       if (refreshBtn) refreshBtn.classList.add("busy");
-      setStatus("load", "실시간 불러오는 중…");
+      if (!liveAt) setStatus("load", "실시간 불러오는 중…");
 
       var opts = { cache: "no-store" }, ctrl = null;
       if (window.AbortController) {
@@ -3091,14 +3091,20 @@ td{color:var(--ink-dim)}
         renderHours(d);
         renderDays(d);
         var at = hm(d.current.time);
+        liveAt = at;
         setStatus("live", "실시간 · " + at + " 기준");
         setText("hqwWhen", "실시간 · " + at + " 기준 (Open-Meteo)");
         return getJSON(URL_AIR).then(renderAir).catch(function () {
           if (dustMeta) dustMeta.textContent = "AirKorea 기본값 · Open-Meteo 연결 실패";
         });
       }).then(stop).catch(function () {
-        setStatus("fail", "기본값 · " + BASE_LABEL);
-        setText("hqwWhen", "기본값 · " + BASE_LABEL + " · 실시간 연결 실패");
+        if (liveAt) {
+          setStatus("fail", "실시간 · " + liveAt + " 기준 · 연결 실패");
+          setText("hqwWhen", "실시간 · " + liveAt + " 기준 · 새로고침 실패");
+        } else {
+          setStatus("fail", "기본값 · " + BASE_LABEL);
+          setText("hqwWhen", "기본값 · " + BASE_LABEL + " · 실시간 연결 실패");
+        }
         stop();
       });
     }
