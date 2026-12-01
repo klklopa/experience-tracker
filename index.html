@@ -3241,7 +3241,7 @@ td{color:var(--ink-dim)}
     function render(kind) {
       var usd = st.usd, jpy = st.jpy100, tx = label(kind);
       if (el.hqLine) el.hqLine.textContent = "🇺🇸 1달러 " + nfmt(usd, 2) + "원 · 🇯🇵 100엔 " + nfmt(jpy, 2) + "원";
-      if (el.hqState) el.hqState.textContent = st.ok ? "실시간" : "기본값";
+      if (el.hqState) el.hqState.textContent = st.ok ? (st.at ? st.at + " 기준" : "방금 갱신") : "기본값";
       if (el.usdRate) el.usdRate.textContent = nfmt(usd, 2);
       if (el.jpyRate) el.jpyRate.textContent = nfmt(jpy, 2);
       if (el.usdStatus) el.usdStatus.textContent = tx;
