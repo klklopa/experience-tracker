@@ -114,22 +114,6 @@ body[data-view="hq"] .col-hero{display:block}
   font-size:.84rem;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;
 }
 .head-clock .dot{background:var(--mint);box-shadow:0 0 0 3px rgba(143,239,203,.2)}
-.head-wx{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;flex:0 0 auto;
-  background:linear-gradient(150deg,var(--tint-butter),var(--tint-plain));
-  border:1px solid var(--edge-butter);box-shadow:0 4px 12px rgba(0,0,0,.1);
-  font-size:.82rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
-  color:var(--ink);white-space:nowrap;
-  transition:background .18s,box-shadow .18s,transform .12s,border-color .18s;
-}
-.head-wx:hover{background:linear-gradient(150deg,var(--tint-butter),var(--tint-coral));box-shadow:0 6px 16px rgba(0,0,0,.15)}
-.head-wx:active{transform:scale(.94)}
-.head-wx:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
-.head-wx .ic{font-size:.98rem;line-height:1}
-.head-wx.live{border-color:var(--edge-mint)}
-.head-wx.pop{animation:wxPop .5s cubic-bezier(.2,.9,.2,1)}
-@keyframes wxPop{0%{transform:scale(.84)}55%{transform:scale(1.06)}100%{transform:none}}
-@media (prefers-reduced-motion: reduce){.head-wx.pop{animation:none}}
 /* ---------- 넓은 화면용 패널 탭 (하단 바 대신) ---------- */
 .ptab{
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
@@ -903,16 +887,6 @@ td{color:var(--ink-dim)}
 .wx-d-hi{flex:0 0 25px;text-align:right;font-size:.74rem;font-variant-numeric:tabular-nums}
 .wx-attr{margin:16px 16px 0;font-size:.64rem;color:var(--muted);line-height:1.65}
 .wx-attr a{color:var(--ink-dim)}
-.hqwx .hqw-body{display:flex;align-items:center;gap:10px;margin-top:10px}
-.hqw-emoji{font-size:1.9rem;line-height:1}
-.hqw-main{display:flex;flex-direction:column;line-height:1.2;min-width:0}
-.hqw-temp{font-size:1.44rem;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.hqw-cond{font-size:.67rem;color:var(--muted)}
-.hqw-side{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
-.hqw-line{font-size:.67rem;color:var(--ink-dim);font-variant-numeric:tabular-nums}
-.hqw-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
-.hqw-when{font-size:.63rem;color:var(--muted)}
-.hqw-btn{font-size:.69rem;font-weight:800;color:var(--coral-ink)}
 @media (max-width:360px){
   .wx-temp b{font-size:2.35rem}
   .wx-emoji{font-size:2.15rem}
@@ -1005,12 +979,6 @@ td{color:var(--ink-dim)}
   .sheet{max-width:560px;bottom:24px;border-radius:26px}
 }
 
-@media (max-width:520px){
-  /* 시계 옆 날씨 배지가 들어와도 헤더가 두 줄로 접히지 않게: 컴팩트 배지 + 중복되는 루틴 배지는 숨김 */
-  .top-actions .badge.live{display:none}
-  .head-wx{font-size:.75rem;padding:5px 9px;gap:4px}
-  .head-wx .ic{font-size:.9rem}
-}
 @media (max-width:430px){
   .tab{font-size:.55rem;letter-spacing:-.045em}
   .tab .ic{font-size:.98rem}
@@ -1039,8 +1007,6 @@ td{color:var(--ink-dim)}
   </div>
   <div class="top-actions">
     <span class="head-clock" aria-label="서울 시간"><i class="dot"></i><b id="headTime">--:--</b></span>
-    <button class="head-wx" id="headWx" type="button" data-view="weather"
-      aria-label="지금 안산 날씨 흐림 2도, 눌러서 날씨 탭 열기" title="지금 안산 날씨 · 흐림 2° — 날씨 탭 열기"><i class="ic" id="headWxEmoji" aria-hidden="true">☁️</i><b id="headWxTemp">2°</b></button>
     <span class="badge live"><i class="dot"></i>정기 루틴 ON</span>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트 모드로 바꾸기">☀️</button>
   </div>
@@ -1097,24 +1063,6 @@ td{color:var(--ink-dim)}
 
 <main class="view active" id="view-hq">
 
-  <section class="card hqwx">
-    <span class="eyebrow">🌤️ 지금 안산 날씨</span>
-    <div class="hqw-body">
-      <span class="hqw-emoji" id="hqwEmoji" aria-hidden="true">☁️</span>
-      <div class="hqw-main">
-        <b class="hqw-temp"><span id="hqwTemp">2</span>°</b>
-        <span class="hqw-cond" id="hqwCond">흐림 · 체감 3°</span>
-      </div>
-      <div class="hqw-side">
-        <span class="hqw-line" id="hqwHiLo">최고 15° / 최저 2° · 비 39%</span>
-        <span class="hqw-line" id="hqwDust">미세먼지 좋음 · 초미세 좋음</span>
-      </div>
-    </div>
-    <div class="hqw-foot">
-      <span class="hqw-when" id="hqwWhen">기본값 · 12/2 06:54</span>
-      <button class="hqw-btn" type="button" data-view="weather">날씨 탭 열기 ›</button>
-    </div>
-  </section>
   <section class="card">
     <span class="eyebrow">📮 오늘의 보고</span>
     <button class="report-row" type="button" data-view="news">
@@ -3058,35 +3006,16 @@ td{color:var(--ink-dim)}
       setText("wxFactUv", day.uv_index_max && round(day.uv_index_max[0]) !== null ? "최대 " + Math.round(day.uv_index_max[0]) : "—");
       setText("wxFactSun", hm(day.sunrise[0]) + " / " + hm(day.sunset[0]));
 
-      /* 헤더(시계 옆) 날씨 배지도 같은 실시간 값으로 갱신 */
-      var hwE = $("headWxEmoji"), hwT = $("headWxTemp"), hwBtn = $("headWx");
-      var hwTemp = round(c.temperature_2m);
-      if (hwE) hwE.textContent = cd[1];
-      if (hwT) hwT.textContent = (hwTemp === null ? "—" : hwTemp) + "°";
       /* 방갈로 벽면 전자시계의 날씨 줄도 같은 실시간 값으로 */
+      var wxTemp = round(c.temperature_2m);
       if (wxClockE) wxClockE.textContent = cd[1];
-      if (wxClockT) wxClockT.textContent = (hwTemp === null ? "—" : hwTemp) + "°";
+      if (wxClockT) wxClockT.textContent = (wxTemp === null ? "—" : wxTemp) + "°";
       if (bungalowClockEl) {
-        var cSay = "지금 안산 날씨 " + cd[0] + " " + (hwTemp === null ? "기온 확인 중" : hwTemp + "도");
+        var cSay = "지금 안산 날씨 " + cd[0] + " " + (wxTemp === null ? "기온 확인 중" : wxTemp + "도");
         bungalowClockEl.setAttribute("aria-label", cSay + ", 눌러서 날씨 탭 열기");
         var cTitle = bungalowClockEl.querySelector("title");
         if (cTitle) cTitle.textContent = cSay + " — 눌러서 날씨 탭 열기";
       }
-      if (hwBtn) {
-        var hwSay = "지금 안산 날씨 " + cd[0] + " " + (hwTemp === null ? "기온 확인 중" : hwTemp + "도");
-        hwBtn.setAttribute("aria-label", hwSay + ", 눌러서 날씨 탭 열기");
-        hwBtn.setAttribute("title", hwSay + " — 날씨 탭 열기");
-        hwBtn.classList.add("live");
-        hwBtn.classList.remove("pop");
-        void hwBtn.offsetWidth;
-        hwBtn.classList.add("pop");
-        setTimeout(function () { hwBtn.classList.remove("pop"); }, 620);
-      }
-
-      setText("hqwEmoji", cd[1]);
-      setText("hqwTemp", round(c.temperature_2m));
-      setText("hqwCond", cd[0] + " · 체감 " + deg(c.apparent_temperature));
-      setText("hqwHiLo", "최고 " + deg(day.temperature_2m_max[0]) + " / 최저 " + deg(day.temperature_2m_min[0]) + " · 비 " + pct(day.precipitation_probability_max[0]));
     }
 
     function renderHours(d) {
@@ -3163,7 +3092,6 @@ td{color:var(--ink-dim)}
         if (b25) { b25.className = g25[1]; b25.style.width = Math.min(100, Math.round(c.pm2_5 / 75 * 100)) + "%" ; }
       }
       if (dustMeta) dustMeta.textContent = "Open-Meteo 모델값 · " + (hm(c.time) || "지금");
-      setText("hqwDust", "미세먼지 " + g10[0] + " · 초미세 " + g25[0]);
     }
 
     function stop() {
@@ -3178,7 +3106,6 @@ td{color:var(--ink-dim)}
       if (!force && lastAt && nowMs - lastAt < 60000) return;
       if (!window.fetch) {
         setStatus("fail", "기본값 · " + BASE_LABEL);
-        setText("hqwWhen", "기본값 · " + BASE_LABEL);
         return;
       }
       busy = true; lastAt = nowMs;
@@ -3206,17 +3133,14 @@ td{color:var(--ink-dim)}
         var at = hm(d.current.time);
         liveAt = at;
         setStatus("live", "실시간 · " + at + " 기준");
-        setText("hqwWhen", "실시간 · " + at + " 기준 (Open-Meteo)");
         return getJSON(URL_AIR).then(renderAir).catch(function () {
           if (dustMeta) dustMeta.textContent = "AirKorea 기본값 · Open-Meteo 연결 실패";
         });
       }).then(stop).catch(function () {
         if (liveAt) {
           setStatus("fail", "실시간 · " + liveAt + " 기준 · 연결 실패");
-          setText("hqwWhen", "실시간 · " + liveAt + " 기준 · 새로고침 실패");
         } else {
           setStatus("fail", "기본값 · " + BASE_LABEL);
-          setText("hqwWhen", "기본값 · " + BASE_LABEL + " · 실시간 연결 실패");
         }
         stop();
       });
