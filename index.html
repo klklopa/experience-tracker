@@ -2373,27 +2373,28 @@ td{color:var(--ink-dim)}
     </div>
     <div class="stat">
       <div class="k">🏛️ 공공기관 응모</div>
-      <div class="v">81<small>건</small></div>
-      <div class="s">누적 · 📱 0079 47 · 📱 6876 34</div>
+      <div class="v">82<small>건</small></div>
+      <div class="s">누적 · 📱 0079 48 · 📱 6876 34</div>
     </div>
   </div>
 
   <section class="card" style="margin-top:12px" id="publicApply">
     <div class="apl-head">
       <span class="eyebrow">🏛️ 공공기관 응모 현황</span>
-      <span class="apl-total" id="publicApplySum">누적 <b>81</b>건</span>
+      <span class="apl-total" id="publicApplySum">누적 <b>82</b>건</span>
     </div>
     <div class="apl-mode">
-      <button class="fbtn on" type="button" data-numfilter="all">전체 <b>81</b></button>
-      <button class="fbtn" type="button" data-numfilter="0079"><i class="ndot n79"></i>0079 <b>47</b></button>
+      <button class="fbtn on" type="button" data-numfilter="all">전체 <b>82</b></button>
+      <button class="fbtn" type="button" data-numfilter="0079"><i class="ndot n79"></i>0079 <b>48</b></button>
       <button class="fbtn" type="button" data-numfilter="6876"><i class="ndot n76"></i>6876 <b>34</b></button>
-      <span class="apl-hint">같은 설문도 번호마다 따로 응모해서, 항목 47개가 번호별 합계 81건(0079 47 + 6876 34)으로 잡혔어요.</span>
+      <span class="apl-hint">같은 설문도 번호마다 따로 응모해서, 항목 48개가 번호별 합계 82건(0079 48 + 6876 34)으로 잡혔어요.</span>
     </div>
 
     <div class="cal apl-list" id="publicApplyList">
       <div class="day">
-        <div class="d">12/3 (목)<span class="apl-cnt">0079 · 4건 / 6876 · 5건</span></div>
+        <div class="d">12/3 (목)<span class="apl-cnt">0079 · 5건 / 6876 · 5건</span></div>
         <ul>
+          <li class="apl" data-num="0079"><div class="apl-t"><b>소방청 2026년 공식 SNS 채널 만족도 조사</b><span class="numb"><i class="nb n79">0079</i></span></div><div class="apl-m">12/13 마감 · 올리브영 5천 원권 26명·GS25 3천 원권 64명·메가커피 아메리카노 500명 · 12/21 발표 · 구글 계정 1회 제한으로 6876은 미응모</div></li>
           <li class="apl" data-num="0079 6876"><div class="apl-t"><b>통일부 2026년 북한정보포털 설문조사</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/4 마감 · 모바일상품권 1만 원 300명 · 발표 공지 미기재</div></li>
           <li class="apl" data-num="0079 6876"><div class="apl-t"><b>강원문화재단 2026 고객만족도 조사(외부)</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/8 마감 · 커피 쿠폰 100명 · 발표 공지 미기재</div></li>
           <li class="apl" data-num="6876"><div class="apl-t"><b>하남시 청정하남 12월 독자퀴즈</b><span class="numb"><i class="nb n76">6876</i></span></div><div class="apl-m">12/12 마감 · 기프티콘 추첨 · 12/27 전후 발송 · 0079는 기응모로 중복 불가</div></li>
@@ -3115,7 +3116,7 @@ td{color:var(--ink-dim)}
     var aplRows = Array.prototype.slice.call(aplList.querySelectorAll(".apl"));
     var aplDays = Array.prototype.slice.call(aplList.querySelectorAll(".day"));
     var aplSum = document.getElementById("publicApplySum");
-    var APL_TEXT = { all: "누적 <b>81</b>건", "0079": "<b>47</b>건 · 0079", "6876": "<b>34</b>건 · 6876" };
+    var APL_TEXT = { all: "누적 <b>82</b>건", "0079": "<b>48</b>건 · 0079", "6876": "<b>34</b>건 · 6876" };
     function aplFilter(num) {
       aplRows.forEach(function (li) {
         var ok = num === "all" || (li.dataset.num || "").split(" ").indexOf(num) !== -1;
