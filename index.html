@@ -1140,7 +1140,7 @@ td{color:var(--ink-dim)}
     </button>
     <button class="report-row" type="button" data-view="event">
       <span class="report-ic" style="background:var(--purple-soft)">🏛️</span>
-      <span class="report-tx"><b>공공기관 응모 72건</b><i>📱 0079 43건 · 📱 6876 29건 · 11/19 ~ 12/2</i></span>
+      <span class="report-tx"><b>공공기관 응모 81건</b><i>📱 0079 47건 · 📱 6876 34건 · 11/19 ~ 12/3</i></span>
       <span class="report-arrow">›</span>
     </button>
     <button class="report-row" type="button" data-view="shop">
@@ -2373,24 +2373,35 @@ td{color:var(--ink-dim)}
     </div>
     <div class="stat">
       <div class="k">🏛️ 공공기관 응모</div>
-      <div class="v">72<small>건</small></div>
-      <div class="s">누적 · 📱 0079 43 · 📱 6876 29</div>
+      <div class="v">81<small>건</small></div>
+      <div class="s">누적 · 📱 0079 47 · 📱 6876 34</div>
     </div>
   </div>
 
   <section class="card" style="margin-top:12px" id="publicApply">
     <div class="apl-head">
       <span class="eyebrow">🏛️ 공공기관 응모 현황</span>
-      <span class="apl-total" id="publicApplySum">누적 <b>72</b>건</span>
+      <span class="apl-total" id="publicApplySum">누적 <b>81</b>건</span>
     </div>
     <div class="apl-mode">
-      <button class="fbtn on" type="button" data-numfilter="all">전체 <b>72</b></button>
-      <button class="fbtn" type="button" data-numfilter="0079"><i class="ndot n79"></i>0079 <b>43</b></button>
-      <button class="fbtn" type="button" data-numfilter="6876"><i class="ndot n76"></i>6876 <b>29</b></button>
-      <span class="apl-hint">같은 설문도 번호마다 따로 응모해서, 항목 43개가 번호별 합계 72건(0079 43 + 6876 29)으로 잡혔어요.</span>
+      <button class="fbtn on" type="button" data-numfilter="all">전체 <b>81</b></button>
+      <button class="fbtn" type="button" data-numfilter="0079"><i class="ndot n79"></i>0079 <b>47</b></button>
+      <button class="fbtn" type="button" data-numfilter="6876"><i class="ndot n76"></i>6876 <b>34</b></button>
+      <span class="apl-hint">같은 설문도 번호마다 따로 응모해서, 항목 47개가 번호별 합계 81건(0079 47 + 6876 34)으로 잡혔어요.</span>
     </div>
 
     <div class="cal apl-list" id="publicApplyList">
+      <div class="day">
+        <div class="d">12/3 (목)<span class="apl-cnt">0079 · 4건 / 6876 · 5건</span></div>
+        <ul>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>통일부 2026년 북한정보포털 설문조사</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/4 마감 · 모바일상품권 1만 원 300명 · 발표 공지 미기재</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>강원문화재단 2026 고객만족도 조사(외부)</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/8 마감 · 커피 쿠폰 100명 · 발표 공지 미기재</div></li>
+          <li class="apl" data-num="6876"><div class="apl-t"><b>하남시 청정하남 12월 독자퀴즈</b><span class="numb"><i class="nb n76">6876</i></span></div><div class="apl-m">12/12 마감 · 기프티콘 추첨 · 12/27 전후 발송 · 0079는 기응모로 중복 불가</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>한국어촌어항공단 2차 국가어항 인식도 설문조사</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/20 마감 · 모바일 커피쿠폰 30명 · 12/27 발표</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>방송통계포털 12월 OX 퀴즈</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/21 마감 · 온라인상품권 3만 원 1명 · 치킨 3명 · 커피 200명</div></li>
+        </ul>
+      </div>
+
       <div class="day">
         <div class="d">12/2 (수) 야간 추가<span class="apl-cnt">0079 · 6건 / 6876 · 6건</span></div>
         <ul>
@@ -2931,7 +2942,7 @@ td{color:var(--ink-dim)}
     event: {
       icon: "🎉", name: "이벤트", meta: "매일 박스 · 선착순 · 응모", badge: "진행 중",
       line: "선착순·기간 한정 이벤트를 확인해요. 조건이 안 맞으면 결제 없이 넘깁니다. 아모레몰 블프박스는 11/29 마지막 회차로 종료됐어요.",
-      rows: [["최근 7일 당첨", "4건 · 상품권 3만 원 포함"], ["매일 박스", "11/29 마지막 회차로 종료"], ["공공기관 응모", "누적 72건 · 0079 43 / 6876 29"], ["일시정지", "신세계 · 펨코"]]
+      rows: [["최근 7일 당첨", "4건 · 상품권 3만 원 포함"], ["매일 박스", "11/29 마지막 회차로 종료"], ["공공기관 응모", "누적 81건 · 0079 47 / 6876 34"], ["일시정지", "신세계 · 펨코"]]
     },
     lotto: {
       icon: "🎱", name: "로또", meta: "매주 금 18:00 · 추천 5게임", badge: "금 18:00",
@@ -3104,7 +3115,7 @@ td{color:var(--ink-dim)}
     var aplRows = Array.prototype.slice.call(aplList.querySelectorAll(".apl"));
     var aplDays = Array.prototype.slice.call(aplList.querySelectorAll(".day"));
     var aplSum = document.getElementById("publicApplySum");
-    var APL_TEXT = { all: "누적 <b>72</b>건", "0079": "<b>43</b>건 · 0079", "6876": "<b>29</b>건 · 6876" };
+    var APL_TEXT = { all: "누적 <b>81</b>건", "0079": "<b>47</b>건 · 0079", "6876": "<b>34</b>건 · 6876" };
     function aplFilter(num) {
       aplRows.forEach(function (li) {
         var ok = num === "all" || (li.dataset.num || "").split(" ").indexOf(num) !== -1;
