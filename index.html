@@ -2413,24 +2413,34 @@ td{color:var(--ink-dim)}
     </div>
     <div class="stat">
       <div class="k">🏛️ 공공기관 응모</div>
-      <div class="v">87<small>건</small></div>
-      <div class="s">누적 · 📱 0079 51 · 📱 6876 36</div>
+      <div class="v">95<small>건</small></div>
+      <div class="s">누적 · 📱 0079 55 · 📱 6876 40</div>
     </div>
   </div>
 
   <section class="card" style="margin-top:12px" id="publicApply">
     <div class="apl-head">
       <span class="eyebrow">🏛️ 공공기관 응모 현황</span>
-      <span class="apl-total" id="publicApplySum">누적 <b>87</b>건</span>
+      <span class="apl-total" id="publicApplySum">누적 <b>95</b>건</span>
     </div>
     <div class="apl-mode">
-      <button class="fbtn on" type="button" data-numfilter="all">전체 <b>87</b></button>
-      <button class="fbtn" type="button" data-numfilter="0079"><i class="ndot n79"></i>0079 <b>51</b></button>
-      <button class="fbtn" type="button" data-numfilter="6876"><i class="ndot n76"></i>6876 <b>36</b></button>
-      <span class="apl-hint">같은 설문도 번호마다 따로 응모해서, 항목 51개가 번호별 합계 87건(0079 51 + 6876 36)으로 잡혔어요.</span>
+      <button class="fbtn on" type="button" data-numfilter="all">전체 <b>95</b></button>
+      <button class="fbtn" type="button" data-numfilter="0079"><i class="ndot n79"></i>0079 <b>55</b></button>
+      <button class="fbtn" type="button" data-numfilter="6876"><i class="ndot n76"></i>6876 <b>40</b></button>
+      <span class="apl-hint">같은 설문도 번호마다 따로 응모해서, 항목 55개가 번호별 합계 95건(0079 55 + 6876 40)으로 잡혔어요.</span>
     </div>
 
     <div class="cal apl-list" id="publicApplyList">
+      <div class="day">
+        <div class="d">12/4 (금)<span class="apl-cnt">0079 · 4건 / 6876 · 4건</span></div>
+        <ul>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>정보통신정책연구원 2026 인공지능 윤리 소통채널 퀴즈 이벤트</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m"><span class="due">12/5 00:00 마감</span> · 올리브영 기프트카드 1만 원 외 200명 · 12/8 발표</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>한국환경산업기술원 2026 환경보건포털 이벤트(콘텐츠 추천)</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m"><span class="due">12/4 마감</span> · 배스킨라빈스 파인트 100명 · 12/7 발표</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>한국여성정책연구원 2026 하반기 연구성과 확산·홍보 고객만족도 조사</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/6 마감 · 온라인 문화상품권 5천 원 50명 · 발표 공지 미기재</div></li>
+          <li class="apl" data-num="0079 6876"><div class="apl-t"><b>국민권익위원회 2026 온라인행정심판시스템 이용자 만족도 조사</b><span class="numb"><i class="nb n79">0079</i><i class="nb n76">6876</i></span></div><div class="apl-m">12/6 마감 · 기프티콘 1만 원 상당 100명 · 12/21 발표</div></li>
+        </ul>
+      </div>
+
       <div class="day">
         <div class="d">12/3 (목) 야간 추가<span class="apl-cnt">0079 · 3건 / 6876 · 2건</span></div>
         <ul>
@@ -3168,7 +3178,7 @@ td{color:var(--ink-dim)}
     var aplRows = Array.prototype.slice.call(aplList.querySelectorAll(".apl"));
     var aplDays = Array.prototype.slice.call(aplList.querySelectorAll(".day"));
     var aplSum = document.getElementById("publicApplySum");
-    var APL_TEXT = { all: "누적 <b>87</b>건", "0079": "<b>51</b>건 · 0079", "6876": "<b>36</b>건 · 6876" };
+    var APL_TEXT = { all: "누적 <b>95</b>건", "0079": "<b>55</b>건 · 0079", "6876": "<b>40</b>건 · 6876" };
     function aplFilter(num) {
       aplRows.forEach(function (li) {
         var ok = num === "all" || (li.dataset.num || "").split(" ").indexOf(num) !== -1;
