@@ -1126,7 +1126,7 @@ td{color:var(--ink-dim)}
     </button>
     <button class="report-row" type="button" data-view="schedule">
       <span class="report-ic" style="background:var(--mint-soft)">✈️</span>
-      <span class="report-tx"><b>일정 확인</b><i>12/1 CGV 예매 · 12/8 시즈오카</i></span>
+      <span class="report-tx"><b>일정 확인</b><i>12/1 CGV 예매 오픈</i></span>
       <span class="report-arrow">›</span>
     </button>
   </section>
@@ -3409,7 +3409,7 @@ td{color:var(--ink-dim)}
       <button class="fx-refresh" type="button" id="fxJpyRefresh" title="환율 새로고침" aria-label="원/100엔 환율 새로고침">↻</button>
     </div>
     <div class="fx-quote"><b id="fxJpyRate">831.67</b><span>원 / 100엔</span></div>
-    <p class="fx-note" id="fxJpyNote">시즈오카 4박 5일 10만 엔 → 약 831,670원 · 1만 엔 83,170원</p>
+    <p class="fx-note" id="fxJpyNote">10만 엔 → 약 831,670원 · 1만 엔 83,170원</p>
   </section>
 
   <ul class="timeline">
@@ -3427,11 +3427,6 @@ td{color:var(--ink-dim)}
       <span class="tl-when">12/1 (화) 14:00</span>
       <h4>CGV 《어벤져스: 둠스데이》 예매 오픈 체크</h4>
       <p>오픈 시각에 맞춰 좌석과 회차를 확인할 예정이에요.</p>
-    </li>
-    <li class="tl future">
-      <span class="tl-when">12/8 (화) ~ 12/12 (토)</span>
-      <h4>시즈오카 여행 · 2인</h4>
-      <p>5일 모두 쉬는 날로 비울 수 있게 돼서 연차를 따로 쓰지 않아도 돼요. 항공권 최저가까지 봐 둔 상태라 예매만 남았어요.</p>
     </li>
   </ul>
 </main>
@@ -3669,7 +3664,7 @@ td{color:var(--ink-dim)}
     schedule: {
       icon: "✈️", name: "일정", meta: "예매 · 여행 · 발표일", badge: "가동",
       line: "여행·예매처럼 시간이 정해진 일은 미리 체크해 두고, 놓치면 안 되는 날은 그날 아침에 다시 알려 드려요.",
-      rows: [["12/1 (화)", "체험단 신규 32건 신청"], ["12/1 (화) 14:00", "CGV 《어벤져스: 둠스데이》 예매"], ["12/8 ~ 12/12", "시즈오카 여행 · 2인"]]
+      rows: [["12/1 (화)", "체험단 신규 32건 신청"], ["12/1 (화) 14:00", "CGV 《어벤져스: 둠스데이》 예매"]]
     },
     routine: {
       icon: "📋", name: "루틴", meta: "정기 가동 스케줄", badge: "8개 가동",
@@ -4194,7 +4189,7 @@ td{color:var(--ink-dim)}
       if (el.usdBadge) el.usdBadge.className = "badge fx-status" + (kind === "live" ? " live" : kind === "fail" ? " warn" : "");
       if (el.jpyBadge) el.jpyBadge.className = "badge fx-status" + (kind === "live" ? " live" : kind === "fail" ? " warn" : "");
       if (el.usdNote) el.usdNote.textContent = "SOXL 12/9 종가 $" + SOXL_USD.toFixed(2) + " → 약 " + nfmt(SOXL_USD * usd, 0) + "원";
-      if (el.jpyNote) el.jpyNote.textContent = "시즈오카 4박 5일 10만 엔 → 약 " + nfmt(jpy * 1000, 0) + "원 · 1만 엔 " + nfmt(jpy * 100, 0) + "원";
+      if (el.jpyNote) el.jpyNote.textContent = "10만 엔 → 약 " + nfmt(jpy * 1000, 0) + "원 · 1만 엔 " + nfmt(jpy * 100, 0) + "원";
       if (el.svgUsd) el.svgUsd.textContent = nfmt(usd, 0);
       if (el.svgJpy) el.svgJpy.textContent = nfmt(jpy, 0);
       if (el.svgThb) el.svgThb.textContent = nfmt(thb, 1);
