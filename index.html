@@ -668,11 +668,11 @@ html[data-theme="dark"] .clock-halo{opacity:.95}
 .view-hero .vh-sub{margin:8px 0 0;font-size:.79rem;color:var(--ink-dim);position:relative;z-index:1}
 
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 14px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px;min-width:0}
 .stat .k{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px}
 .stat .v{font-size:1.38rem;font-weight:800;letter-spacing:-.045em;line-height:1.2;margin-top:2px}
 .stat .v small{font-size:.66rem;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
-.stat .s{font-size:.66rem;color:var(--muted);margin-top:2px}
+.stat .s{font-size:.66rem;color:var(--muted);margin-top:2px;word-break:keep-all}
 .bar{display:flex;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
 .bar span{display:block;height:100%}
 .bar .wait{background:var(--butter)}
@@ -683,7 +683,8 @@ html[data-theme="dark"] .clock-halo{opacity:.95}
 
 /* ---------- calendar (체험단) ---------- */
 .cal{display:grid;gap:9px}
-.cal .day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px}
+.cal > *{min-width:0}
+.cal .day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px;min-width:0}
 .cal .day .d{font-weight:800;font-size:.84rem;letter-spacing:-.02em}
 .cal .day .cnt{font-size:.7rem;color:var(--coral-ink);font-weight:800;margin-bottom:4px}
 .cal ul{list-style:none;margin:6px 0 0;padding:0;font-size:.76rem;color:var(--ink-dim)}
@@ -733,12 +734,12 @@ td{color:var(--ink-dim)}
 .ndot.n76{background:var(--mint)}
 .apl-hint{flex:1 0 100%;font-size:.64rem;color:var(--muted);line-height:1.45}
 .apl-list{gap:8px}
-.apl-list .day{padding:11px 13px;background:var(--card-2)}
+.apl-list .day{padding:11px 13px;background:var(--card-2);min-width:0}
 .apl-cnt{font-size:.66rem;color:var(--coral-ink);font-weight:800;margin-left:6px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .apl-list ul{margin-top:6px}
-.apl{display:block;padding:7px 0}
-.apl-t{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.apl-t b{font-size:.78rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.apl{display:block;padding:7px 0;min-width:0}
+.apl-t{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.apl-t b{flex:1 1 auto;min-width:0;font-size:.78rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);word-break:keep-all}
 .numb{display:inline-flex;gap:3px;flex:0 0 auto;padding-top:1px}
 .nb{
   font-style:normal;display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;
@@ -746,7 +747,7 @@ td{color:var(--ink-dim)}
 }
 .nb.n79{background:var(--purple-soft);color:var(--purple-ink)}
 .nb.n76{background:var(--mint-soft);color:var(--mint-ink)}
-.apl-m{font-size:.66rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.apl-m{font-size:.66rem;color:var(--muted);margin-top:2px;line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
 .apl-m .due{font-style:normal;color:var(--coral-ink);font-weight:800}
 
 .searchbar{display:flex;gap:7px;margin:0 0 9px}
@@ -3243,9 +3244,9 @@ td{color:var(--ink-dim)}
 
   <div class="stats">
     <div class="stat">
-      <div class="k">🎁 최근 7일 당첨</div>
+      <div class="k">🎁 누적 당첨 · 리워드</div>
       <div class="v">7<small>건</small></div>
-      <div class="s">메가MGC커피 아아 + BBQ 치킨 · 3.7만 원 · 만료 5,000P</div>
+      <div class="s">11/27~12/10 누적 · 메가MGC커피·BBQ 치킨 등 · 만료 5,000P · 최근 7일 2건</div>
     </div>
     <div class="stat">
       <div class="k">🏛️ 공공기관 응모</div>
@@ -4020,7 +4021,7 @@ td{color:var(--ink-dim)}
     event: {
       icon: "🎉", name: "이벤트", meta: "매일 박스 · 선착순 · 응모", badge: "진행 중",
       line: "선착순·기간 한정 이벤트를 확인해요. 조건이 안 맞으면 결제 없이 넘깁니다. 아모레몰 블프박스는 11/29 마지막 회차로 종료됐어요.",
-      rows: [["최근 7일 당첨", "7건 · 메가MGC커피·CU 상품권·대덕구청 BBQ 치킨 포함"], ["공공기관 당첨", "1호 12/3 CU 1,000원 · 2호 12/7 대덕구청 BBQ 치킨 · 3호 12/10 지역문화진흥원 메가MGC커피"], ["공공기관 응모", "누적 292건 · 0079 164 / 6876 128"], ["지원사업 신청", "2건 신청완료 · CU 교환권 10만 원 · 런드리고 20만 원 (12/15·12/22 안내)"], ["선착순", "신세계 금·토·일 10:00 가동(싸리 09:50)"], ["일시정지", "펨코 핫딜"]]
+      rows: [["누적 당첨 · 리워드", "7건 · 11/27~12/10 누적(최근 7일 2건) · 메가MGC커피·CU 상품권·대덕구청 BBQ 치킨 포함"], ["공공기관 당첨", "1호 12/3 CU 1,000원 · 2호 12/7 대덕구청 BBQ 치킨 · 3호 12/10 지역문화진흥원 메가MGC커피"], ["공공기관 응모", "누적 292건 · 0079 164 / 6876 128"], ["지원사업 신청", "2건 신청완료 · CU 교환권 10만 원 · 런드리고 20만 원 (12/15·12/22 안내)"], ["선착순", "신세계 금·토·일 10:00 가동(싸리 09:50)"], ["일시정지", "펨코 핫딜"]]
     },
     routine: {
       icon: "📋", name: "루틴", meta: "정기 가동 스케줄", badge: "9개 가동",
