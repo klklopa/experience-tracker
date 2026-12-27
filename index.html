@@ -1261,7 +1261,7 @@ td{color:var(--ink-dim)}
     <div class="vh-top">
       <span class="vh-ic">🌤️</span>
       <h2>안산 날씨</h2>
-      <span class="badge wx-status" id="wxStatus" aria-live="polite"><i class="dot"></i><span id="wxStatusTx">기본값 · 12/26 05:20</span></span>
+      <span class="badge wx-status" id="wxStatus" aria-live="polite"><i class="dot"></i><span id="wxStatusTx">기준 · 12/27 19:47</span></span>
     </div>
     <p class="vh-sub">경기도 안산시 · 고잔동 측정소 · 오늘부터 10일</p>
     <div class="wx-hero-actions">
@@ -1272,52 +1272,52 @@ td{color:var(--ink-dim)}
 
   <section class="card wx-now">
     <div class="wx-big">
-      <span class="wx-emoji" id="wxNowEmoji" aria-hidden="true">☀️</span>
-      <div class="wx-temp"><b id="wxNowTemp">-12</b><small>°</small></div>
+      <span class="wx-emoji" id="wxNowEmoji" aria-hidden="true">⛅</span>
+      <div class="wx-temp"><b id="wxNowTemp">1</b><small>°</small></div>
       <div class="wx-cond">
-        <b id="wxNowCond">맑음</b>
-        <span>체감 <b id="wxNowFeels">-20°</b></span>
-        <span>최고 <b id="wxNowHi">-5°</b> / 최저 <b id="wxNowLo">-12°</b></span>
-        <span>비 올 확률 <b id="wxNowRain">0%</b></span>
+        <b id="wxNowCond">구름 많음</b>
+        <span>체감 <b id="wxNowFeels">-5°</b></span>
+        <span>최고 <b id="wxNowHi">1°</b> / 최저 <b id="wxNowLo">-13°</b></span>
+        <span>비 올 확률 <b id="wxNowRain">64%</b></span>
       </div>
     </div>
     <div class="wx-facts">
-      <div class="wx-fact"><span>습도</span><b id="wxFactHum">55%</b></div>
-      <div class="wx-fact"><span>바람</span><b id="wxFactWind">북서 19km/h</b></div>
-      <div class="wx-fact"><span>자외선</span><b id="wxFactUv">최대 0</b></div>
-      <div class="wx-fact"><span>해</span><b id="wxFactSun">07:45 / 17:21</b></div>
+      <div class="wx-fact"><span>습도</span><b id="wxFactHum">65%</b></div>
+      <div class="wx-fact"><span>바람</span><b id="wxFactWind">서 17km/h</b></div>
+      <div class="wx-fact"><span>자외선</span><b id="wxFactUv">최대 2</b></div>
+      <div class="wx-fact"><span>해</span><b id="wxFactSun">07:45 / 17:22</b></div>
     </div>
   </section>
 
   <section class="card">
-    <div class="sec-head"><h2>오늘의 미세먼지</h2><span id="wxDustMeta">확인 중 · AirKorea 응답 없음</span></div>
+    <div class="sec-head"><h2>오늘의 미세먼지</h2><span id="wxDustMeta">고잔동 측정소 · 12/27 19:00</span></div>
     <div class="dust-row first">
       <span class="dust-k">PM10</span>
-      <span class="dust-v"><b id="wxPm10">—</b><em>㎍/㎥</em></span>
-      <span class="grade" id="wxPm10Grade">확인 중</span>
+      <span class="dust-v"><b id="wxPm10">16</b><em>㎍/㎥</em></span>
+      <span class="grade" id="wxPm10Grade">좋음</span>
     </div>
-    <div class="dust-bar"><i id="wxPm10Bar" style="width:0%"></i></div>
+    <div class="dust-bar"><i id="wxPm10Bar" style="width:11%"></i></div>
     <div class="dust-row">
       <span class="dust-k">PM2.5</span>
-      <span class="dust-v"><b id="wxPm25">—</b><em>㎍/㎥</em></span>
-      <span class="grade" id="wxPm25Grade">확인 중</span>
+      <span class="dust-v"><b id="wxPm25">10</b><em>㎍/㎥</em></span>
+      <span class="grade" id="wxPm25Grade">좋음</span>
     </div>
-    <div class="dust-bar"><i id="wxPm25Bar" style="width:0%"></i></div>
-    <p class="wx-src" id="wxAirNote" style="margin-top:12px">AirKorea 일시 응답 없음(12/26 05:20 조회). 실시간 수치는 Open-Meteo 대기질 모델값으로 갱신됩니다.</p>
+    <div class="dust-bar"><i id="wxPm25Bar" style="width:13%"></i></div>
+    <p class="wx-src" id="wxAirNote" style="margin-top:12px">AirKorea 고잔동(안산시청) 12/27 19:00 실측 · PM10 16㎍/㎥(좋음) · PM2.5 10㎍/㎥(좋음). 미니앱은 외부 API가 차단돼 매일 아침 브리핑 때 정적 갱신됩니다.</p>
   </section>
 
   <section class="card">
     <div class="sec-head"><h2>시간별</h2><span>지금부터 12시간</span></div>
-    <div class="wx-hours" id="wxHours"><div class="wx-h now" aria-label="지금 맑음 -12°, 비 올 확률 0%"><span>지금</span><i aria-hidden="true">☀️</i><b>-12°</b><small>0%</small></div><div class="wx-h" aria-label="06시 맑음 -12°, 비 올 확률 0%"><span>06시</span><i aria-hidden="true">☀️</i><b>-12°</b><small>0%</small></div><div class="wx-h" aria-label="07시 맑음 -12°, 비 올 확률 0%"><span>07시</span><i aria-hidden="true">☀️</i><b>-12°</b><small>0%</small></div><div class="wx-h" aria-label="08시 맑음 -12°, 비 올 확률 0%"><span>08시</span><i aria-hidden="true">☀️</i><b>-12°</b><small>0%</small></div><div class="wx-h" aria-label="09시 맑음 -11°, 비 올 확률 0%"><span>09시</span><i aria-hidden="true">☀️</i><b>-11°</b><small>0%</small></div><div class="wx-h" aria-label="10시 맑음 -10°, 비 올 확률 0%"><span>10시</span><i aria-hidden="true">☀️</i><b>-10°</b><small>0%</small></div><div class="wx-h" aria-label="11시 맑음 -9°, 비 올 확률 0%"><span>11시</span><i aria-hidden="true">☀️</i><b>-9°</b><small>0%</small></div><div class="wx-h" aria-label="12시 맑음 -7°, 비 올 확률 0%"><span>12시</span><i aria-hidden="true">☀️</i><b>-7°</b><small>0%</small></div><div class="wx-h" aria-label="13시 대체로 맑음 -6°, 비 올 확률 0%"><span>13시</span><i aria-hidden="true">🌤️</i><b>-6°</b><small>0%</small></div><div class="wx-h" aria-label="14시 대체로 맑음 -6°, 비 올 확률 0%"><span>14시</span><i aria-hidden="true">🌤️</i><b>-6°</b><small>0%</small></div><div class="wx-h" aria-label="15시 대체로 맑음 -5°, 비 올 확률 0%"><span>15시</span><i aria-hidden="true">🌤️</i><b>-5°</b><small>0%</small></div><div class="wx-h" aria-label="16시 대체로 맑음 -5°, 비 올 확률 0%"><span>16시</span><i aria-hidden="true">🌤️</i><b>-5°</b><small>0%</small></div></div>
+    <div class="wx-hours" id="wxHours"><div class="wx-h now" aria-label="지금 구름 많음 1°, 비 올 확률 6%"><span>지금</span><i aria-hidden="true">⛅</i><b>1°</b><small>6%</small></div><div class="wx-h" aria-label="20시 구름 조금 1°, 비 올 확률 3%"><span>20시</span><i aria-hidden="true">🌤️</i><b>1°</b><small>3%</small></div><div class="wx-h" aria-label="21시 구름 많음 1°, 비 올 확률 2%"><span>21시</span><i aria-hidden="true">⛅</i><b>1°</b><small>2%</small></div><div class="wx-h" aria-label="22시 구름 많음 1°, 비 올 확률 3%"><span>22시</span><i aria-hidden="true">⛅</i><b>1°</b><small>3%</small></div><div class="wx-h" aria-label="23시 구름 많음 1°, 비 올 확률 0%"><span>23시</span><i aria-hidden="true">⛅</i><b>1°</b><small>0%</small></div><div class="wx-h" aria-label="00시 구름 많음 1°, 비 올 확률 5%"><span>00시</span><i aria-hidden="true">⛅</i><b>1°</b><small>5%</small></div><div class="wx-h" aria-label="01시 구름 많음 1°, 비 올 확률 0%"><span>01시</span><i aria-hidden="true">⛅</i><b>1°</b><small>0%</small></div><div class="wx-h" aria-label="02시 구름 많음 1°, 비 올 확률 0%"><span>02시</span><i aria-hidden="true">⛅</i><b>1°</b><small>0%</small></div><div class="wx-h" aria-label="03시 구름 많음 1°, 비 올 확률 0%"><span>03시</span><i aria-hidden="true">⛅</i><b>1°</b><small>0%</small></div><div class="wx-h" aria-label="04시 구름 많음 1°, 비 올 확률 0%"><span>04시</span><i aria-hidden="true">⛅</i><b>1°</b><small>0%</small></div><div class="wx-h" aria-label="05시 흐림 2°, 비 올 확률 8%"><span>05시</span><i aria-hidden="true">☁️</i><b>2°</b><small>8%</small></div><div class="wx-h" aria-label="06시 구름 많음 2°, 비 올 확률 8%"><span>06시</span><i aria-hidden="true">⛅</i><b>2°</b><small>8%</small></div></div>
   </section>
 
   <section class="card">
-    <div class="sec-head"><h2>10일 예보</h2><span id="wxDaysNote">12/26 ~ 1/4</span></div>
-    <div class="wx-days" id="wxDays"><div class="wx-d today" aria-label="12월 26일 토요일 대체로 맑음, 최저 -12도 최고 -5도, 비 올 확률 0%"><span class="wx-d-wd">오늘<small>12/26</small></span><span class="wx-d-ic" aria-hidden="true">🌤️</span><span class="wx-d-t">대체로 맑음</span><span class="wx-d-p">0%</span><span class="wx-d-lo">-12°</span><span class="wx-d-bar"><i style="left:0%;right:56%"></i></span><span class="wx-d-hi">-5°</span></div><div class="wx-d" aria-label="12월 27일 일요일 눈, 최저 -10도 최고 -1도, 비 올 확률 40%"><span class="wx-d-wd">일<small>12/27</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈</span><span class="wx-d-p">40%</span><span class="wx-d-lo">-10°</span><span class="wx-d-bar"><i style="left:13%;right:31%"></i></span><span class="wx-d-hi">-1°</span></div><div class="wx-d" aria-label="12월 28일 월요일 눈날림, 최저 -2도 최고 2도, 비 올 확률 32%"><span class="wx-d-wd">월<small>12/28</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">32%</span><span class="wx-d-lo">-2°</span><span class="wx-d-bar"><i style="left:63%;right:13%"></i></span><span class="wx-d-hi">2°</span></div><div class="wx-d" aria-label="12월 29일 화요일 맑음, 최저 -4도 최고 1도, 비 올 확률 0%"><span class="wx-d-wd">화<small>12/29</small></span><span class="wx-d-ic" aria-hidden="true">☀️</span><span class="wx-d-t">맑음</span><span class="wx-d-p">0%</span><span class="wx-d-lo">-4°</span><span class="wx-d-bar"><i style="left:50%;right:19%"></i></span><span class="wx-d-hi">1°</span></div><div class="wx-d" aria-label="12월 30일 수요일 구름 조금, 최저 -5도 최고 3도, 비 올 확률 0%"><span class="wx-d-wd">수<small>12/30</small></span><span class="wx-d-ic" aria-hidden="true">⛅</span><span class="wx-d-t">구름 조금</span><span class="wx-d-p">0%</span><span class="wx-d-lo">-5°</span><span class="wx-d-bar"><i style="left:44%;right:6%"></i></span><span class="wx-d-hi">3°</span></div><div class="wx-d" aria-label="12월 31일 목요일 진눈깨비, 최저 -2도 최고 4도, 비 올 확률 74%"><span class="wx-d-wd">목<small>12/31</small></span><span class="wx-d-ic" aria-hidden="true">🌧️</span><span class="wx-d-t">진눈깨비</span><span class="wx-d-p">74%</span><span class="wx-d-lo">-2°</span><span class="wx-d-bar"><i style="left:63%;right:0%"></i></span><span class="wx-d-hi">4°</span></div><div class="wx-d" aria-label="1월 1일 금요일 눈날림, 최저 -11도 최고 0도, 비 올 확률 57%"><span class="wx-d-wd">금<small>1/1</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">57%</span><span class="wx-d-lo">-11°</span><span class="wx-d-bar"><i style="left:6%;right:25%"></i></span><span class="wx-d-hi">0°</span></div><div class="wx-d" aria-label="1월 2일 토요일 눈날림, 최저 -11도 최고 -4도, 비 올 확률 35%"><span class="wx-d-wd">토<small>1/2</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">35%</span><span class="wx-d-lo">-11°</span><span class="wx-d-bar"><i style="left:6%;right:50%"></i></span><span class="wx-d-hi">-4°</span></div><div class="wx-d" aria-label="1월 3일 일요일 구름 많음, 최저 -8도 최고 -1도, 비 올 확률 0%"><span class="wx-d-wd">일<small>1/3</small></span><span class="wx-d-ic" aria-hidden="true">⛅</span><span class="wx-d-t">구름 많음</span><span class="wx-d-p">0%</span><span class="wx-d-lo">-8°</span><span class="wx-d-bar"><i style="left:25%;right:31%"></i></span><span class="wx-d-hi">-1°</span></div><div class="wx-d" aria-label="1월 4일 월요일 대체로 맑음, 최저 -5도 최고 3도, 비 올 확률 0%"><span class="wx-d-wd">월<small>1/4</small></span><span class="wx-d-ic" aria-hidden="true">🌤️</span><span class="wx-d-t">대체로 맑음</span><span class="wx-d-p">0%</span><span class="wx-d-lo">-5°</span><span class="wx-d-bar"><i style="left:44%;right:6%"></i></span><span class="wx-d-hi">3°</span></div></div>
+    <div class="sec-head"><h2>10일 예보</h2><span id="wxDaysNote">12/27 ~ 1/5</span></div>
+    <div class="wx-days" id="wxDays"><div class="wx-d today" aria-label="12월 27일 일요일 눈, 최저 -13도 최고 1도, 비 올 확률 64%"><span class="wx-d-wd">오늘<small>12/27</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈</span><span class="wx-d-p">64%</span><span class="wx-d-lo">-13°</span><span class="wx-d-bar"><i style="left:0%;right:12%"></i></span><span class="wx-d-hi">1°</span></div><div class="wx-d" aria-label="12월 28일 월요일 눈날림, 최저 -3도 최고 2도, 비 올 확률 44%"><span class="wx-d-wd">월<small>12/28</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">44%</span><span class="wx-d-lo">-3°</span><span class="wx-d-bar"><i style="left:62%;right:6%"></i></span><span class="wx-d-hi">2°</span></div><div class="wx-d" aria-label="12월 29일 화요일 대체로 맑음, 최저 -5도 최고 2도, 비 올 확률 0%"><span class="wx-d-wd">화<small>12/29</small></span><span class="wx-d-ic" aria-hidden="true">🌤️</span><span class="wx-d-t">대체로 맑음</span><span class="wx-d-p">0%</span><span class="wx-d-lo">-5°</span><span class="wx-d-bar"><i style="left:50%;right:6%"></i></span><span class="wx-d-hi">2°</span></div><div class="wx-d" aria-label="12월 30일 수요일 구름 많음, 최저 -5도 최고 3도, 비 올 확률 0%"><span class="wx-d-wd">수<small>12/30</small></span><span class="wx-d-ic" aria-hidden="true">⛅</span><span class="wx-d-t">구름 많음</span><span class="wx-d-p">0%</span><span class="wx-d-lo">-5°</span><span class="wx-d-bar"><i style="left:50%;right:0%"></i></span><span class="wx-d-hi">3°</span></div><div class="wx-d" aria-label="12월 31일 목요일 진눈깨비, 최저 -3도 최고 2도, 비 올 확률 84%"><span class="wx-d-wd">목<small>12/31</small></span><span class="wx-d-ic" aria-hidden="true">🌧️</span><span class="wx-d-t">진눈깨비</span><span class="wx-d-p">84%</span><span class="wx-d-lo">-3°</span><span class="wx-d-bar"><i style="left:62%;right:6%"></i></span><span class="wx-d-hi">2°</span></div><div class="wx-d" aria-label="1월 1일 금요일 눈날림, 최저 -11도 최고 -3도, 비 올 확률 42%"><span class="wx-d-wd">금<small>1/1</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">42%</span><span class="wx-d-lo">-11°</span><span class="wx-d-bar"><i style="left:12%;right:38%"></i></span><span class="wx-d-hi">-3°</span></div><div class="wx-d" aria-label="1월 2일 토요일 눈날림, 최저 -11도 최고 -3도, 비 올 확률 39%"><span class="wx-d-wd">토<small>1/2</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">39%</span><span class="wx-d-lo">-11°</span><span class="wx-d-bar"><i style="left:12%;right:38%"></i></span><span class="wx-d-hi">-3°</span></div><div class="wx-d" aria-label="1월 3일 일요일 눈날림, 최저 -10도 최고 2도, 비 올 확률 44%"><span class="wx-d-wd">일<small>1/3</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">44%</span><span class="wx-d-lo">-10°</span><span class="wx-d-bar"><i style="left:19%;right:6%"></i></span><span class="wx-d-hi">2°</span></div><div class="wx-d" aria-label="1월 4일 월요일 눈날림, 최저 -9도 최고 0도, 비 올 확률 44%"><span class="wx-d-wd">월<small>1/4</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈날림</span><span class="wx-d-p">44%</span><span class="wx-d-lo">-9°</span><span class="wx-d-bar"><i style="left:25%;right:19%"></i></span><span class="wx-d-hi">0°</span></div><div class="wx-d" aria-label="1월 5일 화요일 눈, 최저 -11도 최고 -4도, 비 올 확률 41%"><span class="wx-d-wd">화<small>1/5</small></span><span class="wx-d-ic" aria-hidden="true">🌨️</span><span class="wx-d-t">눈</span><span class="wx-d-p">41%</span><span class="wx-d-lo">-11°</span><span class="wx-d-bar"><i style="left:12%;right:44%"></i></span><span class="wx-d-hi">-4°</span></div></div>
   </section>
 
   <p class="wx-attr">
-    기본값 <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a> 12/26 05:20 조회 ·
+    기본값 <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a> 12/27 19:00 조회 ·
     실시간 <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> · <a href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Air Quality</a> (CC BY 4.0)
   </p>
 </main>
