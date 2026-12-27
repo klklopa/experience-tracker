@@ -702,6 +702,24 @@ html[data-theme="dark"] .clock-halo{opacity:.95}
 .cat-tag[data-c="pet"]{border-color:var(--edge-plain);color:var(--ink-dim)}
 .shop-empty{margin:12px 14px 0;padding:14px 12px;border-radius:16px;border:1px dashed var(--line);background:var(--card);text-align:center;font-size:.78rem;font-weight:800;letter-spacing:-.02em;color:var(--muted)}
 .shop-empty[hidden]{display:none}
+/* ---------- 쇼핑 상단 품목별 요약 카드(누르면 아래 필터로 전환 · 다시 누르면 전체) ---------- */
+.shop-cats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 14px 0}
+.scard{
+  display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;width:100%;min-width:0;
+  padding:11px 12px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .12s;
+}
+.scard:hover{border-color:var(--edge-coral)}
+.scard:active{transform:scale(.985)}
+.scard:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.scard .k{display:flex;align-items:center;gap:4px;min-width:0;font-size:.74rem;font-weight:800;letter-spacing:-.02em;color:var(--ink-dim);white-space:nowrap}
+.scard .n{font-size:.62rem;font-weight:800;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.scard .n b{font-size:1.12rem;font-weight:800;letter-spacing:-.045em;line-height:1.1;margin-right:1px;color:var(--ink)}
+.scard .s{grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:.64rem;line-height:1.45;letter-spacing:-.015em;color:var(--muted);word-break:keep-all}
+.scard.on{background:var(--coral-soft);border-color:var(--edge-coral);box-shadow:inset 0 0 0 1px var(--edge-coral)}
+.scard.on .k,.scard.on .n,.scard.on .n b{color:var(--coral-ink)}
+.scard.on .s{color:var(--coral-ink);opacity:.85}
 
 /* ---------- section ---------- */
 .sec{margin:20px 14px 0}
@@ -1065,6 +1083,7 @@ td{color:var(--ink-dim)}
   .col-main .card,
   .col-main .view-hero,
   .col-main .stats,
+  .col-main .shop-cats,
   .col-main .sec,
   .col-main .news-list,
   .col-main .subhead,
@@ -1083,7 +1102,7 @@ td{color:var(--ink-dim)}
   .col-hero .part{height:32px;font-size:.76rem;padding:0 8px}
   .stage-note{font-size:.74rem;margin-top:10px}
   .col-main .view-hero{padding:18px 20px;border-radius:24px}
-  .col-main .stats{gap:10px}
+  .col-main .stats,.col-main .shop-cats{gap:10px}
   .col-main .sec{margin-top:18px}
   .foot{margin-top:18px}
   .sheet{max-width:560px;bottom:24px;border-radius:26px}
@@ -1099,6 +1118,7 @@ td{color:var(--ink-dim)}
   .parts{gap:6px 7px}
   .part{padding:0 9px;font-size:.66rem}
   .stat .v{font-size:1.22rem}
+  .scard .n b{font-size:1rem}
   .tab{font-size:.52rem;letter-spacing:-.05em;padding:6px 0 5px}
   .tab .ic{font-size:.92rem}
 }
@@ -4636,30 +4656,40 @@ td{color:var(--ink-dim)}
 <main class="view" id="view-shop">
   <div class="view-hero">
     <div class="vh-top"><span class="vh-ic">🛍️</span><h2>쇼핑 파트</h2><span class="badge on" style="margin-left:auto">가동</span></div>
-    <p class="vh-sub">올리브영·지마켓·11번가·네이버쇼핑·쿠팡·카카오 톡딜 주문과 리뷰, 신세계라이브쇼핑·아모레몰 포인트까지 한곳에 모았어요. 아래 칩으로 품목별(핫딜·생필품·식료품 등)·쇼핑몰별로 골라 볼 수 있어요. 품목 칩은 여러 개를 함께 골라 모두 해당하는 기록만 볼 수 있고(예: 🔥 핫딜 + 🍎 식료품), 쇼핑몰 필터와도 같이 걸러집니다. 산 값은 비교용으로만 남기고, 개인 주문번호·배송지는 담지 않습니다.</p>
+    <p class="vh-sub">올리브영·지마켓·11번가·네이버쇼핑·쿠팡·신세계·아모레몰 등 기록을 품목별로 모았어요. 카드를 누르면 바로 걸러져요.</p>
   </div>
 
-  <div class="stats">
-    <div class="stat">
-      <div class="k">📸 포토 상품평</div>
-      <div class="v">15<small>건 완료</small></div>
-      <div class="s">11/28 지마켓 5 · 12/1 지마켓 1 · 12/1 올리브영 1 · 12/4 지마켓 1 · 12/5 지마켓 1 · 12/10 신세계 병아리콩 · 12/11 아모레몰 프리메라 · 12/22 신세계 꿀고구마·동원샘물 · 12/25 아모레몰 일리윤 2종</div>
-    </div>
-    <div class="stat">
-      <div class="k">🏪 매장 리뷰</div>
-      <div class="v">2<small>건 완료</small></div>
-      <div class="s">12/3 올리브영 · 다이소몰 31건 미작성</div>
-    </div>
-    <div class="stat">
-      <div class="k">🐶 네이버쇼핑 상품평</div>
-      <div class="v">2<small>건 완료</small></div>
-      <div class="s">12/11 사료 2건 · 국내 제조(2028/3/29까지)·이전 프랑스 제조(2027/12/8까지)</div>
-    </div>
-    <div class="stat">
-      <div class="k">🚚 진행 중 주문</div>
-      <div class="v">2<small>건 진행 중</small></div>
-      <div class="s">12/27 네이버쇼핑 베베앙 물티슈 · 12/26 11번가 폴햄 롱패딩 · 결제완료</div>
-    </div>
+  <div class="shop-cats" role="group" aria-label="품목별 요약 — 누르면 아래 목록이 걸러져요">
+    <button class="scard" type="button" data-cat-card="hotdeal" aria-pressed="false">
+      <span class="k">🔥 핫딜</span>
+      <span class="n"><b>6</b>건</span>
+      <span class="s">베베앙 물티슈·폴햄·꿀고구마·사과 2종·수건</span>
+    </button>
+    <button class="scard" type="button" data-cat-card="daily" aria-pressed="false">
+      <span class="k">🧻 생필품</span>
+      <span class="n"><b>6</b>건</span>
+      <span class="s">물티슈·동원샘물·스너글·호텔 수건·다이소</span>
+    </button>
+    <button class="scard" type="button" data-cat-card="food" aria-pressed="false">
+      <span class="k">🍎 식료품</span>
+      <span class="n"><b>9</b>건</span>
+      <span class="s">사과·꿀고구마·병아리콩·국밥 등</span>
+    </button>
+    <button class="scard" type="button" data-cat-card="beauty" aria-pressed="false">
+      <span class="k">🧴 뷰티·의류</span>
+      <span class="n"><b>6</b>건</span>
+      <span class="s">폴햄·일리윤·프리메라·세타필 등</span>
+    </button>
+    <button class="scard" type="button" data-cat-card="pet" aria-pressed="false">
+      <span class="k">🐶 반려견</span>
+      <span class="n"><b>3</b>건</span>
+      <span class="s">로얄캐닌 사료·포켄스 등</span>
+    </button>
+    <button class="scard" type="button" data-cat-card="active" aria-pressed="false">
+      <span class="k">🚚 진행 중</span>
+      <span class="n"><b>2</b>건</span>
+      <span class="s">베베앙 물티슈 12/30·폴햄 롱패딩 1/6</span>
+    </button>
   </div>
 
   <section class="card shop-filter-card" style="margin-top:12px;padding:12px 12px 12px 14px" aria-label="쇼핑 품목·쇼핑몰 분류">
@@ -6741,6 +6771,7 @@ td{color:var(--ink-dim)}
     if (!shop) return;
     var catChips = Array.prototype.slice.call(shop.querySelectorAll(".cat-chip"));
     var chips = Array.prototype.slice.call(shop.querySelectorAll(".shop-chip"));
+    var catCards = Array.prototype.slice.call(shop.querySelectorAll(".scard"));
     var marks = Array.prototype.slice.call(shop.querySelectorAll("[data-mall]"));
     var groups = Array.prototype.slice.call(shop.querySelectorAll("[data-shop-group]"));
     var listItems = Array.prototype.slice.call(shop.querySelectorAll(".sched-list li[data-mall]"));
@@ -6777,6 +6808,20 @@ td{color:var(--ink-dim)}
       var b = chip.querySelector("b");
       if (b) b.textContent = n;
     });
+    /* 상단 품목별 카드 건수도 목록 항목 기준으로 다시 센다 */
+    catCards.forEach(function (card) {
+      var key = card.getAttribute("data-cat-card");
+      var n = 0;
+      listItems.forEach(function (li) {
+        if (key === "active") {
+          if (shopHit(li, "active")) n += 1;
+        } else if ((li.getAttribute("data-cat") || "").split(/\s+/).indexOf(key) !== -1) {
+          n += 1;
+        }
+      });
+      var b = card.querySelector(".n b");
+      if (b) b.textContent = n;
+    });
     chips.forEach(function (chip) {
       var key = chip.getAttribute("data-shop-filter");
       var n = 0;
@@ -6808,6 +6853,15 @@ td{color:var(--ink-dim)}
         chip.classList.toggle("on", on);
         chip.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      /* 상단 카드는 그 카드를 누른 상태(품목 하나만 · 진행 중 하나만)와 같을 때만 강조한다 */
+      catCards.forEach(function (card) {
+        var key = card.getAttribute("data-cat-card");
+        var on = key === "active"
+          ? state.mall === "active" && state.cats.length === 0
+          : state.mall === "all" && state.cats.length === 1 && state.cats[0] === key;
+        card.classList.toggle("on", on);
+        card.setAttribute("aria-pressed", on ? "true" : "false");
+      });
       if (empty) empty.hidden = results !== 0;
     }
 
@@ -6826,6 +6880,20 @@ td{color:var(--ink-dim)}
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         state.mall = chip.getAttribute("data-shop-filter");
+        applyShopFilter();
+      });
+    });
+    /* 상단 카드: 누르면 그 품목(또는 진행 중)만 보이게 전환, 켜진 카드를 다시 누르면 전체로 복귀 */
+    catCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        var key = card.getAttribute("data-cat-card");
+        var on = card.classList.contains("on");
+        state.cats = [];
+        state.mall = "all";
+        if (!on) {
+          if (key === "active") state.mall = "active";
+          else state.cats = [key];
+        }
         applyShopFilter();
       });
     });
