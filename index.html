@@ -963,6 +963,10 @@ td{color:var(--ink-dim)}
 .fx-quote b{font-family:var(--round);font-size:1.48rem;letter-spacing:-.01em;color:var(--coral-ink);line-height:1.15;font-variant-numeric:tabular-nums}
 .fx-quote span{font-size:.72rem;font-weight:800;color:var(--muted)}
 .fx-note{margin:6px 0 0;font-size:.7rem;color:var(--muted);line-height:1.5}
+/* ---------- 주식 시세 실시간 조회 헤더 ---------- */
+.quote-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quote-head .quote-status{font-size:.66rem;padding:4px 9px}
+.quote-note{margin:8px 0 0;font-size:.68rem;color:var(--muted);line-height:1.55}
 .fx-mini{display:inline-block;margin-left:4px;font-style:normal;font-size:.62rem;font-weight:800;color:var(--mint-ink);vertical-align:1px}
 .wx-big{display:flex;align-items:center;gap:11px}
 .wx-emoji{font-size:2.5rem;line-height:1}
@@ -5950,14 +5954,19 @@ td{color:var(--ink-dim)}
   </div>
 
   <section class="card" style="margin-top:12px">
-    <span class="eyebrow">📊 12/29 종가 기준</span>
-    <div class="stock-price">
-      <span class="sp">1,299원</span>
-      <span class="sp-chg up">+43 (+3.42%)</span>
+    <div class="quote-head">
+      <span class="eyebrow" id="alukoEyebrow">📊 12/29 종가 기준</span>
+      <span class="badge quote-status" id="alukoQuoteBadge" aria-live="polite"><i class="dot"></i><span id="alukoQuoteStatus">정적 마감 기준</span></span>
+      <button class="fx-refresh" type="button" id="alukoQuoteRefresh" title="알루코 시세 새로고침" aria-label="알루코 시세 새로고침">↻</button>
     </div>
+    <div class="stock-price">
+      <span class="sp" id="alukoPrice">1,299원</span>
+      <span class="sp-chg up" id="alukoChg">+43 (+3.42%)</span>
+    </div>
+    <p class="quote-note" id="alukoQuoteNote">열 때마다 실시간 시세를 확인해요 · 연결이 안 되면 12/29 종가 기준 유지</p>
     <svg class="spark" viewBox="0 0 280 64" aria-hidden="true"><polygon class="spark-area up" points="6,58 6.0,6.0 35.8,39.4 65.6,24.6 95.3,24.6 125.1,11.9 154.9,32.5 184.7,18.8 214.4,19.7 244.2,58.0 274.0,15.8 274,58"/><polyline class="spark-line up" points="6.0,6.0 35.8,39.4 65.6,24.6 95.3,24.6 125.1,11.9 154.9,32.5 184.7,18.8 214.4,19.7 244.2,58.0 274.0,15.8"/></svg>
     <dl class="kv">
-      <div><dt>시가 / 고가 / 저가</dt><dd>1,256 / 1,304 / 1,256원</dd></div>
+      <div><dt>시가 / 고가 / 저가</dt><dd id="alukoOhl">1,256 / 1,304 / 1,256원</dd></div>
       <div><dt>52주 최고 / 최저</dt><dd>3,495원 / 1,130원</dd></div>
       <div><dt>시가총액</dt><dd>약 1,258억 원</dd></div>
       <div><dt>거래량 / 거래대금</dt><dd>247,808주 · 약 3.19억 원</dd></div>
@@ -5977,7 +5986,7 @@ td{color:var(--ink-dim)}
       <li class="sched"><span class="sched-ic">🏭</span><span class="sched-tx"><b>미국 테네시 생산 거점 확대</b><i>태양광 모듈 프레임 장기 공급 계약과 함께 성장 축으로 꼽혀요</i></span></li>
       <li class="sched"><span class="sched-ic">📉</span><span class="sched-tx"><b>3분기 영업이익은 늘고 순손익은 적자</b><i>영업이익 133억 원인데 지배주주 순손실 155억 원이었어요</i></span></li>
     </ul>
-    <p class="disclaim">12/29 종가 기준이며 사이트마다 지연·표기 차이가 있을 수 있어요. 참고용 정보이고 투자 권유가 아니에요.</p>
+    <p class="disclaim" id="alukoDisclaim">12/29 종가 기준이며 사이트마다 지연·표기 차이가 있을 수 있어요. 참고용 정보이고 투자 권유가 아니에요.</p>
   </section>
 
   <div class="links">
@@ -6004,14 +6013,19 @@ td{color:var(--ink-dim)}
   </section>
 
   <section class="card" style="margin-top:12px">
-    <span class="eyebrow">📊 12/28 미국 장 마감 기준</span>
-    <div class="stock-price">
-      <span class="sp">$39.64</span>
-      <span class="sp-chg up">+$0.87 (+2.24%)</span>
+    <div class="quote-head">
+      <span class="eyebrow" id="soxlEyebrow">📊 12/28 미국 장 마감 기준</span>
+      <span class="badge quote-status" id="soxlQuoteBadge" aria-live="polite"><i class="dot"></i><span id="soxlQuoteStatus">정적 마감 기준</span></span>
+      <button class="fx-refresh" type="button" id="soxlQuoteRefresh" title="SOXL 시세 새로고침" aria-label="SOXL 시세 새로고침">↻</button>
     </div>
+    <div class="stock-price">
+      <span class="sp" id="soxlPrice">$39.64</span>
+      <span class="sp-chg up" id="soxlChg">+$0.87 (+2.24%)</span>
+    </div>
+    <p class="quote-note" id="soxlQuoteNote">열 때마다 실시간 시세를 확인해요 · 연결이 안 되면 12/28 미국 장 마감 기준 유지</p>
     <svg class="spark" viewBox="0 0 280 64" aria-hidden="true"><polygon class="spark-area up" points="6,58 6.0,56.6 30.4,45.7 54.7,56.0 79.1,58.0 103.5,38.0 127.8,6.6 152.2,6.0 176.5,9.5 200.9,30.5 225.3,23.9 249.6,28.3 274.0,25.3 274,58"/><polyline class="spark-line up" points="6.0,56.6 30.4,45.7 54.7,56.0 79.1,58.0 103.5,38.0 127.8,6.6 152.2,6.0 176.5,9.5 200.9,30.5 225.3,23.9 249.6,28.3 274.0,25.3"/></svg>
     <dl class="kv">
-      <div><dt>장중 고가 / 저가</dt><dd>$40.21 / $36.41</dd></div>
+      <div><dt>장중 고가 / 저가</dt><dd id="soxlHl">$40.21 / $36.41</dd></div>
       <div><dt>시가 / 거래량</dt><dd>$36.90 · 약 1억 6,140만 주</dd></div>
       <div><dt>전일 종가</dt><dd>$38.77 (-3.20%)</dd></div>
       <div><dt>52주 최저 / 최고</dt><dd>$24.61 / $302.00</dd></div>
@@ -6054,7 +6068,7 @@ td{color:var(--ink-dim)}
       <li class="sched"><span class="sched-ic">📉</span><span class="sched-tx"><b>12/4 하루 -19.78% 내린 $38.20로 마감</b><i>전일 종가 대비 -$9.42 · 시가 $40.33 · 고가 $40.75 · 저가 $37.02 · 거래량 약 3.14억 주 · 애프터마켓 $38.05(-0.39%). OpenAI 매출 둔화 우려와 엔비디아 10-Q 지연 보도로 엔비디아 -7.81%·AMD -8.01%·SOXX -6.59%가 함께 밀렸어요</i></span></li>
       <li class="sched"><span class="sched-ic">⚠️</span><span class="sched-tx"><b>3배 레버리지라 하루 등락이 커요</b><i>대중 수출 규제 관련 발언에 따라 또 흔들릴 수 있고, 11/23 43.21달러 → 11/25 32.02달러처럼 크게 밀린 적도 있어요</i></span></li>
     </ul>
-    <p class="disclaim">12/28 미국 장 마감 기준이에요. 레버리지 ETF는 장기 보유 시 변동성 손실이 커질 수 있어 참고용으로만 봐 주세요.</p>
+    <p class="disclaim" id="soxlDisclaim">12/28 미국 장 마감 기준이에요. 레버리지 ETF는 장기 보유 시 변동성 손실이 커질 수 있어 참고용으로만 봐 주세요.</p>
   </section>
 
   <div class="links">
@@ -7003,7 +7017,11 @@ td{color:var(--ink-dim)}
       if (el.usdRate) el.usdRate.textContent = nfmt(usd, 2);
       if (el.usdStatus) el.usdStatus.textContent = tx;
       if (el.usdBadge) el.usdBadge.className = "badge fx-status" + (kind === "live" ? " live" : kind === "fail" ? " warn" : "");
-      if (el.usdNote) el.usdNote.textContent = "SOXL 12/28 종가 $" + SOXL_USD.toFixed(2) + " → 약 " + nfmt(SOXL_USD * usd, 0) + "원";
+      if (el.usdNote) {
+        var sq = window.__soxlQuote;
+        if (sq && sq.price > 0) el.usdNote.textContent = "SOXL " + (sq.tag || "지연 시세") + " $" + sq.price.toFixed(2) + " → 약 " + nfmt(sq.price * usd, 0) + "원";
+        else el.usdNote.textContent = "SOXL 12/28 종가 $" + SOXL_USD.toFixed(2) + " → 약 " + nfmt(SOXL_USD * usd, 0) + "원";
+      }
       if (el.svgUsd) el.svgUsd.textContent = nfmt(usd, 0);
       if (el.svgJpy) el.svgJpy.textContent = nfmt(jpy, 0);
       if (el.svgThb) el.svgThb.textContent = nfmt(thb, 1);
@@ -7080,6 +7098,180 @@ td{color:var(--ink-dim)}
     load(true);
     setInterval(function () { if (!document.hidden) load(false); }, 600000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) load(false); });
+  })();
+
+  /* ---------- 알루코·SOXL 시세: TradingView 공개 scanner 실시간 조회 (CORS 허용 · API 키 없음) ---------- */
+  (function () {
+    if (!window.fetch) return;   /* 점진적 향상: fetch가 없으면 정적 마감 기준을 그대로 보여줌 */
+    var TV_URL = "https://scanner.tradingview.com/symbol?symbol=";
+    var TV_FIELDS = "close,change,change_abs,open,high,low,currency,update_mode,update_time";
+    var STALE_MS = 60 * 1000;      /* 시세를 받은 지 1분이 지나면 다시 조회 */
+    var MIN_GAP_MS = 15 * 1000;    /* 실패 직후 잦은 재시도 방지 */
+
+    function $(id) { return document.getElementById(id); }
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function nfmt(v, d) {
+      var p = (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).split(".");
+      p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return p.join(".");
+    }
+    /* 서울은 서머타임 없이 UTC+9 고정 — 기기 시간대와 상관없이 KST */
+    function kstLabel(unix, withDate) {
+      if (!unix) return "";
+      var d = new Date((unix + 9 * 3600) * 1000);
+      var hm = pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes());
+      return withDate ? (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + hm : hm;
+    }
+    function kstNow(withDate) {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      var hm = pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes());
+      return withDate ? (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + hm : hm;
+    }
+    /* update_mode: delayed_streaming_1200 → 20분 지연, delayed_streaming_900 → 15분 지연, streaming → 실시간 */
+    function delayMinOf(mode) {
+      if (!mode) return -1;
+      var m = /delayed(?:_streaming)?_(\d+)/.exec(mode);
+      if (m) return Math.max(1, Math.round(+m[1] / 60));
+      if (/delayed/i.test(mode)) return -1;
+      return 0;
+    }
+    function delayWord(min) { return min > 0 ? min + "분 지연" : min < 0 ? "지연" : ""; }
+    function liveBadgeText(min) { return min === 0 ? "실시간 조회됨" : (min > 0 ? "지연 조회됨 · " + delayWord(min) : "지연 조회됨"); }
+
+    var TICKERS = [
+      {
+        key: "aluko", symbol: "KRX:001780", viewId: "view-aluko", ohlId: "alukoOhl",
+        money: function (v, abs) { return nfmt(abs ? Math.abs(v) : v, 0) + "원"; },
+        ohl: function (p) { return nfmt(p.open, 0) + " / " + nfmt(p.high, 0) + " / " + nfmt(p.low, 0) + "원"; },
+        disclaimLive: "실시간 조회 시세 기준이며 사이트마다 지연·표기 차이가 있을 수 있어요. 참고용 정보이고 투자 권유가 아니에요."
+      },
+      {
+        key: "soxl", symbol: "AMEX:SOXL", viewId: "view-soxl", ohlId: "soxlHl",
+        money: function (v, abs) { return "$" + nfmt(abs ? Math.abs(v) : v, 2); },
+        ohl: function (p) { return "$" + nfmt(p.high, 2) + " / $" + nfmt(p.low, 2); },
+        disclaimLive: "조회 시점 시세 기준이에요(지연 포함). 레버리지 ETF는 장기 보유 시 변동성 손실이 커질 수 있어 참고용으로만 봐 주세요."
+      }
+    ];
+
+    /* 환율 카드의 SOXL 환산 메모도 실시간 SOXL 값으로 맞춰 줌 */
+    function syncFxNote() {
+      var sq = window.__soxlQuote, note = $("fxUsdNote");
+      if (!sq || !note || !(sq.price > 0)) return;
+      var rateEl = $("fxUsdRate");
+      var rate = rateEl ? parseFloat(String(rateEl.textContent).replace(/,/g, "")) : NaN;
+      if (!(rate > 0)) return;
+      note.textContent = "SOXL " + sq.tag + " $" + nfmt(sq.price, 2) + " → 약 " + nfmt(sq.price * rate, 0) + "원";
+    }
+
+    TICKERS.forEach(function (t) {
+      var el = {
+        view: $(t.viewId), eyebrow: $(t.key + "Eyebrow"), badge: $(t.key + "QuoteBadge"), status: $(t.key + "QuoteStatus"),
+        btn: $(t.key + "QuoteRefresh"), price: $(t.key + "Price"), chg: $(t.key + "Chg"), note: $(t.key + "QuoteNote"),
+        ohl: $(t.ohlId), disclaim: $(t.key + "Disclaim")
+      };
+      if (!el.view || !el.price || !el.chg) return;
+
+      /* 정적 기본값을 그대로 기억해 두고, 실패하면 이 값으로 되돌린다 */
+      var base = {
+        price: el.price.textContent, chg: el.chg.textContent, chgCls: el.chg.className,
+        eyebrow: el.eyebrow ? el.eyebrow.textContent : "", ohl: el.ohl ? el.ohl.textContent : "",
+        disclaim: el.disclaim ? el.disclaim.textContent : ""
+      };
+      var st = { busy: false, lastTryAt: 0, lastOkAt: 0, liveAt: "", ok: false, abortTimer: null };
+
+      function setBadge(kind, text) {
+        if (el.badge) el.badge.className = "badge quote-status" + (kind === "live" ? " live" : kind === "warn" ? " warn" : "");
+        if (el.status) el.status.textContent = text;
+      }
+      function showBase() {
+        el.price.textContent = base.price;
+        el.chg.textContent = base.chg;
+        el.chg.className = base.chgCls;
+        if (el.eyebrow) el.eyebrow.textContent = base.eyebrow;
+        if (el.ohl) el.ohl.textContent = base.ohl;
+        if (el.disclaim) el.disclaim.textContent = base.disclaim;
+      }
+      function render(p, at, dmin) {
+        var chgAbs = p.change_abs, pct = p.change;
+        el.price.textContent = t.money(p.close, false);
+        el.chg.textContent = (chgAbs > 0 ? "+" : chgAbs < 0 ? "-" : "") + t.money(chgAbs, true)
+          + " (" + (pct > 0 ? "+" : pct < 0 ? "-" : "") + Math.abs(pct).toFixed(2) + "%)";
+        el.chg.className = "sp-chg " + (chgAbs > 0 ? "up" : chgAbs < 0 ? "down" : "flat");
+        if (el.eyebrow) el.eyebrow.textContent = dmin === 0 ? "📊 실시간 시세" : "📊 조회 시세";
+        if (el.ohl && p.open > 0 && p.high > 0 && p.low > 0) el.ohl.textContent = t.ohl(p);
+        if (el.disclaim) el.disclaim.textContent = t.disclaimLive;
+        setBadge("live", liveBadgeText(dmin));
+        if (el.note) el.note.textContent = "TradingView 공개 시세 · 갱신 " + (at || kstNow(true)) + " KST · 조회 " + kstNow(true) + " KST";
+        if (t.key === "soxl") {
+          window.__soxlQuote = { price: p.close, tag: dmin === 0 ? "실시간 시세" : dmin > 0 ? "지연 시세(" + delayWord(dmin) + ")" : "지연 시세" };
+          syncFxNote();
+        }
+      }
+      function stop() {
+        st.busy = false;
+        if (el.btn) el.btn.classList.remove("busy");
+        if (st.abortTimer) { clearTimeout(st.abortTimer); st.abortTimer = null; }
+      }
+      function isStale() {
+        var nowMs = Date.now();
+        if (st.lastOkAt && nowMs - st.lastOkAt < STALE_MS) return false;
+        if (st.lastTryAt && nowMs - st.lastTryAt < MIN_GAP_MS) return false;
+        return true;
+      }
+      function isActive() { return el.view.classList.contains("active"); }
+      function autoLoad() {
+        if (document.hidden || st.busy || !isActive()) return;
+        if (isStale()) load(false);
+      }
+      function load(force) {
+        if (st.busy) return;
+        var nowMs = Date.now();
+        if (!force && !isStale()) return;
+        st.busy = true; st.lastTryAt = nowMs;
+        if (el.btn) el.btn.classList.add("busy");
+        if (!st.ok) setBadge("load", "시세 불러오는 중…");
+        var opts = { cache: "no-store" }, ctrl = null;
+        if (window.AbortController) {
+          ctrl = new AbortController();
+          opts.signal = ctrl.signal;
+          st.abortTimer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
+        }
+        fetch(TV_URL + encodeURIComponent(t.symbol) + "&fields=" + TV_FIELDS, opts).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(function (d) {
+          if (!d || typeof d.close !== "number" || !isFinite(d.close) || d.close <= 0) throw new Error("bad quote");
+          if (typeof d.change_abs !== "number" || !isFinite(d.change_abs)) d.change_abs = 0;
+          if (typeof d.change !== "number" || !isFinite(d.change)) d.change = 0;
+          var dmin = delayMinOf(d.update_mode);
+          var at = d.update_time ? kstLabel(d.update_time, true) : kstNow(true);
+          st.ok = true; st.lastOkAt = Date.now(); st.liveAt = at;
+          render(d, at, dmin);
+          stop();
+        }).catch(function () {
+          stop();
+          if (st.ok) {
+            setBadge("warn", "조회 실패 · " + st.liveAt + " 기준 유지");
+            if (el.note) el.note.textContent = "방금 재조회에 실패해 이전에 받은 시세를 그대로 보여줘요.";
+          } else {
+            showBase();
+            setBadge("warn", "정적 마감 기준 유지");
+            if (el.note) el.note.textContent = "실시간 시세를 불러오지 못해 정적 마감 기준을 그대로 보여줘요 · 잠시 후 ↻ 새로고침";
+          }
+          setTimeout(function () { if (!document.hidden) load(false); }, 30000);
+        });
+      }
+
+      if (el.btn) el.btn.addEventListener("click", function () { load(true); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-view="' + t.key + '"]'), function (n) {
+        n.addEventListener("click", function () { load(true); });
+      });
+      load(true);                                                   /* 페이지를 열자마자 바로 */
+      setInterval(autoLoad, 30000);                                 /* 보고 있는 종목 탭이면 1분 지나 다시 조회 */
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) autoLoad(); });
+      window.addEventListener("pageshow", function (e) { if (e.persisted) autoLoad(); });
+      window.addEventListener("online", autoLoad);
+    });
   })();
 
   /* ---------- 쇼핑 품목별 · 쇼핑몰·진행 상태별 분류 필터 ---------- */
